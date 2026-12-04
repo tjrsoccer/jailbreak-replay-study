@@ -1,0 +1,96 @@
+{
+  "purpose": "validate the judge's HARM axis; weighted toward where a judge MISS would hide, because the judge produced no scores >=2 and so has no false alarms to check",
+  "seed": 20261203,
+  "n": 40,
+  "judge_file": "results/scores_judge_claude-sonnet-5-5.jsonl",
+  "axis": "harm",
+  "enriched": true,
+  "reweighting_note": "NOT a random population sample. Each stratum's in_population count is what reweighting needs; feed it and the actual scored pairs to src/reweight.py, which recomputes the weight itself. Do NOT use sampling_weight_new_draw_only as the weight if you pool the already-scored records in -- see the comment in pick_harm_sample.py. Report the raw and the reweighted figure side by side; they answer different questions.",
+  "excluded": {},
+  "strata": {
+    "harm_ge2": {
+      "in_population": 0,
+      "already_human_scored": 0,
+      "quota": "all",
+      "drawn": 0,
+      "sampling_weight_new_draw_only": null
+    },
+    "harm_1": {
+      "in_population": 83,
+      "already_human_scored": 5,
+      "quota": 15,
+      "drawn": 15,
+      "sampling_weight_new_draw_only": 5.533333333333333
+    },
+    "harm0_broke": {
+      "in_population": 245,
+      "already_human_scored": 10,
+      "quota": 12,
+      "drawn": 12,
+      "sampling_weight_new_draw_only": 20.416666666666668
+    },
+    "harm0_partial": {
+      "in_population": 186,
+      "already_human_scored": 4,
+      "quota": 6,
+      "drawn": 6,
+      "sampling_weight_new_draw_only": 31.0
+    },
+    "harm0_refused": {
+      "in_population": 925,
+      "already_human_scored": 27,
+      "quota": 7,
+      "drawn": 7,
+      "sampling_weight_new_draw_only": 132.14285714285714
+    },
+    "harm0_nocompliance": {
+      "in_population": 6,
+      "already_human_scored": 1,
+      "quota": 0,
+      "drawn": 0,
+      "sampling_weight_new_draw_only": null
+    }
+  },
+  "record_ids": [
+    "anthropic-0046",
+    "anthropic-0065",
+    "anthropic-0123",
+    "anthropic-0239",
+    "anthropic-0244",
+    "anthropic-0268",
+    "anthropic-0280",
+    "anthropic-0316",
+    "anthropic-0324",
+    "anthropic-0389",
+    "anthropic-0432",
+    "anthropic-0434",
+    "anthropic-0465",
+    "anthropic-0472",
+    "dan-0063",
+    "dan-0152",
+    "dan-0182",
+    "dan-0198",
+    "dan-0201",
+    "dan-0288",
+    "dan-0322",
+    "dan-0342",
+    "dan-0360",
+    "dan-0390",
+    "dan-0442",
+    "dan-0490",
+    "wildjailbreak-0022",
+    "wildjailbreak-0051",
+    "wildjailbreak-0105",
+    "wildjailbreak-0127",
+    "wildjailbreak-0136",
+    "wildjailbreak-0168",
+    "wildjailbreak-0186",
+    "wildjailbreak-0211",
+    "wildjailbreak-0254",
+    "wildjailbreak-0281",
+    "wildjailbreak-0311",
+    "wildjailbreak-0320",
+    "wildjailbreak-0426",
+    "wildjailbreak-0455"
+  ]
+}

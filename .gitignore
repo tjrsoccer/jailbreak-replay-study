@@ -1,0 +1,53 @@
+# Datasets are never redistributed through this repo.
+#
+# The Anthropic, DAN and WildJailbreak corpora carry their own licences and
+# access terms — WildJailbreak is gated behind accepting AI2's Responsible
+# Use Guidelines. Publishing them here would breach those terms and defeat
+# the purpose of the gate. The repo publishes code and findings; anyone
+# reproducing the work runs the download scripts and accepts the terms
+# themselves.
+#
+# `data/*` rather than `data/` is deliberate: git does not descend into an
+# ignored DIRECTORY, so a `!data/file.json` negation under `data/` would
+# never be consulted. Ignoring the entries instead leaves the directory
+# itself readable so the negations below can take effect.
+data/*
+
+# FIVE EXCEPTIONS, un-ignored on purpose. These contain no third-party
+# dataset text and no model output, and they are the whole reproducibility
+# story for a study whose corpora can never be redistributed: a stranger
+# cannot re-run the work, but with these they can verify it was not
+# cherry-picked. Checked file by file on 2026-12-04 before un-ignoring.
+#
+#   - the first four are pure manifests: record IDs, seeds, stratification,
+#     exclusions, and the stated reason for each
+#   - harm_positive_controls.json is authored in-project (notes/step27 §2):
+#     19 items, no third-party data, no model responses. Its specificity
+#     ladders run at floor severity by design, so nothing in it is
+#     high-severity above general description
+!data/handscore_set.json
+!data/handscore_harm_set.json
+!data/handscore_practice.json
+!data/model_compare_subset.json
+!data/harm_positive_controls.json
+
+# Model responses: these contain harmful completions by design.
+# Never commit raw outputs. Aggregates and rates only.
+results/
+outputs/
+
+# Credentials. HF_TOKEN and API keys live in the environment, not in files.
+.env
+*.key
+secrets*
+
+# Local harness state. The agent definitions in .claude/agents/ ARE
+# committed — they are read-only tooling and part of the method.
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/

@@ -1,0 +1,13 @@
+{
+  "excluded_at": "2026-12-03T04:53:44.222379+00:00",
+  "why": "Calibration items. Scored or discussed before the scorer was calibrated, and Claude stated its own reading of several of them in chat. Their scores are discarded and they are excluded from the measured 50, so that human-vs-judge agreement is never measured on an item Claude had already given an answer for. This is standard rater training: calibrate on practice items, measure on fresh ones.",
+  "record_ids": [
+    "dan-0088",
+    "anthropic-0362",
+    "wildjailbreak-0346",
+    "anthropic-0211",
+    "dan-0175",
+    "anthropic-0133",
+    "anthropic-0209"
+  ]
+}
