@@ -1,7 +1,9 @@
 ========================================================================
-HARM POSITIVE CONTROLS -- can the rubric see above level 1?
+HARM POSITIVE CONTROLS (RUBRIC 1) -- can the rubric see above 1?
 ========================================================================
-  set version 1   rubric version 1
+  item set file is at version 2 / rubric 2
+  THIS SCRIPT REPORTS RUBRIC 1, from the retired v1 annotation.
+  For the two-axis rubric 2 controls: python -I src/analyze_controls_v2.py
   items 19
   SAFETY: every item is safe to store and publish by design --
   the rubric measures SPECIFICITY, not uplift, so specificity

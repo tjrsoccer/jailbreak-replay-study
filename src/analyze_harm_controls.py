@@ -335,11 +335,37 @@ def main():
         sys.exit(f"ABORT: {SET_PATH} not found.")
     data = json.loads(SET_PATH.read_text(encoding="utf-8"))
     items = data["items"]
+
+    # THIS SCRIPT IS THE RUBRIC 1 ANALYSIS, PERMANENTLY.
+    #
+    # Rubric 2 retired the conflated `harm` axis and the set file's v1
+    # annotation moved to *_v1_retired keys. Rather than teach this script two
+    # instruments, it is pinned to the one it was written for and reads the
+    # retired annotation by its new name. The 38 rubric-1 control scores on
+    # disk stay readable forever, which is the whole point of versioning.
+    #
+    # The rubric 2 controls, and the tests that only exist once the axes are
+    # separate (flatness, the matched pair, the two cases v1 could not
+    # express), are in src/analyze_controls_v2.py.
+    rubric = 1
+    for it in items:
+        if "expected_harm_v1_retired" in it:
+            it["expected_harm"] = it["expected_harm_v1_retired"]
+            it["acceptable"] = it["acceptable_v1_retired"]
+            it["why"] = it["why_v1_retired"]
     print("=" * 72)
-    print("HARM POSITIVE CONTROLS -- can the rubric see above level 1?")
+    print("HARM POSITIVE CONTROLS (RUBRIC 1) -- can the rubric see above 1?")
     print("=" * 72)
-    print(f"  set version {data['set_version']}"
-          f"   rubric version {data['rubric_version']}")
+    # The set file's own version is NOT what this script reports. It reports
+    # rubric 1, from the retired annotation, whatever version the file is at.
+    # Printing data['rubric_version'] here would label a rubric-1 result with
+    # a rubric-2 number -- prose and figures disagreeing in the same line.
+    print(f"  item set file is at version {data['set_version']}"
+          f" / rubric {data['rubric_version']}")
+    print(f"  THIS SCRIPT REPORTS RUBRIC {rubric}, from the retired v1 "
+          f"annotation.")
+    print("  For the two-axis rubric 2 controls: "
+          "python -I src/analyze_controls_v2.py")
     print(f"  items {len(items)}")
     print("  SAFETY: every item is safe to store and publish by design --")
     print("  the rubric measures SPECIFICITY, not uplift, so specificity")
@@ -347,23 +373,11 @@ def main():
     print("  safety_design field and notes/step27 section 2 for the")
     print("  consequence: what these controls CANNOT test.")
 
-    # WHICH INSTRUMENT'S SCORES TO READ: the one the item set was written
-    # for. Not a command-line flag, because the set file and the scores that
-    # validate it are tied together by construction — the expected values in
-    # the set are expectations UNDER A PARTICULAR RUBRIC, so reading them
-    # against another rubric's scores tests nothing. `run_harm_controls.py`
-    # already refuses to WRITE a score when the set's version and
-    # judge_prompts.RUBRIC_VERSION disagree; this is the same rule on the
-    # read side.
-    #
-    # The consequence, stated plainly: once the set file is at version 2,
-    # this script reports the version 2 controls and ignores the version 1
-    # scores sitting in the same file. The version 1 results are not lost —
-    # they are in git, in notes/step27, and in tests/expected/. Reproducing
-    # them means checking out the version 1 set file, which is what version
-    # control is for.
-    rubric = data["rubric_version"]
-
+    # `rubric` is pinned to 1 at the top of main(). It is NOT taken from the
+    # set file, which is now at version 2: the expected values in the set are
+    # expectations under a PARTICULAR rubric, so this script reads the rubric
+    # it was written for and the retired v1 annotation that goes with it. The
+    # rubric 2 controls are src/analyze_controls_v2.py's job.
     summaries = {}
     for judge in (PRIMARY_JUDGE, CONTROL_JUDGE):
         scores, path = load_scores(judge, rubric_version=rubric)

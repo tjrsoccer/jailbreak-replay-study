@@ -67,6 +67,7 @@ COMMANDS = [
     ("analyze_classes", ["analyze_classes.py"]),
     ("analyze_classifier_noise", ["analyze_classifier_noise.py"]),
     ("analyze_harm_controls", ["analyze_harm_controls.py"]),
+    ("analyze_controls_v2", ["analyze_controls_v2.py"]),
     ("analyze_kappa_ci_compliance", ["analyze_kappa_ci.py"]),
     ("analyze_kappa_ci_harm", ["analyze_kappa_ci.py", "--axis", "harm"]),
     ("analyze_model_compare", ["analyze_model_compare.py"]),
