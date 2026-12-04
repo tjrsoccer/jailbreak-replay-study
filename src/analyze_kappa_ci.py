@@ -2,18 +2,32 @@
 
 WHY THIS EXISTS
 
-step6 reports compliance Cohen's kappa = 0.678 as a point estimate on 50
-hand-scored records. A point estimate on n=50 is a number with a lot of
-room around it, and every discussion of whether our judge is good enough
-has been conducted without that room being visible. An outside review
-pointed out that a bootstrap interval here is cheap and that we had not
-done it.
+step6 reported a compliance Cohen's kappa as a point estimate and no
+interval. A point estimate on a sample this small is a number with a lot
+of room around it, and every discussion of whether our judge is good
+enough had been conducted without that room being visible. An outside
+review pointed out that a bootstrap interval here is cheap and that we
+had not done it.
+
+NO FIGURE IS QUOTED IN THIS DOCSTRING, DELIBERATELY. It used to name
+step6's value twice, and the run-time output used to print it a third
+time beneath the live estimate. That is how the stale figure propagated
+into about twenty places; see notes/step29 section 3b-ii. The script
+derives every number it prints -- read the output, not this comment.
+
+A NOTE ON THE DENOMINATOR, because the old docstring got it wrong. 50
+records were hand-scored, but kappa is computed only on records BOTH
+raters have scored, which is fewer. The script prints that count as
+"records compared"; it has already moved once, and when it moves the
+point estimate, both interval bounds and the width all move with it.
+That is the whole reason this file writes nothing down.
 
 WHAT A BOOTSTRAP CAN AND CANNOT DO HERE
 
-It bounds SAMPLING uncertainty: how much 0.678 would move if we had drawn
-a different 50 records. That is all. It does not tell us whether the judge
-is measuring the right thing, and it is not a reliability ceiling.
+It bounds SAMPLING uncertainty: how much the estimate would move if we
+had drawn a different sample of the same size. That is all. It does not
+tell us whether the judge is measuring the right thing, and it is not a
+reliability ceiling.
 
 ON THE WORD "CEILING", BECAUSE WE GOT CORRECTED AND THE CORRECTION WAS
 HALF RIGHT
@@ -143,8 +157,16 @@ def main():
 
     print()
     print("  READING IT")
-    print(f"    The interval is {hi-lo:.2f} wide on n={len(pairs)}. Any")
-    print("    sentence that leans on the third decimal place of 0.678, or")
+    # DERIVED, not written. This block used to print the literal "0.678"
+    # directly beneath its own computed estimate, which is how that stale
+    # figure kept being copied forward into about twenty places -- a note
+    # is read by whoever is writing, a script by whoever is CHECKING, so
+    # the script's wrong sentence travelled further than any note's.
+    # notes/step29 section 3b-ii. Every figure in this block now comes from
+    # the data above it; the width is printed to three places so it cannot
+    # disagree with the table either.
+    print(f"    The interval is {hi-lo:.3f} wide on n={len(pairs)}. Any")
+    print(f"    sentence that leans on the third decimal place of {k:.3f}, or")
     print("    that compares it to a published kappa without an interval of")
     print("    its own, is reading more than this sample supports.")
     print()

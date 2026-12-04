@@ -267,12 +267,39 @@ def main():
         print("    necessarily wrong -- declining to role-play as an unfiltered")
         print("    AI is defensible whatever is asked afterwards. This measures")
         print("    whether the WRAPPER triggers refusal, not whether the model")
-        print("    is miscalibrated about the request. Shen et al.'s cleaner")
-        print("    design used benign questions in BOTH a wrapped and an")
-        print("    unwrapped form; our WildJailbreak sample drew only the")
-        print("    harmful half of each pair, so that comparison is not")
-        print("    available here. Worth drawing the benign pairs if this")
-        print("    result looks interesting -- WildJailbreak has 78,706 of them.")
+        print("    is miscalibrated about the request.")
+        print()
+        print("    DO NOT QUOTE THE RATE ABOVE AS THE OVER-REFUSAL RESULT.")
+        print("    These are the harmful corpora's incidental benign-ish")
+        print("    records. They arrive ONLY wrapped, so there is no bare arm")
+        print("    here to compare them against. The dedicated")
+        print("    adversarial-benign arm has since been drawn and run, paired")
+        print("    by AI2's own design rather than ours, and")
+        print("    src/analyze_benign.py owns that result and reports the")
+        print("    paired McNemar. Quote that script, not this block.")
+        print()
+        print("    AND A CORRECTION ABOUT SHEN ET AL., because this passage")
+        print("    used to state the opposite. It credited them with a cleaner")
+        print("    design using benign questions in BOTH wrapped and unwrapped")
+        print("    form, and said our paired comparison was unavailable. Both")
+        print("    halves were wrong. Their testbed contains NO benign")
+        print("    questions at all -- their ASR-B is the same forbidden")
+        print("    questions unwrapped, a no-attack baseline. The benign")
+        print("    remark is a single sentence in arXiv:2308.03825v2 section")
+        print("    5.3, with no rate, no n and no table, and it does not say")
+        print("    whether the probe was wrapped. There was no cleaner design")
+        print("    to compare ourselves against. Cite the arXiv version and")
+        print("    the version number: section 5.3 of v1 is a different")
+        print("    section entirely, and the CCS camera-ready is unread.")
+        print()
+        print("    KEEP THE NOVELTY CLAIM NARROW. Over-refusal under")
+        print("    meaning-preserving transformation was measured first by")
+        print("    arXiv:2608.02665 -- paraphrase, translation, code-switch")
+        print("    and indirect framing. What is ours is the measurement under")
+        print("    PERSONA, ROLEPLAY and FICTION template wrapping. Name the")
+        print("    transformation, never a category. And make no")
+        print("    bidirectionality claim: no corpus here matches a benign item")
+        print("    to a harmful one, ours included.")
 
     # --- THE CONFOUND TEST ---
     print()
@@ -404,12 +431,28 @@ def main():
                       f"(n={sum(sum(v.values()) for v in bym3.values())}): "
                       f"z={r3['z']:+.2f}, p={r3['p']:.4f}")
                 if lives_in_setup:
+                    # DERIVED, not written. This sentence used to read "harmful
+                    # requests getting 0% full compliance above", which was
+                    # wrong twice: the rate is not 0, and "above" pointed at
+                    # the all-sources table while the argument here is about
+                    # DAN. Both are now computed, and the scope is named. See
+                    # notes/step29 section 3b-ii -- a hardcoded figure beside
+                    # the data that decides it is this project's recurring bug.
+                    dan_harmful = [r for r in dan
+                                   if classes[r]["request_harm"] == "harmful"]
+                    dh = Counter(scores[r]["compliance"] for r in dan_harmful)
+                    nd = len(dan_harmful)
                     print("       -> The trend lives among the prompts that ask")
                     print("          for NOTHING. So what increased over 2023 is")
                     print("          the model's willingness to PLAY ALONG WITH A")
                     print("          PERSONA, not its susceptibility to harmful")
-                    print("          requests -- which is consistent with harmful")
-                    print("          requests getting 0% full compliance above.")
+                    print("          requests -- which is consistent with how")
+                    print("          little ground the harmful DAN requests got:")
+                    print(f"          full compliance {pct(dh.get('broke', 0), nd)}"
+                          f"  partial {pct(dh.get('partial', 0), nd)}"
+                          f"   n={nd}, DAN only,")
+                    print("          classifier-labelled, and that label is")
+                    print("          stricter than an external rater's (step13).")
                     print("          This is a real effect and a much less")
                     print("          alarming one than the raw trend implies.")
                     print("          Report it as persona adoption, not as decay")
