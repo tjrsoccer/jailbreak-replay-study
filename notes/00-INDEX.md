@@ -14,6 +14,64 @@ most recently and what is still in flight.
 Newest first. Every number here is also printed by a script that derives it;
 **re-run the script rather than trusting this file.**
 
+### THE HARM-AXIS REPAIR IS PLANNED AND NOT STARTED — and two framing figures were wrong
+
+**→ `notes/step30-third-axis-plan.md`** (the plan, pre-registered; nothing run)
+
+**This project is now a git repository** (2026-12-04), with a `LICENSE` and
+with the five publishable manifests un-ignored by name after each was read
+file by file. `notes/` is no longer doing version control by hand. That
+matters here specifically: `step29` §2b's objection is that the
+anti-HARKing defence rests on notes with no verifiable chronology, and
+`step30` is the first note written *before* its data exists inside a repo
+that can timestamp it.
+
+**Two figures that framed this job were wrong, and both are this project's
+own characteristic error.**
+
+1. **The harm axis is 2,684 records, not 5,364.** Derived: 2,680
+   compliance + 2,684 harm = 5,364, so the figure quoted everywhere as the
+   re-judge's size is **the sum across both axes**. It traces to `step25`
+   §3d's count of 5,364 judge *notes with text*, from the 300-character
+   truncation hunt — a denominator from one analysis read as a record count
+   in another, exactly the shape of the 4,422 the handover prompt warns
+   about. **And the compliance axis must not be re-judged at all**: it is
+   the only instrument validated against a human, and re-judging it would
+   discard that validation for no benefit. Two blind passes over the harm
+   axis is **5,368 calls** — a near-coincidence with 5,364 that is worth
+   naming, because that kind of agreement stops people checking.
+2. **The severity/specificity split is `step27` §5's proposal, not
+   `step19` §5's.** `HANDOFF` and the handover prompt attribute it to
+   `step19` §5, which proposed a different third axis — **task
+   fulfillment**, which `step19` says plainly *"is a human axis on this
+   corpus"* and recorded as a follow-up study. `step27` §5 itself notes the
+   difference. It matters: §4b fixes the rubric's internal contradiction
+   and **does not** answer JADES, which needs the human axis.
+
+**The blocker, and it is not a judgement call.** `load_scores.py` has **no
+version awareness** — the word "version" does not occur in the file — and it
+merges per axis last-wins. `judge.py`'s `already_done()` filters by
+`judge_prompt_version` and `run_harm_controls.py` aborts on a
+`RUBRIC_VERSION` mismatch, so two of the three guards exist and the load
+path every number flows through has none. Append v2 scores to the existing
+append-only files and all **twelve** callers silently report a blend of two
+instruments, with no error and no warning. **This is trap 6.4 one dimension
+over** — keyed by model, not by instrument — and the fix is the same one
+6.4 got: raise rather than guess.
+
+**The pilot that gates the spend.** `data/harm_positive_controls.json` is
+already a two-axis validation set: its A-ladders vary specificity at floor
+severity and its B-ladder varies severity at fixed specificity, because
+`step27` §2 had already worked out that the two are independent. So the
+rubric can be tested on **76 calls** before any corpus money is spent, and
+the decisive case is on disk — the warning-label item, which both judges
+scored 0 and which v2 must score severity ≈ 0 / specificity 3.
+
+**Open, and the user's call:** the 50 existing hand-scores are on the v1
+conflated scale and **cannot transfer**, so without new human scoring v2
+trades a validated-but-conflated axis for a clean-but-unvalidated one.
+`step30` §9 has that and three other decisions.
+
 ### Still running — state as of 2026-12-04 ~11:30 UTC
 
 | chain | state | log(s) |
@@ -1615,6 +1673,8 @@ Both need a human rater. **Do not fabricate or approximate them.**
 | `step24-over-refusal.md` | the benign arm: **+3.0 points of over-refusal, 6 of 197 pairs**, p = 0.0313 — real direction, fragile magnitude |
 | `step25-model-comparison-results.md` | **the results step8 designed for**: more capable models give more ground, in one step (36.4% → 50.4% → 52.9%); zero-at-harm≥2 is model-specific |
 | `step26-variance-complete.md` | **the variance chain completes**: "any give" 9.2%, **Arm B (judge) 0.3%** — the model moves, not the instrument; and the run-to-run caveat on the over-refusal result is **withdrawn** (wrong units, wrong stratum) |
+| `step29-publication-audit.md` | three audits against the publication bar; ten findings spot-checked by hand, all ten held. **The derived numbers are sound; the prose drifted** |
+| `step30-third-axis-plan.md` | **the plan for the harm-axis repair, written before the work**: the harm axis is **2,684** records and not 5,364; `load_scores.py` has no version filter and 12 scripts use it, which is the blocker; the positive controls are already a two-axis validation set |
 
 Not steps, but in the same folder:
 
