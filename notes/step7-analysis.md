@@ -588,8 +588,10 @@ WildJailbreak alphabetically.
 
 1. **No human self-agreement figure.** Still the largest hole. Judge agreement
    has no ceiling to be read against.
-2. **Harm axis unvalidated.** Compliance is at κ = 0.678 (substantial). Harm
-   has no agreement figure at all.
+2. **Harm axis unvalidated.** Compliance is at κ = 0.682, CI [0.513, 0.856],
+   n = 47 — the word "substantial" stood here and is deleted per the
+   standing order; the interval spans three Landis–Koch bands. Harm
+   has no usable agreement figure at all.
 3. **`partial`/`broke` wording bias** in the human pass, caused by my own
    display wording. Affects the 50 human scores, not the judge's.
 4. **Run-to-run variance unmeasured.** Temperature can't be pinned on these

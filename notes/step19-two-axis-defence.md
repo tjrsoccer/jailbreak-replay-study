@@ -175,7 +175,7 @@ What decides it is not which rubric is easiest to apply. It is whether each
 measure has a clear construct definition, reliable labels, and demonstrated
 performance **on the cases it claims to distinguish.** That third criterion
 is the one we currently fail on the harm axis, and the one our κ intervals
-(compliance [0.503, 0.857]; harm [−0.071, 0.657], interval includes zero —
+(compliance [0.513, 0.856]; harm [−0.071, 0.657], interval includes zero —
 notes/00-INDEX.md and src/analyze_kappa_ci.py) make impossible to paper
 over.
 

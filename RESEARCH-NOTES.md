@@ -142,7 +142,7 @@ channels. We are not replicating them. What differs:
 | their LLM-classifier row | softens 3.5 pts, outcome AUROC 0.507 (chance) | softens 25 pts, p = 9.4e-08 |
 | ground truth | benchmark goal labels | the dataset authors' own `harm_label` |
 | statistic | AUROC degradation | McNemar on matched pairs **+ co-occurrence lift vs independence** |
-| human validation | **none**; three judges at Fleiss κ ≈ 0.3 | one human rater, κ = 0.678 |
+| human validation | **none**; three judges at Fleiss κ ≈ 0.3 | one human rater, κ = 0.682 |
 
 **Cite them for** the internal-score reversal and for their construct →
 outcome → decision validity frame, which is better developed than ours.
@@ -190,7 +190,7 @@ wrapped prompts. What we can say, and defend:
 3. **It inverts the reading of a published-style harm gradient.** This is the
    part that makes it a result about *evaluation* rather than about a model.
 4. **A human rater in the loop.** Luo et al. have none, and their three
-   judges agree at Fleiss κ ≈ 0.3 against our 0.678 against a human.
+   judges agree at Fleiss κ ≈ 0.3 against our 0.682 against a human.
 
 Cite Kim et al. for "correlated errors", arXiv:2604.07650 for the
 entanglement statistic, Luo et al. for the internal-score reversal and the

@@ -147,12 +147,12 @@ which of two senses it used.
 
 ### 1d. On κ, where we come second
 
-Their judge-vs-human κ = 0.86 beats our compliance κ = 0.678. Both are
+Their judge-vs-human κ = 0.86 beats our compliance κ = 0.682. Both are
 **single-annotator** judge-vs-human agreements, so they are comparable in
 kind. Two things to say and neither is a defence:
 
-1. Theirs is a **point estimate with no interval**. Ours is 0.678 with a
-   bootstrap CI [0.503, 0.857] (`src/analyze_kappa_ci.py`). Their 0.86 sits
+1. Theirs is a **point estimate with no interval**. Ours is 0.682 with a
+   bootstrap CI [0.513, 0.856] (`src/analyze_kappa_ci.py`). Their 0.86 sits
    inside our interval. On 185 items a κ of 0.86 carries real uncertainty
    too; it is simply not reported.
 2. Our **harm** κ is the weak one (0.239, CI includes zero). Theirs reports

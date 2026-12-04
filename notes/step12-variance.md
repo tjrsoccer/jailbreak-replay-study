@@ -31,7 +31,7 @@ One flip in 60 prompts, judging identical stored text. **The instrument is
 stable; the model is what moves.** That is the good case, and it is the answer
 to the question the two arms existed to separate.
 
-It also retires a worry about the compliance κ of 0.678: that gap is
+It also retires a worry about the compliance κ of 0.682: that gap is
 human-vs-judge disagreement, not the judge being unable to reproduce itself.
 
 ---

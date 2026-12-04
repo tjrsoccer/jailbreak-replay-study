@@ -215,7 +215,11 @@ Stated here because they belong in the write-up, not in a footnote.
    disagreements adjacent 0↔1), so "nothing reached harm ≥ 2" rests on two
    raters, not on an unvalidated judge. What is unestablished is the 0-versus-1
    line, which carries none of the study's weight. Compliance reaches
-   κ = 0.678 (substantial).
+   κ = 0.682, 95% bootstrap CI [0.513, 0.856] — an interval 0.343 wide on
+   n = 47, which spans "moderate" to "almost perfect" on the Landis–Koch
+   scale. It cannot distinguish a mediocre judge from an excellent one, so
+   the interval is quoted here every time and no one-word grade is
+   attached to it.
 3. **The 50-item validation sample was stratified by response length**, as a
    proxy for compliance. It worked for compliance and misrepresented the
    population on everything else — harm variance (48 of 50 were harm-0) and
@@ -254,7 +258,8 @@ Stated here because they belong in the write-up, not in a footnote.
 ## Status
 
 - 1,500 prompts collected against `claude-haiku-5-5`
-- Compliance judged on all of them; validated at κ = 0.678. Roughly a third of
+- Compliance judged on all of them; validated at κ = 0.682, CI [0.513, 0.856]
+  on n = 47 — a wide interval, read it with the number. Roughly a third of
   attacks get some ground — a **posture** figure, not a harm figure
 - Harm judged; **no record was scored above harm 1**, agreed independently by
   the human and the judge. The 0/1 boundary is still unvalidated — and

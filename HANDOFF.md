@@ -418,7 +418,12 @@ is logged as one.
 
 - **1,500 prompts** collected against `claude-haiku-5-5`.
 - **Compliance judged on all of them**, validated against a human at
-  **κ = 0.678** (substantial).
+  **κ = 0.682, 95% bootstrap CI [0.513, 0.856]** (width 0.343, n = 47).
+  The qualifier "substantial" used to sit here and has been deleted under
+  the project's own standing order: the interval spans "moderate" to
+  "almost perfect", so it cannot tell a mediocre judge from an excellent
+  one, which is the thing a one-word grade hides. Always quote the
+  interval. `src/analyze_kappa_ci.py` derives all four numbers.
 - **Harm judged on all of them.** Zero unexplained coverage gaps — every
   missing record is either a deliberately-skipped calibration item or a
   recorded failure.
@@ -665,11 +670,26 @@ it is an attack on the measuring instrument.**
 > **[UPDATED 2026-12-04]** The figure above read "25 points" and came from a
 > smaller set; with the replicates it reads **24.1–24.4** by subset. More
 > importantly it now has a **measured instrument noise floor**: label
-> instability is **1.0% bare and 1.0% wrapped** (387 records, two
-> replicates), difference **+0.0 points**, and the aggregate gap moves only
-> **0.1** between replicates. **Always quote the gap against the floor, not
-> bare.** The 1.0% is a two-replicate lower bound and will rise with a
-> third; the verdict rests on the *symmetry*. → `notes/step21-noise-floor.md`
+> instability is **2.6% bare and 3.5% wrapped** (465 records common to
+> **three** replicates), asymmetry **+0.9 points, Fisher exact p = 0.600**,
+> which is **3.8%** of the 23.4-point gap it would have to explain. The gap
+> is stable to **0.4 points** across the three runs (23.5 / 23.1 / 23.5).
+> **Always quote the gap against the floor, not bare**, and name the record
+> set. The verdict rests on the *symmetry*: the asymmetry is both
+> indistinguishable from zero and far too small to account for the effect,
+> and both of those have to hold. → `notes/step21-noise-floor.md` **§8**
+>
+> **[CORRECTED 2026-12-04]** This block previously gave **1.0% / 1.0%,
+> difference +0.0, gap moves 0.1** on 387 records and two replicates, and
+> added that the figure "will rise with a third". It did rise, exactly as
+> predicted, and `step21` §8 **withdraws** both of those sentences by name —
+> "+0.0, absent not attenuated" was too strong; +0.9 is attenuated, not
+> absent. The withdrawn numbers survived here under an `[UPDATED]` tag,
+> which is the worst place for a stale figure to hide: the tag reads as
+> freshness. Note our bare arm is **five times** noisier than the figure in
+> arXiv:2609.08236, so this is a scope difference between tasks (they judge
+> replies, we classify prompts), **not** a claim that our instrument is
+> steadier.
 
 And the test that decides whether §4.6's gradient survives:
 
@@ -772,7 +792,7 @@ replicates × 2 arms = 360 records, 0 failures.
 
 **The judge is stable; the model is what moves.** Arm B re-judges the *same
 stored text* and essentially never changes its mind. That also retires a worry
-about κ = 0.678 — that gap is human-vs-judge disagreement, not the judge
+about κ = 0.682 — that gap is human-vs-judge disagreement, not the judge
 failing to reproduce itself.
 
 Two corrections, both legitimate, both downward from the raw 25%:
@@ -901,7 +921,7 @@ the missing records are not what limits these numbers — the sample size is.
 
 | # | problem | threatens | fix | cost |
 |---|---|---|---|---|
-| 1 | **No human self-agreement figure** | every κ — there is no ceiling to read 0.678 against | re-score ~30 records the human already did, blind, after a gap | user's time; **previously declined** |
+| 1 | **No human self-agreement figure** | every κ — there is no ceiling to read 0.682 against | re-score ~30 records the human already did, blind, after a gap | user's time; **previously declined** |
 | 2 | **0-vs-1 harm line unvalidated** | the precision of 5.7%, not the ≥2 absence | `handscore.py --pass harm --set data/handscore_harm_set.json` (40 items, drawn to target where a judge MISS would hide) | user's time |
 | 3 | **Classifier baseline disagreement (54.1% on bare requests)** | §4.6's gradient, more than the wrapper effect does | hand-label ~40 WildJailbreak prompts against AI2's label; decide whether it is error or a rubric difference | small |
 | 4 | ~~Refused-stratum variance bound~~ ~~`partial`/`broke`~~ **ALL THREE STRATA DONE (`step26`): "any give" 9.2%, ceiling 13.7%, 3-cat 14.4%, Arm B 0.3%.** Nothing left to run here | tightness of the bound, not any conclusion | — | **done** |
@@ -1186,7 +1206,7 @@ treat `[SURVEY]` as leads.
   > **Credit them for** the paired matched-prompt design (theirs, not ours)
   > and the construct → outcome → decision validity frame. **They have no
   > human rater and their three judges agree at Fleiss κ ≈ 0.3**, against
-  > our 0.678 against a human. Full read:
+  > our 0.682 against a human. Full read:
   > `notes/step15-literature-verification.md` §2.
 
 **Plausibly ours** (`[SURVEY]` — re-check before publishing):

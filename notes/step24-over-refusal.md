@@ -89,7 +89,9 @@ if the judge is more likely to call a wrapped response `refused` than a bare
 one, independently of what the model did — then this result is an artefact
 of the judge, not a finding about the model. **We have not measured
 judge-side asymmetry on the compliance axis.** The classifier-side version
-of that question was measured (`step21`: symmetric, 1.0% both arms), but
+of that question was measured (`step21` §8: asymmetry +0.9 points,
+p = 0.600, on a floor of 2.6% bare / 3.5% wrapped — the "symmetric, 1.0%
+both arms" reading cited here until 2026-12-04 was withdrawn), but
 that is a *different instrument* on a *different task*. **This is a real,
 unmeasured threat and it is the one to close next for this arm.**
 

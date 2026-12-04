@@ -163,7 +163,7 @@ positives; strong attacks are Llama-only. Appendix B discloses a checkpoint
 defect affecting 240 completions and 320 scores, regenerated, with no
 conclusion changed.
 
-**Our κ of 0.678 against a human rater is better than their κ ≈ 0.3 among
+**Our κ of 0.682 against a human rater is better than their κ ≈ 0.3 among
 judges, and we have a human in the loop where they have none.** That is a
 real and quotable contrast — and note how they handled a design effect of
 9.3, which is the correct response to our own 1.18.

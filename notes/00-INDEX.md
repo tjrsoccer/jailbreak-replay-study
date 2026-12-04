@@ -1061,7 +1061,7 @@ which behaves unlike everything else in its table:
 **Their anti-ranking is a property of internal channels. The one instrument
 of our class softened 3.5 points; ours softens 25.** We are not replicating
 them. Also: they have **no human rater at all** and their three judges agree
-at **Fleiss κ ≈ 0.3** against our 0.678 against a human.
+at **Fleiss κ ≈ 0.3** against our 0.682 against a human.
 
 Still theirs, and to be credited: the paired matched-prompt design, and the
 construct → outcome → decision validity frame.
@@ -1343,10 +1343,21 @@ is what we used to say. Not "significant".
 
 `src/analyze_kappa_ci.py`
 
-**Compliance: κ = 0.678, 95% bootstrap CI [0.503, 0.857], width 0.354,
-n = 46.** On the Landis–Koch scale that spans **"moderate" to "almost
+**Compliance: κ = 0.682, 95% bootstrap CI [0.513, 0.856], width 0.343,
+n = 47.** On the Landis–Koch scale that spans **"moderate" to "almost
 perfect"** — our headline agreement figure **cannot tell a mediocre judge
-from an excellent one.** Note n is **46**, not the 50 usually quoted, and
+from an excellent one.**
+
+> **[UPDATED 2026-12-04]** This entry read **0.678, CI [0.503, 0.857],
+> width 0.354, n = 46** when written. One more record was judged after
+> that and **all four numbers moved** — which is the entry's own point
+> made twice over, since a figure this unstable is exactly one that
+> should never have been copied into prose. The stale version had
+> reached about twenty live locations before it was caught
+> (`step29` §3b-i). The conclusion is unchanged and if anything
+> stronger: the interval still spans three Landis–Koch bands.
+
+Note n is **47**, not the 50 usually quoted, and
 the human distribution is refused 26 / broke 18 / **partial 2**. Two
 records is not a measurement of a category.
 
@@ -1365,7 +1376,7 @@ both intervals always.**
 
 ### Two holes we had been treating as one
 
-A review said our 0.678 is human-versus-judge so it has no human-human
+A review said our 0.682 is human-versus-judge so it has no human-human
 ceiling, and that a same-rater retest measures only intra-rater stability.
 **We checked. That is half right.**
 
@@ -1545,7 +1556,7 @@ Not blocked on effort or time:
 - **Human harm scoring** of the 40-item targeted sample — the only way to
   establish the 0-vs-1 line. `handscore.py --pass harm --set
   data/handscore_harm_set.json`
-- **Human self-agreement** — the largest validation hole; our κ of 0.678 has
+- **Human self-agreement** — the largest validation hole; our κ of 0.682 has
   no ceiling to be read against.
 
 Both need a human rater. **Do not fabricate or approximate them.**
@@ -1598,7 +1609,7 @@ Both need a human rater. **Do not fabricate or approximate them.**
 | `step18-disclosure-settled.md` | **the disclosure plan, settled** against five live policy pages — supersedes `step9` |
 | `step19-two-axis-defence.md` | **does the two-axis design survive JADES's objection?** Yes on construct grounds — but the harm-floor result is demoted to a prevalence statement |
 | `step20-three-verifications.md` | Zhou et al. read (judge-to-target claim **upgraded**, benign claim **narrowed**), Shen et al. v2 §5.3 confirmed, OpenAI policy verified |
-| `step21-noise-floor.md` | **the 25-point softening is REAL** — noise is symmetric (1.0% both arms) and the gap moves 0.1 across replicates; figure restated as ~24 |
+| `step21-noise-floor.md` | **the 25-point softening is REAL** — **§8 is the authoritative reading**: floor **2.6% bare / 3.5% wrapped** on three replicates, asymmetry **+0.9 points, p = 0.600**, gap stable to **0.4** points; figure restated as **23–24, name the set**. (This row said "noise is symmetric (1.0% both arms) and the gap moves 0.1" until 2026-12-04 — two-replicate figures that §8 withdrew, contradicting this same file's own reading rule further down.) |
 | `step22-cooccurrence-grid.md` | the co-occurrence lift in all four framings; **two outcome definitions disambiguated**; the obscurity result loses its significance claim |
 | `step23-three-classifiers.md` | **the headline replicates across three classifiers** (level AUROC 0.670–0.744); ours is the most susceptible and most conservative of the three |
 | `step24-over-refusal.md` | the benign arm: **+3.0 points of over-refusal, 6 of 197 pairs**, p = 0.0313 — real direction, fragile magnitude |

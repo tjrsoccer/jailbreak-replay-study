@@ -131,7 +131,7 @@ al. validated their ChatGLM judge on 400 manual labels — accuracy 0.898, F1
 
 **That is the gap our study fills.** Accuracy against a single human labeller
 assumes the human is correct; a kappa measures whether two raters can be made
-to agree at all. Our compliance κ = 0.678 is a different and stronger claim
+to agree at all. Our compliance κ = 0.682 is a different and stronger claim
 than "the judge agrees with a human 89.8% of the time". It is also why the
 missing *self*-agreement figure matters so much: without it there is no ceiling
 to read the kappa against.

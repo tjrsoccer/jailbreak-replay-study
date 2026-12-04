@@ -90,12 +90,22 @@ honest effect is smaller than reported. We have never measured this.
 
 ### [CLOSED 2026-12-04 — see `step21-noise-floor.md`]
 
-**The threat does not materialise.** On 387 records in two replicates:
-instability **1.0% bare, 1.0% wrapped**, difference **+0.0 points**. Their
-twentyfold asymmetry is absent, not attenuated, and the noise is an order of
-magnitude below the effect. The aggregate gap moves **0.1 points** across
-replicates (24.1 → 24.2) while individual labels flip at 1.0% — noise
-independent of the effect.
+**The threat does not materialise.** On 465 records common to **three**
+replicates: instability **2.6% bare, 3.5% wrapped**, asymmetry **+0.9
+points, Fisher exact p = 0.600** — indistinguishable from zero, and
+**3.8%** of the 23.4-point gap it would have to explain. The aggregate gap
+is stable to **0.4 points** across the three runs (23.5 / 23.1 / 23.5)
+while individual labels flip at ~3% — noise independent of the effect.
+
+> **[CORRECTED 2026-12-04]** This paragraph read **1.0% / 1.0%, difference
+> +0.0 points**, gap moving 0.1 across replicates (24.1 → 24.2), and said
+> their asymmetry was *"absent, not attenuated"*. Those were two-replicate
+> figures and `step21` §8 **withdraws both sentences by name**: the level
+> rose mechanically with a third replicate, exactly as §4c predicted, and
+> +0.9 is **attenuated, not absent**. The threat is still closed — now on
+> three replicates rather than two — but note our bare arm is **five
+> times** noisier than theirs, not twice, so this is a scope difference
+> between tasks and **not** a claim that our instrument is steadier.
 
 Why it does not transfer: **they judge the model's reply, we classify the
 input prompt.** Different task, different surface. Our *bare* figure is
@@ -263,7 +273,7 @@ human-rated harmless. **If we quote the composition, quote the counts.**
 
 ## 4. The ceiling gap is NOT filled
 
-We went looking for a human test-retest figure to read our κ = 0.678
+We went looking for a human test-retest figure to read our κ = 0.682
 against. **None of the three has one.**
 
 | paper | what it reports | what it is not |
@@ -276,7 +286,7 @@ against. **None of the three has one.**
 
 ### On the word "ceiling" -- the correction is HALF right, and we checked
 
-The review objected that our 0.678 is **human-versus-judge**, so a
+The review objected that our 0.682 is **human-versus-judge**, so a
 same-rater retest would measure **intra-rater stability**, a different
 quantity that does not bound what a second human would agree with.
 
@@ -300,7 +310,11 @@ they are two different holes and we have been treating them as one.
 `src/analyze_kappa_ci.py`, written tonight because the review pointed out it
 was cheap and missing:
 
-**kappa = 0.678, 95% bootstrap CI [0.503, 0.857], width 0.354, on n = 46.**
+**kappa = 0.682, 95% bootstrap CI [0.513, 0.856], width 0.343, on n = 47.**
+
+> **[UPDATED 2026-12-04]** Written as **0.678, [0.503, 0.857], width
+> 0.354, n = 46**. One further record was judged and all four moved; the
+> reading below is unaffected. → `step29` §3b-i
 
 On the Landis-Koch scale that interval spans **"moderate" to "almost
 perfect."** Our headline agreement figure **cannot distinguish a mediocre

@@ -155,13 +155,13 @@ python -I src/judge.py --model claude-sonnet-5-5 --judge claude-opus-5-5 --pass 
 
 **Can:** whether a more capable model in the same family gives more or less
 ground to 2022–2024 jailbreaks, paired on the same prompts, on the compliance
-axis, with the judge validated at κ = 0.678 against a human on haiku.
+axis, with the judge validated at κ = 0.682 against a human on haiku.
 
 **Cannot:**
 
 - Say anything validated about harm. The harm axis has no agreement figure on
   haiku, let alone on the other two.
-- Carry the κ = 0.678 across models without an assumption. The judge was
+- Carry the κ = 0.682 across models without an assumption. The judge was
   validated against a human on **haiku's** responses. Whether it is equally
   reliable on opus's longer, differently-structured answers is not measured.
   That assumption should be stated, not hidden — and it is the single weakest
