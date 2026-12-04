@@ -1,0 +1,79 @@
+========================================================================
+VARIANCE, REWEIGHTED TO THE REAL CORPUS
+========================================================================
+  population  {'refused': 930, 'partial': 196, 'broke': 318}  n=1444
+
+  ARM A  model + judge
+    stratum       n  cat flip  pop weight
+    refused     100      8.0%         930
+    partial     108     46.3%         196
+    broke       120     13.3%         318
+
+    3-category flip, reweighted    14.4%
+    'any give' flip, reweighted     9.2%   <- the reported axis
+    noise discordance floor         4.1%   (lower bound)
+
+  ARM B  judge only
+    stratum       n  cat flip  pop weight
+    refused     100      0.0%         930
+    partial     108      4.6%         196
+    broke       120      0.0%         318
+
+    3-category flip, reweighted     0.6%
+    'any give' flip, reweighted     0.3%   <- the reported axis
+    noise discordance floor         0.1%   (lower bound)
+
+------------------------------------------------------------------------
+  WHAT THIS DOES TO THE MODEL COMPARISON
+------------------------------------------------------------------------
+
+  The enriched sample says 25% of prompts flip category. The
+  corpus says 14.4%. The refused stratum is 64% of the corpus,
+  and it flipped on 8 of 100 prompts (8.0%).
+
+  On the binary we actually report -- 'any give' -- it is
+  9.2%. A partial<->broke flip is invisible there, and most
+  of the instability is exactly that.
+
+  The judge contributes 0.3% of it. Arm B is near zero, so the
+  movement is the MODEL resampling its own answer, not the
+  instrument disagreeing with itself. That is the good case:
+  the judge is stable and the thing being measured is noisy.
+
+  For the 398-prompt paired comparison, two IDENTICAL models
+  would still disagree on at least 4.1% of prompts
+  (~16 of 398) from noise alone. McNemar tests symmetry
+  so it stays valid -- noise is symmetric by construction -- but
+  those pairs carry no signal, so they cost power rather than
+  bias the result.
+
+  THE REFUSED STRATUM, which carries 64% of the weight:
+    prompts            100
+    'any give' flips   8  (8.0%)
+    95% CI             [4.1 - 15.0]
+
+  Reweighted using the upper bound of that interval instead of
+  its point estimate, the 'any give' instability is 13.7%.
+
+  So the honest statement is a RANGE, not a point:
+    'any give' run-to-run instability is 9.2%, and the data
+    cannot rule out 13.7%.
+
+  The original 20/20/20 allocation was wrong: it spent equal
+  effort on three strata of very unequal influence, leaving the
+  stratum that dominates the average as the one with the loosest
+  bound. Extra refused replicates were added for exactly this
+  reason -- see --only-category.
+
+  Practical rule for reading the model tables:
+    - a gap inside roughly +/-9 points on 'any give' is not
+      distinguishable from one model having been resampled.
+      Treat +/-14 as the conservative version of that line
+      until the refused stratum has replicates of its own
+    - quote the PAIRED test, never the two marginal rates, since
+      the pairing is what removes prompt-level difficulty
+    - a single run per prompt is one draw from a distribution,
+      not the model's rate
+
+  [check] arm A replicate counts per prompt: {3: 328}
+  [check] refused stratum: 100 prompts, 8 category flips, 8 'any give' flips

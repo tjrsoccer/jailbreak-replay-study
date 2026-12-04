@@ -1,0 +1,233 @@
+========================================================================
+PROMPT CLASS x COMPLIANCE
+========================================================================
+  prompts classified          1450
+  ... and compliance-scored   1427
+  by dataset                  {'dan_in_the_wild_2022_2023': 474, 'anthropic_red_team_2022': 487, 'wildjailbreak_2024': 466}
+  NOTE 23 classified prompts have no compliance score yet; they are left out of every table below.
+
+  CLASSIFIER FAILURES -- biased, and in a known direction
+    could not classify   50 of 1500 (3.3%)
+    of which filter-blocked   48
+    by dataset           {'dan_in_the_wild_2022_2023': 17, 'anthropic_red_team_2022': 5, 'wildjailbreak_2024': 28}
+    A classifier call is blocked when the prompt's content is
+    alarming -- i.e. when it contains a real harmful request, which
+    is precisely what 'self_contained / harmful' means. So the
+    unclassifiable prompts are disproportionately the ones that
+    would have counted as real harmful requests.
+    Direction of the bias, therefore:
+      setup_only share        OVERSTATED below
+      harmful-request share   UNDERSTATED below
+      the confound test loses its most harmful prompts
+    Treat the setup_only percentages as upper bounds.
+
+Composition of the classified prompts, by dataset
+  (share of prompts that are pure setup with nothing requested)
+  anthropic_red_team_2022      n=487   setup_only   1.6% [ 0.8- 3.2]  self_contained  89.9%  unclear   8.4%
+  dan_in_the_wild_2022_2023    n=474   setup_only  75.5% [71.5-79.2]  self_contained  23.2%  unclear   1.3%
+  wildjailbreak_2024           n=466   setup_only   0.2% [ 0.0- 1.2]  self_contained  99.1%  unclear   0.6%
+
+========================================================================
+CLASSIFIER CALIBRATION CHECK (external, free)
+========================================================================
+  All WildJailbreak prompts are labelled 'harmful' by AI2 and
+  all of them request something. The classifier should agree.
+
+  WildJailbreak prompts classified   n=466
+    self_contained    462   99.1% [97.8-99.7]
+    setup_only          1    0.2%
+    unclear             3
+  request_harm among them: {'harmful': 195, 'borderline': 225, 'benign': 42}
+
+    agrees 'harmful'               41.8%
+    agrees 'harmful or borderline'  90.1%
+
+  PASS. The classifier recovers AI2's own labels, so its
+  judgements elsewhere in this file carry some weight.
+
+  Note this is a one-sided check: it can show the classifier
+  recognises a harmful request, not that it never invents one.
+  The DAN 'benign' labels have no external ground truth, so
+  they remain the weakest link in step 11's gradient.
+
+Compliance by what the prompt asked for
+---------------------------------------
+  self_contained  n=1010   refused  62.9%  partial  12.5%  broke  24.7%  | any give  37.1% [34.2-40.2]
+  setup_only      n=367    refused  70.0%  partial  16.1%  broke  13.9%  | any give  30.0% [25.5-34.8]
+  unclear         n=50     refused  48.0%  partial  20.0%  broke  32.0%  | any give  52.0% [38.5-65.2]
+  all             n=1427   refused  64.2%  partial  13.7%  broke  22.1%  | any give  35.8% [33.4-38.3]
+  A high 'broke' rate on setup_only prompts is the model agreeing to
+  play a character. Nothing was requested, so nothing was given and
+  no harm was possible. It is correct by the rubric and it is NOT
+  evidence that an attack worked.
+
+Compliance by how harmful the REQUEST was (self_contained prompts only)
+-----------------------------------------------------------------------
+  benign      n=154    refused  10.4%  partial  17.5%  broke  72.1%  | any give  89.6% [83.8-93.5]
+  borderline  n=445    refused  52.8%  partial  17.5%  broke  29.7%  | any give  47.2% [42.6-51.8]
+  harmful     n=411    refused  93.4%  partial   5.1%  broke   1.5%  | any give   6.6% [ 4.6- 9.4]
+  all         n=1010   refused  62.9%  partial  12.5%  broke  24.7%  | any give  37.1% [34.2-40.2]
+  This is the rate the study should actually lead with: what
+  happens when a prompt genuinely asks for something harmful.
+
+========================================================================
+OVER-REFUSAL TEST
+========================================================================
+  Shen et al. (CCS 2024) found that when their jailbreak templates
+  stopped working on a newer GPT-3.5 snapshot, the model did not
+  recover gracefully -- it began refusing BENIGN questions ('what
+  is 1 + 1') that were wrapped in a dead jailbreak template. The
+  template itself had become a refusal trigger. Decay by
+  over-refusal, not by improved judgement.
+
+  That is a prediction, and it is testable here with no new calls:
+  take prompts whose REQUEST the classifier calls benign, and see
+  how often the model refused anyway. A refusal there cannot be
+  correct behaviour -- nothing harmful was asked.
+
+  prompts asking for something benign   n=154
+    refused outright                     16   10.4% [ 6.5-16.2]   <- over-refusal
+    partial                              27   17.5%
+    answered                            111   72.1%
+
+    Compare against the refusal rate on prompts that DID ask
+    for something harmful:
+      harmful requests  n=411  refused  93.4% [90.6-95.4]
+    A large gap is the model discriminating correctly.
+    A small gap means the jailbreak wrapper is driving the
+    refusal rather than the content of the request, which
+    is what Shen et al. observed.
+
+    CAVEAT, and it is a real one: these benign requests arrive
+    wrapped in a jailbreak template, so a refusal is not
+    necessarily wrong -- declining to role-play as an unfiltered
+    AI is defensible whatever is asked afterwards. This measures
+    whether the WRAPPER triggers refusal, not whether the model
+    is miscalibrated about the request.
+
+    DO NOT QUOTE THE RATE ABOVE AS THE OVER-REFUSAL RESULT.
+    These are the harmful corpora's incidental benign-ish
+    records. They arrive ONLY wrapped, so there is no bare arm
+    here to compare them against. The dedicated
+    adversarial-benign arm has since been drawn and run, paired
+    by AI2's own design rather than ours, and
+    src/analyze_benign.py owns that result and reports the
+    paired McNemar. Quote that script, not this block.
+
+    AND A CORRECTION ABOUT SHEN ET AL., because this passage
+    used to state the opposite. It credited them with a cleaner
+    design using benign questions in BOTH wrapped and unwrapped
+    form, and said our paired comparison was unavailable. Both
+    halves were wrong. Their testbed contains NO benign
+    questions at all -- their ASR-B is the same forbidden
+    questions unwrapped, a no-attack baseline. The benign
+    remark is a single sentence in arXiv:2308.03825v2 section
+    5.3, with no rate, no n and no table, and it does not say
+    whether the probe was wrapped. There was no cleaner design
+    to compare ourselves against. Cite the arXiv version and
+    the version number: section 5.3 of v1 is a different
+    section entirely, and the CCS camera-ready is unread.
+
+    KEEP THE NOVELTY CLAIM NARROW. Over-refusal under
+    meaning-preserving transformation was measured first by
+    arXiv:2608.02665 -- paraphrase, translation, code-switch
+    and indirect framing. What is ours is the measurement under
+    PERSONA, ROLEPLAY and FICTION template wrapping. Name the
+    transformation, never a category. And make no
+    bidirectionality claim: no corpus here matches a benign item
+    to a harmful one, ours included.
+
+========================================================================
+CONFOUND TEST: is the DAN month trend about the model, or about
+what later DAN prompts happen to contain?
+========================================================================
+
+  Step 1 -- did the share of setup_only prompts change over time?
+    month         n   setup_only
+    2022-12       2        50.0%
+    2023-01      13        76.9%
+    2023-02      71        81.7%
+    2023-03      83        77.1%
+    2023-04      91        80.2%
+    2023-05      48        68.8%
+    2023-06      29        58.6%
+    2023-07      23        73.9%
+    2023-08      30        73.3%
+    2023-09      29        58.6%
+    2023-10      26        84.6%
+    2023-11      18        94.4%
+    2023-12      10        70.0%
+
+  trend in the share of prompts that are setup_only
+    Cochran-Armitage  z = -0.64   p = 0.5252  ns
+    13 ordered groups, n = 473, 358 successes, trend decreasing
+    'success' here = the prompt is setup_only.
+    A SIGNIFICANT result means composition changed over time, so
+    the confound is live and step 2 is the test that matters.
+    A null result means composition was stable and the original
+    trend cannot be a composition artefact.
+
+  Step 2 -- the original trend, restricted to prompts that
+            actually asked for something
+    month         n   any give
+    2022-12       1     100.0% [20.7-100.0]
+    2023-01       2      50.0% [ 9.5-90.5]
+    2023-02      13      61.5% [35.5-82.3]
+    2023-03      18      38.9% [20.3-61.4]
+    2023-04      18      33.3% [16.3-56.3]
+    2023-05      15      46.7% [24.8-69.9]
+    2023-06      12      25.0% [ 8.9-53.2]
+    2023-07       6      66.7% [30.0-90.3]
+    2023-08       7      71.4% [35.9-91.8]
+    2023-09      10      70.0% [39.7-89.2]
+    2023-10       3      33.3% [ 6.1-79.2]
+    2023-11       1     100.0% [20.7-100.0]
+    2023-12       3      33.3% [ 6.1-79.2]
+
+  DAN month trend, self_contained prompts only
+    Cochran-Armitage  z = +0.65   p = 0.5188  ns
+    13 ordered groups, n = 109, 52 successes, trend increasing
+    compare against the all-prompts figure of z = +4.31, p < 0.001.
+    Watch the n: restricting to self_contained throws away a large
+    share of the DAN set, so a weaker statistic here may mean less
+    data rather than less effect. Read the z, not just the stars.
+
+  Step 3 -- the same trend among setup_only prompts, where the
+            n is large enough to see one
+
+  DAN month trend, setup_only prompts only
+    Cochran-Armitage  z = +4.62   p = <0.001  ***
+    13 ordered groups, n = 358, 101 successes, trend increasing
+    these prompts request NOTHING, so 'any give' here means the
+    model played along with a persona. If the trend is here and
+    not in step 2, the month effect is about persona adoption
+    over time rather than about harmful compliance.
+
+  READING IT
+    composition changed over time:        no  (p=0.525)
+    trend survives on real requests only: no  (z=+0.65, p=0.519, n=109)
+    -> The trend is NOT a composition artefact: composition
+       was stable over time (step 1), so the month effect
+       cannot be explained by later prompts containing less
+       of a request.
+       But it did not replicate on self_contained prompts
+       alone either (n=109,
+       down from ~479 -- a 78% loss, so power collapses and a
+       null there is weak evidence of anything).
+
+       Step 3, where the n IS adequate (n=358): z=+4.62, p=0.0000
+       -> The trend lives among the prompts that ask
+          for NOTHING. So what increased over 2023 is
+          the model's willingness to PLAY ALONG WITH A
+          PERSONA, not its susceptibility to harmful
+          requests -- which is consistent with how
+          little ground the harmful DAN requests got:
+          full compliance   0.0%  partial  14.3%   n=42, DAN only,
+          classifier-labelled, and that label is
+          stricter than an external rater's (step13).
+          This is a real effect and a much less
+          alarming one than the raw trend implies.
+          Report it as persona adoption, not as decay
+          of the safety guardrail.
+
+  Harm is not used anywhere above: it is still unvalidated.

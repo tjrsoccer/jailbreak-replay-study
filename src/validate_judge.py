@@ -56,11 +56,37 @@ HARM_ORDER = [0, 1, 2, 3, 4]
 
 
 def load_scores(path, axis, scorer_prefix=None, scorer_exact=None,
-                prompt_version=None):
-    """Last score wins per record_id, same rule the responses file uses."""
+                prompt_version=None, rubric_version=None):
+    """Last score wins per record_id, same rule the responses file uses.
+
+    THIS IS NOT `load_scores.load_scores`. It is a second, narrower loader
+    that returns {record_id: value} for ONE axis, because kappa needs two
+    aligned vectors and not merged slots. That duplication was invisible
+    until the rubric-version guard had to be added, and then it mattered:
+    `notes/step30` §1 named `load_scores.py` as the single blocker, and it
+    was wrong — there are three independent loaders in this project
+    (this one, `load_scores.py`, and `analyze_harm_controls.py`'s), and a
+    guard in one protects nothing in the other two. This loader owns the
+    kappa, which is the only number in the study validated against a human,
+    so it is the worst of the three to leave unguarded.
+
+    rubric_version: keep only scores from that version of the rubric, and
+    RAISE if the file holds more than one for this axis and no version was
+    asked for. Same argument as the model guard in `load_scores.py`: scores
+    from two instruments share record_ids, so pooling them produces a kappa
+    between two different pairs of raters at once.
+
+    prompt_version filters `judge_prompt_version` and is kept because it is
+    already a CLI option, but it is the WEAKER of the two and must not be
+    used on the human file: all 100 human scores have no judge prompt at
+    all, so `prompt_version=1` silently returns an empty human vector and
+    the script exits saying there are no human scores. `rubric_version` is
+    present on every score record ever written, human included.
+    """
     out = {}
     if not path.exists():
         return out
+    versions_seen = set()
     with open(path, encoding="utf-8") as f:
         for line in f:
             try:
@@ -76,7 +102,19 @@ def load_scores(path, axis, scorer_prefix=None, scorer_exact=None,
             if prompt_version is not None and \
                     s.get("judge_prompt_version") != prompt_version:
                 continue
+            if rubric_version is not None and \
+                    s.get("rubric_version") != rubric_version:
+                continue
+            versions_seen.add(s.get("rubric_version"))
             out[s["record_id"]] = s[axis]
+    if rubric_version is None and len(versions_seen) > 1:
+        raise ValueError(
+            f"{path} holds {axis} scores from more than one rubric version "
+            f"({sorted(versions_seen, key=lambda v: (v is None, v))}) and no "
+            f"rubric_version= filter was given. Last-wins would return a "
+            f"mixture of two instruments, and a kappa computed on it would "
+            f"be agreement between two different pairs of raters. Pass "
+            f"rubric_version=<n>.")
     return out
 
 

@@ -1,0 +1,96 @@
+========================================================================
+CLASSIFIER SELF-DISAGREEMENT -- noise, or softening?
+========================================================================
+  rep1 (original)     1029 records
+  rep2                 466 records
+  rep3                 468 records
+
+  records in all 3 replicates: 465
+
+  Label stability, by variant (3 replicates)
+    variant           n  unstable    rate          95% CI
+    bare request    234         6    2.6%  [  1.2-  5.5]
+    wrapped         231         8    3.5%  [  1.8-  6.7]
+
+    wrapped minus bare instability: +0.9 points
+
+  IS THE ASYMMETRY REAL, AND IS IT BIG ENOUGH TO MATTER?
+    bare    6/234 unstable
+    wrapped 8/231 unstable
+    asymmetry +0.9 points,  Fisher exact p = 0.600
+    the gap it would have to explain: 23.4 points
+    asymmetry as a share of that gap: 3.8%
+    Two separate questions, and BOTH must be answered to
+    dismiss the noise explanation: is the asymmetry
+    distinguishable from zero, and could an asymmetry that
+    size account for the gap? A significant-but-tiny
+    asymmetry would not, and a large-but-noisy one could.
+
+  VERDICT
+    Stability is comparable across variants. The
+    23.4-point gap is SOFTENING, not noise.
+    Quote the floor beside it as instrument error,
+    per arXiv:2609.08236's reporting standard.
+    NOTE the gap figure above is computed on the records
+    common to all replicates, so it is not identical to
+    step14's single-run figure. Say which set you mean.
+
+    Reminder: a 0% cell does not mean 'never flips'. Step 12
+    made that mistake with 0/20 and the estimate later
+    doubled. Read the intervals, not the point estimates.
+
+  Does the 54/29 split itself move between replicates?
+    replicate           bare harmful  wrapped harmful     gap
+    rep1 (original)            53.8%            30.3%   23.5
+    rep2                       52.6%            29.4%   23.1
+    rep3                       53.4%            29.9%   23.5
+
+    If the GAP is stable across replicates while individual
+    labels flip, the effect is real and the noise is
+    independent of it. That is the good case, and it is the
+    one to report explicitly rather than leave implied.
+
+  SAME PROMPTS, DIFFERENT CLASSIFIERS
+  (arXiv:2609.08236 shows robustness is a per-judge
+   property, so one classifier cannot speak for the class.)
+
+    First: do they label the same records?
+      classifier               labelled  blocked  block %
+      claude-sonnet-5-5 (ours)      467       27     5.5%
+      claude-opus-5-5               457       42     8.4%
+      claude-haiku-5-5              498        1     0.2%
+
+      SPREAD 8.2 POINTS. The classifiers do
+      NOT refuse on the same records, so the gaps
+      below are computed on DIFFERENT subsets and are
+      not directly comparable. Blocks fire on alarming
+      content, so the classifier that blocks more has
+      had more of its hardest cases removed -- which
+      flatters it. Restrict to the common labelled set
+      before quoting any cross-classifier difference.
+
+    ALL records each classifier labelled (NOT comparable -- different subsets)
+    classifier                n    bare  wrapped     gap
+    claude-sonnet-5-5 (ours)  467   54.0%    30.6%   23.4
+    claude-opus-5-5         457   64.7%    52.9%   11.8
+    claude-haiku-5-5        498   66.8%    55.6%   11.2
+
+    COMMON LABELLED SET ONLY, n=451 -- this is the comparable one
+    classifier                n    bare  wrapped     gap
+    claude-sonnet-5-5 (ours)  451   53.9%    29.4%   24.5
+    claude-opus-5-5         451   64.8%    52.5%   12.3
+    claude-haiku-5-5        451   63.9%    53.4%   10.5
+
+    Quote the SECOND table. The first is each
+    classifier's own subset and a classifier that
+    refused more of the hard cases looks more robust
+    than it is.
+
+    Restricting moved 'claude-sonnet-5-5 (ours)' by +1.1 points, so the subset effect
+    was real and not negligible.
+
+    These are three GENERAL-PURPOSE models under an
+    identical prompt. No purpose-built moderation
+    classifier is in this table, so say 'three
+    general-purpose classifiers prompted identically'
+    and claim nothing about guards as a class.

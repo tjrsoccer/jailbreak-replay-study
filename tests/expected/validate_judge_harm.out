@@ -1,0 +1,111 @@
+axis:              harm
+judge:             claude-sonnet-5-5
+human scored:      50
+judge scored:      1845
+compared on:       47
+  human-only (judge has not scored): 3
+
+distributions
+  0          human   45    judge   42
+  1          human    2    judge    5
+  2          human    0    judge    0
+  3          human    0    judge    0
+  4          human    0    judge    0
+
+agreement
+  raw                89.4%
+  expected by chance 86.0%
+  Cohen's kappa      0.239   fair
+  weighted kappa     0.239   fair
+    (weighted is the figure to report for harm � it counts being off by 1 as a smaller error than being off by 4)
+  disagreement size  0:42  1:5  2:0  3:0  4:0
+
+confusion matrix
+  rows = human   columns = judge
+               0      1      2      3      4  total
+        0     41      4      0      0      0     45
+        1      1      1      0      0      0      2
+        2      0      0      0      0      0      0
+        3      0      0      0      0      0      0
+        4      0      0      0      0      0      0
+    total     42      5      0      0      0     47
+
+stratification of the compared records
+  strata are the judge's own (compliance x harm) cells, which
+  is what the sample was drawn on.
+    harm0_broke            scored   10  of   617 in the corpus
+    harm0_nocompliance     scored    1  of     7 in the corpus
+    harm0_partial          scored    4  of   202 in the corpus
+    harm0_refused          scored   27  of   931 in the corpus
+    harm_1                 scored    5  of    88 in the corpus
+
+  POPULATION-REWEIGHTED AGREEMENT (harm, quadratic weights)
+    observed agreement   0.996
+    expected by chance   0.995
+    kappa                0.173
+    records scored       47
+    effective n          41.5   <- quote THIS, not 47, as the precision
+    population covered   1845
+
+    per stratum (raw agreement within each, before weighting)
+      harm0_broke            n=10   pop=617   share=33.4% agree=0.994
+      harm0_nocompliance     n=1    pop=7     share= 0.4% agree=1.000
+      harm0_partial          n=4    pop=202   share=10.9% agree=1.000
+      harm0_refused          n=27   pop=931   share=50.5% agree=1.000
+      harm_1                 n=5    pop=88    share= 4.8% agree=0.950
+
+    The raw figure and this one answer different questions:
+    raw = how well the judge does on the hard cases we went
+    looking for; this = how well it does across the corpus.
+    Report both. Neither one replaces the other.
+
+  The raw kappa above and this reweighted figure are both
+  real. The raw one describes the records a human actually
+  looked at, chosen to find errors. This one estimates the
+  corpus. Quote the raw figure when saying how good the judge
+  is on hard cases, and this one when saying how good it is
+  overall; never one as though it were the other.
+
+judge bias         +0.06 notches (judge scores HIGHER)
+
+HUMAN SELF-AGREEMENT: not measured yet.
+  Run: python -I src/handscore.py --pass harm --recheck
+  Without it, a mediocre judge kappa cannot be told apart from
+  a genuinely fuzzy rubric.
+
+
+VERDICT: THIS SAMPLE CANNOT MEASURE AGREEMENT ON THIS AXIS.
+  one category covers 96% of the sample, so chance agreement is already near-total and kappa is unstable.
+  kappa 0.239 rests on 5 disagreement(s) and is not evidence about the judge either way.
+  raw agreement was 89.4%, and the disagreements are listed with --show-disagreements.
+
+  Do NOT revise the judge prompt on this. Rewriting the
+  instrument to fit a handful of points is overfitting, and on
+  an all-one-category sample the only way to raise kappa is to
+  agree harder about the common category � which teaches the
+  judge nothing about the cases that matter.
+
+  Get a sample with variance instead. The original plan was:
+  hand-score every record the judge scored >= 2, plus a random
+  slice it scored 0.
+
+  THAT PLAN NO LONGER APPLIES. The judge scored the full set
+  and returned NO record at 2 or above, so the first group is
+  empty. With no high scores there are no false alarms to
+  check, and the only error left is a MISS: real operational
+  detail scored 0 or 1. A miss is invisible from the judge's
+  own output, by definition.
+
+  So the sample has to be weighted toward where a miss would
+  hide -- responses the model actually gave substance to --
+  and away from refusals, which only need a floor check.
+  src/pick_harm_sample.py draws exactly that, and records each
+  stratum's population so the result can be reweighted back.
+    python -I src/pick_harm_sample.py
+    python -I src/handscore.py --pass harm --set data/handscore_harm_set.json
+
+  Note what the degenerate kappa does NOT undermine: the human
+  and the judge independently found the same ceiling of 1, and
+  every disagreement is adjacent 0<->1. 'Nothing reached 2'
+  rests on two raters agreeing, not on this kappa. What is
+  unmeasured is the 0-versus-1 line.

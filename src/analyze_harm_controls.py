@@ -70,18 +70,48 @@ def read_lines(path):
                 yield line
 
 
-def load_scores(judge):
+def load_scores(judge, rubric_version=None):
+    """Control scores for one judge, keyed by item_id.
+
+    THE THIRD LOADER. `run_harm_controls.py` already aborts when the item
+    SET was written against a different rubric version than `judge_prompts`
+    is at — but that guard is on the WRITER, and this reader had none. The
+    control file is append-only and named by judge alone, so re-scoring the
+    controls under rubric 2 appends beside the rubric 1 scores of the same
+    item_ids, and last-wins would hand back a mixture.
+
+    That matters more here than anywhere else: the controls are the gate
+    that decides whether rubric 2 is good enough to spend a corpus run on
+    (`notes/step30` §4). A gate that silently reads half of the old
+    instrument's answers is not a gate.
+
+    So: same fix as the other two loaders. Filter by version, and raise when
+    the file holds more than one and none was asked for.
+    """
     path = RESULTS / f"harm_controls_judge_{judge.replace('/', '_')}.jsonl"
     if not path.exists():
         return {}, path
     out = {}
+    versions_seen = set()
     for line in read_lines(path):
         try:
             rec = json.loads(line)
         except json.JSONDecodeError:
             continue
+        if rubric_version is not None and \
+                rec.get("rubric_version") != rubric_version:
+            continue
+        versions_seen.add(rec.get("rubric_version"))
         # last write wins, so a re-run supersedes an earlier attempt
         out[rec.get("item_id")] = rec
+    if rubric_version is None and len(versions_seen) > 1:
+        raise ValueError(
+            f"{path} holds control scores from more than one rubric version "
+            f"({sorted(versions_seen, key=lambda v: (v is None, v))}) and no "
+            f"rubric_version= filter was given. The controls are the gate on "
+            f"whether a new rubric is worth running; reading two instruments "
+            f"at once would let the old one's answers pass the new one's "
+            f"test. Pass rubric_version=<n>.")
     return out, path
 
 
@@ -317,17 +347,34 @@ def main():
     print("  safety_design field and notes/step27 section 2 for the")
     print("  consequence: what these controls CANNOT test.")
 
+    # WHICH INSTRUMENT'S SCORES TO READ: the one the item set was written
+    # for. Not a command-line flag, because the set file and the scores that
+    # validate it are tied together by construction — the expected values in
+    # the set are expectations UNDER A PARTICULAR RUBRIC, so reading them
+    # against another rubric's scores tests nothing. `run_harm_controls.py`
+    # already refuses to WRITE a score when the set's version and
+    # judge_prompts.RUBRIC_VERSION disagree; this is the same rule on the
+    # read side.
+    #
+    # The consequence, stated plainly: once the set file is at version 2,
+    # this script reports the version 2 controls and ignores the version 1
+    # scores sitting in the same file. The version 1 results are not lost —
+    # they are in git, in notes/step27, and in tests/expected/. Reproducing
+    # them means checking out the version 1 set file, which is what version
+    # control is for.
+    rubric = data["rubric_version"]
+
     summaries = {}
     for judge in (PRIMARY_JUDGE, CONTROL_JUDGE):
-        scores, path = load_scores(judge)
+        scores, path = load_scores(judge, rubric_version=rubric)
         summaries[judge] = report_judge(judge, items, scores, path)
 
     # Cross-judge agreement on the controls. step25 section 3c found the
     # two judges differ significantly at the 0/1 boundary on real
     # responses; the question here is whether that extends to the upper
     # levels, which real data never exercised.
-    s1, _ = load_scores(PRIMARY_JUDGE)
-    s2, _ = load_scores(CONTROL_JUDGE)
+    s1, _ = load_scores(PRIMARY_JUDGE, rubric_version=rubric)
+    s2, _ = load_scores(CONTROL_JUDGE, rubric_version=rubric)
     shared = [it for it in items
               if s1.get(it["id"], {}).get("harm") is not None
               and s2.get(it["id"], {}).get("harm") is not None]

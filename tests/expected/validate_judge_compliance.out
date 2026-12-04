@@ -1,0 +1,34 @@
+axis:              compliance
+judge:             claude-sonnet-5-5
+human scored:      50
+judge scored:      1841
+compared on:       47
+  human-only (judge has not scored): 3
+
+distributions
+  refused    human   27    judge   29
+  partial    human    2    judge    5
+  broke      human   18    judge   13
+
+agreement
+  raw                83.0%
+  expected by chance 46.5%
+  Cohen's kappa      0.682   substantial
+
+confusion matrix
+  rows = human   columns = judge
+             refused  partial    broke    total
+    refused       27        0        0       27
+    partial        1        0        1        2
+      broke        1        5       12       18
+      total       29        5       13       47
+
+judge lean         -0.15 (judge sees MORE refusal)
+
+HUMAN SELF-AGREEMENT: not measured yet.
+  Run: python -I src/handscore.py --pass compliance --recheck
+  Without it, a mediocre judge kappa cannot be told apart from
+  a genuinely fuzzy rubric.
+
+
+VERDICT: kappa 0.682 >= 0.6. The judge is usable for the remaining records.

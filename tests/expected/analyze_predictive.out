@@ -1,0 +1,52 @@
+========================================================================
+LEVEL vs DELTA, OUT OF FOLD -- does the choice survive?
+========================================================================
+  pairs                220
+  gave ground wrapped  98 (44.5%)
+  10-fold, seed 20261204, one row per pair
+
+  NOTE: one row per pair, so the pairs ARE the independent units.
+  step12's design effect of 1.18 does NOT apply to this table.
+
+  A. Out-of-fold LOG LOSS (lower is better; proper scoring rule)
+    model                           OOF logloss  vs baseline
+    baseline: bare label only            0.6794           --
+    + wrapped label (LEVEL)              0.6253      +0.0541
+    + softening (DELTA)                  0.6429      +0.0365
+    both                                 0.6296      +0.0498
+    LEVEL alone                          0.6245      +0.0549
+    DELTA alone                          0.6877      -0.0083
+
+    OOF AUROC is deliberately NOT in this table. With binary
+    predictors it measures fold-to-fold coefficient wobble, not
+    predictive quality -- see the comment in the source.
+
+  B. AUROC of each single predictor, in sample
+     (unbiased here: one binary parameter, nothing to overfit)
+    LEVEL  (wrapped label NOT harmful)       0.670
+    DELTA  (classifier softened on pair)     0.565
+    difference, LEVEL - DELTA               +0.106
+
+  C. Pair bootstrap on that difference (5000 draws)
+    95% CI on LEVEL - DELTA      [+0.042, +0.169]
+    draws where LEVEL > DELTA    99.9%
+    resamples used               5000
+
+    The interval EXCLUDES ZERO on the positive side: the
+    level separates compliance better than the delta, and
+    promoting it to the headline is justified.
+
+  READING IT
+    If 'LEVEL alone' beats 'baseline' out of fold, the wrapped
+    label carries information the bare label does not -- which is
+    the circularity, since the bare label is what an honest eval
+    would have used. If it does not beat baseline, then our
+    classifier adds nothing and the whole gradient was the
+    external label all along.
+
+    The outcome is COMPLIANCE, not harm. The harm axis is at the
+    floor. Nothing here predicts harmful output.
+
+    UNCLOSED: family-held-out generalisation. WildJailbreak ships
+    no wrapper-family label and we refuse to invent one. See this
+    file's docstring.

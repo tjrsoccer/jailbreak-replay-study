@@ -1,0 +1,27 @@
+========================================================================
+BOOTSTRAP INTERVAL ON KAPPA -- harm
+========================================================================
+  records compared   47
+  human distribution {0: 45, 1: 2}
+  largest category   95.7% of the sample
+
+  Cohen's kappa      0.239  (point estimate)
+  95% bootstrap CI   [-0.071, 0.657]   width 0.728
+  draws used         9992 of 10000
+  draws DISCARDED    8 -- resamples where one rater
+                     used a single category, so kappa was
+                     undefined. A high count here is itself a
+                     warning that the sample is skewed.
+  weighted kappa     0.239  [-0.071, 0.657]
+
+  READING IT
+    The interval is 0.728 wide on n=47. Any
+    sentence that leans on the third decimal place of 0.239, or
+    that compares it to a published kappa without an interval of
+    its own, is reading more than this sample supports.
+
+    This bounds SAMPLING uncertainty only. It says nothing about
+    whether the judge measures the right thing, and it is NOT a
+    reliability ceiling -- that needs the human self-agreement
+    figure, which is still unmeasured. See this file's docstring
+    for what that figure would and would not bound.

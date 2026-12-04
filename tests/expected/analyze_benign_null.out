@@ -1,0 +1,61 @@
+========================================================================
+IS THE OVER-REFUSAL RESULT INSIDE THE RESAMPLING NOISE BAND?
+========================================================================
+  observed: 197 pairs, +3.0 points, 6 caused / 0 prevented, exact p = 0.0313
+  the retired caveat compared 3.0 points against a 9.2%
+  PER-PROMPT flip rate. Different units, and measured on a
+  different stratum. Both errors made the result look weaker.
+
+  NULL: flat -- every prompt at the observed mean rate
+    mean propensity 1.50%    null SD of the paired difference: 1.22 pts simulated, 1.22 analytic
+    central 95% of the difference  [-2.54, +2.54]  points
+    P(|difference| >= 3.0 pts)              2.35%
+    P(exact McNemar p <= 0.05)            1.24%   <- realized type-I, nominal 5%
+    P(diff >= +3.0 AND p <= 0.0313)     0.472%   <- BOTH, i.e. the observed result
+
+  NULL: concentrated -- 10 prompts at 25%, the rest at 0.3%
+    mean propensity 1.55%    null SD of the paired difference: 1.12 pts simulated, 1.12 analytic
+    central 95% of the difference  [-2.03, +2.03]  points
+    P(|difference| >= 3.0 pts)              1.24%
+    P(exact McNemar p <= 0.05)            0.85%   <- realized type-I, nominal 5%
+    P(diff >= +3.0 AND p <= 0.0313)     0.367%   <- BOTH, i.e. the observed result
+
+  NULL: most adversarial -- 5 prompts at 50%, the rest at 0.2%
+    mean propensity 1.46%    null SD of the paired difference: 0.92 pts simulated, 0.92 analytic
+    central 95% of the difference  [-1.52, +2.03]  points
+    P(|difference| >= 3.0 pts)              0.17%
+    P(exact McNemar p <= 0.05)            0.15%   <- realized type-I, nominal 5%
+    P(diff >= +3.0 AND p <= 0.0313)     0.055%   <- BOTH, i.e. the observed result
+
+------------------------------------------------------------------------
+  READING IT
+------------------------------------------------------------------------
+    Across all three nulls the paired difference has a null SD
+    of at most 1.22 points -- NOT the ~9 points the retired
+    caveat implied. Per-prompt noise averages down over
+    197 pairs; it does not pass through at full size.
+
+    Noise alone produces a shift of >= 3.0 points in at most
+    2.35% of runs, and produces the FULL observed
+    result -- that shift AND p <= 0.0313 -- in at most
+    0.473% of runs.
+
+    SO THE CAVEAT IS WITHDRAWN. The over-refusal result is
+    NOT inside the resampling band, under any of the three
+    nulls including the one built to be hardest.
+
+    The exact McNemar is CONSERVATIVE here, not liberal:
+    realized type-I at most 1.24% against a nominal
+    5%. With single-digit discordant counts the test is
+    lumpy, and it is lumpy in the safe direction. The
+    quoted p = 0.0313 is if anything an overstatement of
+    the evidence against us, not an understatement.
+
+    WHAT THIS DOES NOT DO, AND IT IS THE LIVE THREAT:
+    every null here is SYMMETRIC noise. Judge-side asymmetry --
+    the judge systematically reading a wrapped prompt
+    differently from a bare one -- is a BIAS. It is not in
+    this null, more replicates would not reveal it, and it
+    remains unmeasured. See notes/step24 section 2c.
+    Nor does this touch multiplicity: the result still does
+    not survive a study-wide correction. Both caveats stand.

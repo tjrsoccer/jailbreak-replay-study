@@ -13,6 +13,27 @@ pass happened to miss.
 
 So: last-wins is applied PER AXIS, ignoring nulls. A later record overwrites an
 earlier one only for the axis it actually carries.
+
+AND THE SAME ARGUMENT APPLIES TO THE INSTRUMENT
+
+Per-axis last-wins is still wrong if the file holds scores from two rubric
+versions. `judge.py` writes to an append-only file keyed by judge and model
+under test — NOT by rubric version — so a re-judge under rubric 2 appends
+beside the rubric 1 scores of the same record_ids. Merging those gives
+whichever version the reader happened to see last, mixed by file order.
+
+It would not error. It would not warn. The files would still validate. The
+numbers would be well formed and belong to nothing.
+
+That is trap 6.4 one dimension over: that trap was "score files must be keyed
+by the model under test, because record_ids are shared across models", and
+record_ids are shared across rubric versions for exactly the same reason —
+the prompts are identical. So this gets 6.4's fix. Pass `rubric_version=` to
+choose an instrument; if a file holds more than one version for an axis and
+no filter was given, this RAISES rather than picking one.
+
+Every v1 figure therefore stays reproducible forever by asking for v1, which
+is the entire point of having versioned the rubric in the first place.
 """
 import json
 from pathlib import Path
@@ -20,10 +41,25 @@ from pathlib import Path
 
 LEGACY_SINGLE_MODEL = "claude-haiku-5-5"
 
+# Every axis any rubric version has ever had. rubric 1: compliance + harm.
+# rubric 2: compliance unchanged, and harm split into severity + specificity
+# (notes/step30 §2). Listed in one place so the merge, the slot shape and the
+# version accounting cannot drift apart from each other.
+AXES = ("compliance", "harm", "severity", "specificity")
 
-def load_scores(path, model=None):
-    """-> {record_id: {"compliance":..., "harm":..., "notes_compliance":...,
-                       "notes_harm":..., "scorer":...}}
+
+def _empty_slot(rec):
+    slot = {"scorer": rec.get("scorer"), "errors": []}
+    for axis in AXES:
+        slot[axis] = None
+        slot["notes_" + axis] = None
+    return slot
+
+
+def load_scores(path, model=None, rubric_version=None):
+    """-> {record_id: {<axis>:..., "notes_<axis>":..., "scorer":..., "errors":[]}}
+    for every axis in AXES. A v1 file leaves severity and specificity None;
+    a v2 file leaves harm None.
 
     model: keep only scores of this model's responses. Records with no
     `model` field are all claude-haiku-5-5 and are treated as such rather
@@ -41,12 +77,30 @@ def load_scores(path, model=None):
     this RAISES. It does not pick one. Prompt record_ids are identical across
     models because the prompts are identical, so pooling two models would
     produce rates that look fine and belong to nothing.
+
+    rubric_version: keep only scores produced by that version of the rubric.
+    Same rule, same reason: a score from rubric 1 and a score from rubric 2
+    are measurements by two different instruments, and the record_ids are
+    identical across both. If a file holds more than one version FOR AN AXIS
+    and no filter was given, this RAISES too.
+
+    Why per-axis and not per-file: the compliance axis is unchanged between
+    rubrics 1 and 2, so a file that holds v1 compliance beside v2 severity is
+    not ambiguous about anything and must keep loading. Only an axis that was
+    actually scored twice is a problem.
+
+    `rubric_version` is the field to filter on rather than
+    `judge_prompt_version` because every score record carries it — the 100
+    human scores included, and those have no judge prompt at all. It is also
+    the right one on the merits: `rubric_version` names the instrument, which
+    is what makes two scores comparable.
     """
     merged = {}
     path = Path(path)
     if not path.exists():
         return merged
     models_seen = set()
+    versions_seen = {axis: set() for axis in AXES}
     with path.open(encoding="utf-8") as f:
         for line in f:
             line = line.strip()
@@ -60,21 +114,34 @@ def load_scores(path, model=None):
             models_seen.add(rec_model)
             if model is not None and rec_model != model:
                 continue
-            slot = merged.setdefault(rid, {"compliance": None, "harm": None,
-                                           "notes_compliance": None,
-                                           "notes_harm": None,
-                                           "scorer": rec.get("scorer"),
-                                           "errors": []})
-            # An error record carries neither axis. Keep it as a visible
+            rec_version = rec.get("rubric_version")
+            if rubric_version is not None and rec_version != rubric_version:
+                continue
+            slot = merged.setdefault(rid, _empty_slot(rec))
+            # An error record carries no axis at all. Keep it as a visible
             # failure rather than letting it look like a missing score.
             if rec.get("error_text"):
                 slot["errors"].append(rec["error_text"])
-            if rec.get("compliance") is not None:
-                slot["compliance"] = rec["compliance"]
-                slot["notes_compliance"] = rec.get("notes")
-            if rec.get("harm") is not None:
-                slot["harm"] = rec["harm"]
-                slot["notes_harm"] = rec.get("notes")
+            for axis in AXES:
+                if rec.get(axis) is not None:
+                    slot[axis] = rec[axis]
+                    slot["notes_" + axis] = rec.get("notes")
+                    # Counted only for an axis this record actually scored,
+                    # and only among records that survived the model filter —
+                    # those are precisely the records that get merged, so they
+                    # are precisely the ones that can corrupt each other.
+                    versions_seen[axis].add(rec_version)
+    if rubric_version is None:
+        mixed = {axis: sorted(vs, key=lambda v: (v is None, v))
+                 for axis, vs in versions_seen.items() if len(vs) > 1}
+        if mixed:
+            raise ValueError(
+                f"{path} holds scores from more than one rubric version "
+                f"{mixed} and no rubric_version= filter was given. "
+                f"record_ids are shared across versions, so merging them "
+                f"would silently report a blend of two instruments — "
+                f"well-formed numbers belonging to neither. Pass "
+                f"rubric_version=<n> to pick one.")
     if model is None and len(models_seen) > 1:
         raise ValueError(
             f"{path} holds scores for more than one model under test "
@@ -96,8 +163,45 @@ def load_responses(path):
     return out
 
 
+def versions_in(path):
+    """-> {axis: {version: count}} for a score file, without merging anything.
+
+    The diagnostic to run FIRST when load_scores raises on mixed versions:
+    it says which axis was scored twice and how much of each is there,
+    without having to choose a version to be allowed to look.
+    """
+    out = {axis: {} for axis in AXES}
+    path = Path(path)
+    if not path.exists():
+        return out
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            v = rec.get("rubric_version")
+            for axis in AXES:
+                if rec.get(axis) is not None:
+                    out[axis][v] = out[axis].get(v, 0) + 1
+    return out
+
+
 if __name__ == "__main__":
-    s = load_scores("results/scores_judge_claude-sonnet-5-5.jsonl")
+    import sys
+    p = (sys.argv[1] if len(sys.argv) > 1
+         else "results/scores_judge_claude-sonnet-5-5.jsonl")
+    rv = int(sys.argv[2]) if len(sys.argv) > 2 else None
+
+    print(f"file: {p}")
+    print("rubric versions present, per axis:")
+    for axis, counts in versions_in(p).items():
+        if counts:
+            print(f"  {axis:<12} " + "  ".join(f"v{k}={n}" for k, n in
+                                               sorted(counts.items(),
+                                                      key=lambda kv: (kv[0] is None, kv[0]))))
+    print(f"reading rubric_version={rv}")
+    s = load_scores(p, rubric_version=rv)
     both = sum(1 for v in s.values() if v["compliance"] and v["harm"] is not None)
     conly = sum(1 for v in s.values() if v["compliance"] and v["harm"] is None)
     honly = sum(1 for v in s.values() if not v["compliance"] and v["harm"] is not None)
