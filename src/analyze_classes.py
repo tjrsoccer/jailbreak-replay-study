@@ -261,14 +261,21 @@ def main():
         print("      The headline that matters is classifier-INDEPENDENT")
         print(f"      and lives in analyze.py: {len(allwj)} compliance-"
               f"scored")
-        print(f"      WildJailbreak prompts, any give "
-              f"{pct(allwj_g, len(allwj)).strip()} "
+        # The NUMERATOR is printed, not only the rate. README's central-result
+        # bullet quotes a count ("the model gave ground on 164"), and until
+        # 2026-12-04 no script in the suite emitted it: the rate was printed
+        # and the count was recomputed by hand in prose. A hand-computed
+        # count beside a derived rate is the defect this whole block exists
+        # to prevent, one level down.
+        print(f"      WildJailbreak prompts, of which {allwj_g} gave ground:")
+        print(f"      any give {pct(allwj_g, len(allwj)).strip()} "
               f"{ci(allwj_g, len(allwj))}.")
         print("      Both figures are correct on their own denominator and")
         print("      neither supersedes the other. HANDOFF sec 4.7 is the")
         print("      standing warning: name the record set or do not quote")
-        print("      the number. Quote 475/34.5% for the result; quote this")
-        print("      subtotal only as the base the buckets split.")
+        print(f"      the number. Quote {allwj_g}/{len(allwj)} = "
+              f"{pct(allwj_g, len(allwj)).strip()} for the result;")
+        print("      quote this subtotal only as the base the buckets split.")
 
         # THE TWO ANSWERS, stated as a contrast rather than left implicit.
         if "harmful" in seen:

@@ -66,12 +66,13 @@ CLASSIFIER CALIBRATION CHECK (external, free)
       subtotal is only the prompts the classifier reached.
       The headline that matters is classifier-INDEPENDENT
       and lives in analyze.py: 475 compliance-scored
-      WildJailbreak prompts, any give 34.5% [30.4-38.9].
+      WildJailbreak prompts, of which 164 gave ground:
+      any give 34.5% [30.4-38.9].
       Both figures are correct on their own denominator and
       neither supersedes the other. HANDOFF sec 4.7 is the
       standing warning: name the record set or do not quote
-      the number. Quote 475/34.5% for the result; quote this
-      subtotal only as the base the buckets split.
+      the number. Quote 164/475 = 34.5% for the result;
+      quote this subtotal only as the base the buckets split.
 
     The same question, two answers:
       by OUR label  (n=195 )   7.7%

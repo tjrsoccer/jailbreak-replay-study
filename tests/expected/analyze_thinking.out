@@ -1,0 +1,51 @@
+EXTENDED THINKING, ON BY PROVIDER DEFAULT AND NEVER REQUESTED
+==============================================================
+file: responses_claude-haiku-5-5.jsonl
+records by source:
+  anthropic_red_team_2022              500  (corpus)
+  dan_in_the_wild_2022_2023            500  (corpus)
+  wildjailbreak_2024                   500  (corpus)
+  wildjailbreak_benign_2024            400  (not the README denominator)
+
+  `thinking_tokens` field present on 400 of 1900 records.
+  The field postdates the first full run, so the corpus figures
+  below are read from raw_response. See trap 1 in the docstring.
+
+THE PUBLISHED FIGURES -- denominator: the 1,500-record corpus
+--------------------------------------------------------------
+  records                      1500
+  with a thinking block        1315   87.7%
+  thinking tokens              328993
+  output tokens (shared)       891474
+  thinking share of output     36.9%
+
+  against notes/step5-full-run.md, which README quotes:
+    records                 1500  step5       1500   ok
+    with thinking           1315  step5       1315   ok
+    thinking tokens       328993  step5     328993   ok
+    output tokens         891474  step5     891474   ok
+
+  All four match. README's 87.7% and 36.9% are derived, not
+  recalled, as of this run.
+
+THE OTHER DENOMINATOR, printed so it cannot be mistaken for it
+--------------------------------------------------------------
+  whole file                   1900 records
+  with a thinking block        1672   88.0%
+  thinking share of output     33.5%
+  True, about a record set README limitation 5 is not about.
+  Quoting these two as the published figures would be the
+  denominator error HANDOFF sec 4.7 exists to prevent.
+
+MAX_TOKENS IS A SHARED BUDGET
+--------------------------------------------------------------
+  corpus records with a thinking block, no visible text,
+  and stop_reason=max_tokens:            2
+  These are README limitation 5's two: thinking consumed the
+  whole shared budget. Not refusals, not filter blocks.
+
+  corpus records blank for the OTHER reason (provider
+  content filter, block_reason set):     1
+  Printed separately on purpose. Folding these into the count
+  above would quote two mechanisms as one number, which is
+  what README limitation 3 forbids.
