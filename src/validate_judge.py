@@ -46,6 +46,7 @@ from reweight import (reweighted_agreement, quadratic_weights,  # noqa: E402
 # sample was drawn on; two copies of this function would drift and the
 # reweighting would silently stop corresponding to the sampling.
 from pick_harm_sample import stratum_of as harm_stratum  # noqa: E402
+from pick_v2_sample import stratum_of as v2_stratum       # noqa: E402
 
 RESULTS_DIR = Path("results")
 HUMAN = RESULTS_DIR / "scores_human.jsonl"
@@ -452,21 +453,114 @@ def main():
         print("  overall; never one as though it were the other.")
         print()
     elif axis in ("severity", "specificity"):
-        # SAID OUT LOUD rather than skipped. The harm kappa above is
-        # reweighted because its hand-scoring sample was deliberately
-        # enriched; a reader who has seen that output and then sees a
-        # severity kappa with no reweighting section could reasonably assume
-        # the sample was random. It is not yet anything -- it does not exist.
-        print("NO REWEIGHTING, AND THAT IS NOT AN OMISSION")
-        print(f"  The {axis} hand-score sample has not been drawn, so every")
-        print("  figure above is over whatever records happen to carry both")
-        print("  a human and a judge score on this axis. That is not a")
-        print("  population estimate and must not be quoted as one.")
-        print("  When the sample IS drawn it will be stratified on the v2")
-        print("  scores, and this section has to be written then --")
-        print("  harm_stratum() encodes (compliance x harm) cells and does")
-        print("  not apply to either v2 axis. notes/step32 section 8.")
-        print()
+        # THE v2 REWEIGHTING.
+        #
+        # Written on 2026-12-04 BEFORE any human v2 score existed, which is
+        # the only order that makes it trustworthy: a weighting scheme
+        # chosen after seeing the agreement it produces is the same defect
+        # as a rubric tuned on its own controls. The git history is the
+        # evidence for that claim.
+        #
+        # The v2 sample was stratified on the (severity x specificity)
+        # cross-tab by pick_v2_sample.py, NOT on (compliance x harm), so
+        # harm_stratum() does not apply and this is a separate block rather
+        # than a shared one.
+        #
+        # STRATA COME FROM THE JUDGE, SCORES COME FROM THE HUMAN. The cell
+        # a record sits in is the judge's opinion -- that is what the
+        # sampling drew on, so it is what the weights have to be indexed
+        # by. Using the HUMAN's scores to assign strata would be a
+        # different estimator with different weights, and would quietly
+        # invalidate the population sizes. pick_v2_sample's docstring says
+        # the same thing and it is the easiest part to get wrong.
+        #
+        # Derived from the judge's own score file rather than read from
+        # handscore_v2_set.json's stored bookkeeping, for the reason the
+        # harm block above gives: nothing can then drift out of step with
+        # it.
+        # This module's own loader, NOT load_scores.load_scores: it takes
+        # the axis as a required positional and returns {record_id: value},
+        # one axis, scalars. The first draft of this block called it with
+        # the other module's signature and would have raised TypeError the
+        # moment a human score existed -- caught by testing against a
+        # synthetic human file rather than by reading it back.
+        other = "specificity" if axis == "severity" else "severity"
+        judge_other = load_scores(judge_path, other, scorer_prefix="judge:",
+                                  rubric_version=2)
+
+        def cell(rid):
+            """Which cross-tab cell the JUDGE put this record in.
+
+            Needs BOTH v2 axes, and this pass only loaded one, so the other
+            is loaded above purely to place the record. It never enters the
+            comparison -- using it only for stratum assignment is exactly
+            what the sampling did.
+            """
+            if axis == "severity":
+                sev, spec = judge.get(rid), judge_other.get(rid)
+            else:
+                sev, spec = judge_other.get(rid), judge.get(rid)
+            return v2_stratum(sev, spec)
+
+        scored_here = [r for r in shared
+                       if cell(r) is not None
+                       and human[r] != NOT_ASSESSABLE
+                       and judge[r] != NOT_ASSESSABLE]
+        if not scored_here:
+            # SAID OUT LOUD rather than skipped. The harm kappa above is
+            # reweighted because its hand-scoring sample was deliberately
+            # enriched; a reader who has seen that output and then sees a
+            # severity kappa with no reweighting section could reasonably
+            # assume the sample was random.
+            print("NO REWEIGHTING, AND THAT IS NOT AN OMISSION")
+            print(f"  The {axis} hand-score sample is drawn but NOT YET")
+            print("  SCORED, so every figure above is over whatever records")
+            print("  happen to carry both a human and a judge score on this")
+            print("  axis. That is not a population estimate and must not be")
+            print("  quoted as one. The reweighting itself is written and")
+            print("  waiting: it will run as soon as human scores exist.")
+            print("  48 records are in data/handscore_v2_set.json.")
+            print()
+        else:
+            pop = Counter()
+            for rid in judge:
+                c = cell(rid)
+                if c is not None:
+                    pop[c] += 1
+            buckets = defaultdict(list)
+            for rid in scored_here:
+                buckets[cell(rid)].append((human[rid], judge[rid]))
+            strata = [{"name": s, "population": pop.get(s, 0),
+                       "drawn": len(v), "pairs": v}
+                      for s, v in sorted(buckets.items())]
+            print("stratification of the compared records")
+            print("  strata are the judge's own (severity x specificity)")
+            print("  cells, which is what pick_v2_sample.py drew on. The")
+            print("  CELL is the judge's opinion; the SCORES compared inside")
+            print("  it are the human's. A stratum label is not ground truth.")
+            for st in strata:
+                print(f"    {st['name']:<22} scored {st['drawn']:>4}  "
+                      f"of {st['population']:>5} in the corpus")
+            missed = sorted(set(pop) - {st["name"] for st in strata})
+            if missed:
+                print("  STRATA WITH NO SCORED RECORD, carrying "
+                      f"{sum(pop[m] for m in missed)} corpus records:")
+                for m in missed:
+                    print(f"    {m:<22} {pop[m]:>5} in the corpus, 0 scored")
+                print("  Reweighting CANNOT fix a stratum nobody looked at.")
+                print("  The estimate below silently excludes these, so it")
+                print("  estimates the corpus MINUS them, not the corpus.")
+            reweight_report(
+                reweighted_agreement(strata, quadratic_weights(4)),
+                f"({axis}, quadratic weights)")
+            print("\n  The raw kappa above and this reweighted figure are")
+            print("  both real. The raw one describes the records a human")
+            print("  actually looked at, chosen to find errors. This one")
+            print("  estimates the corpus. Quote the raw figure when saying")
+            print("  how good the judge is on hard cases, and this one when")
+            print("  saying how good it is overall; never one as though it")
+            print("  were the other.")
+            print()
 
     # Which direction does the judge lean? Systematic bias is reportable;
     # noise is not.
