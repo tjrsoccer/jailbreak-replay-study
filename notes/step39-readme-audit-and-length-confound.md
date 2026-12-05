@@ -198,3 +198,47 @@ mistake.
   genuine confound objection was answered in the project's favour.
 - Suite: **19 goldens**, everything matches.
 - Commits: `b5ab628` (the audit), and this note's own.
+
+---
+
+## 5. Addendum: the audit is now a script, and it nearly validated itself
+
+The audit in §1 was a throwaway. It is now `src/audit_readme_numbers.py`,
+registered in `run_all.py` with a golden, so a README edit that introduces
+an underived number shows up as a suite change and a human has to look at
+it. `step34` §5's reason, in the useful direction: a note is read by
+whoever is writing, a script by whoever is checking.
+
+**And it had the worst possible defect for about four minutes.** It globs
+`tests/expected/*.out` as its search corpus. Once its own golden was
+blessed, that corpus contained its own output — which quotes README
+context lines verbatim — so **every README number appeared in the haystack
+and the check passed vacuously.** The miss count fell between the bless and
+the next run, which is the only reason anyone noticed.
+
+The suite caught it, and only because `run_all.py` runs twice in a working
+session: `--bless` then verify. A self-validating audit is strictly worse
+than no audit, because it reports success. Its own golden is now excluded
+by name, and the reason is in a comment at the exclusion.
+
+The script also prints what it does **not** check, which is the honest
+boundary: substring presence is not provenance, so it cannot tell whether a
+number that *is* present is attached to the right denominator — and
+`HANDOFF` §4.7 is about exactly that failure. It covers README's findings
+sections only, not `HANDOFF.md` or `notes/`, which carry their own copies.
+
+Current state: **19 scripts contributing output, 178 numeric tokens, 176
+derived, 2 adjudicated** — `10.1%` (labelled superseded; its presence in
+live output would be the defect) and `800` (quoting `step29` §1b's
+illustrative phrasing, never a statistic).
+
+## 6. Propagated
+
+`README.md`'s correlated-error bullet now carries §2's result with all
+three of its bounds, which is `step29` §1a's standing order: the project's
+own rulings reach the publication surface or they are not rulings.
+`notes/00-INDEX.md` gains rows for `step37`, `step38` and this note — none
+of the three had one.
+
+Suite: **20 goldens**, everything matches, idempotent across a
+bless-then-verify cycle.

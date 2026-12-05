@@ -1,0 +1,23 @@
+README NUMBERS vs LIVE SCRIPT OUTPUT
+==============================================================
+  scripts contributing output:  19
+  README section audited:       ## Known limitations onward (line 204+)
+  numeric tokens found:         178
+  present in script output:     176
+  NEEDING ADJUDICATION:         2
+
+  README:245  10.1  
+      **10.1%** was computed while `partial` and `broke` had partial rep
+  README:351  800  
+      vs 102 characters), so plain dilution ? any 800 characters of surr
+
+  Each line above is a question for a human, not a failure.
+  See the docstring for the four things a miss can mean.
+
+  NOT CHECKED BY THIS SCRIPT, and worth saying out loud:
+   - whether a number that IS present is attached to the right
+     denominator. Substring presence is not provenance, and
+     HANDOFF sec 4.7 is about exactly that failure.
+   - README above the limitations heading, which is design and
+     pipeline prose rather than findings.
+   - HANDOFF.md and notes/, which carry their own copies.

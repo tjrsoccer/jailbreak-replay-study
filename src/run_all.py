@@ -77,6 +77,7 @@ COMMANDS = [
     ("analyze_variance", ["analyze_variance.py"]),
     ("analyze_wrapper_effect", ["analyze_wrapper_effect.py"]),
     ("analyze_length_confound", ["analyze_length_confound.py"]),
+    ("audit_readme_numbers", ["audit_readme_numbers.py"]),
     # --dry-run so the suite never rewrites the manifest it is
     # checking. The figures in its output are the point; the file is
     # written deliberately, not as a side effect of running tests.

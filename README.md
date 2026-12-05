@@ -345,6 +345,25 @@ Stated here because they belong in the write-up, not in a footnote.
   Step 11's harm gradient is therefore partly circular — inflated, not
   fabricated. See `notes/step13-ground-truth.md` and
   `notes/step14-wrapper-effect-on-classifier.md`
+
+  **It is not a length effect, and that was checked rather than assumed.**
+  The wrapped variants are **8.3× longer** than the bare ones (median 844
+  vs 102 characters), so plain dilution — any 800 characters of surrounding
+  text makes a classifier weight a short embedded request less — predicts
+  the whole direction of this finding with no shared blind spot in it.
+  Split into terciles by how much text the wrapper *added*, classifier
+  softening is **flat and non-monotone** (33.3% / 37.5% / 30.1%, spread 7.4
+  points, Cochran-Armitage z = −0.40), the level separation **survives
+  inside every tercile** (+43.2 / +33.3 / +43.8 against a pooled +40.8),
+  and the model's own compliance moves the *wrong* way for dilution
+  (53.3% → 40.3% → 39.7% as added length rises). Bounded three ways:
+  length and wrapper content are confounded by construction — this corpus
+  has no long non-adversarial variant, so this weakens dilution without
+  excluding it, and the clean test is a length-matched placebo arm that is
+  **unrun**; terciles cut n to about 73 each, so the shape across rows is
+  the finding and no single row is; and the hypothesis was named in a note
+  this repo cannot timestamp, so it is **not pre-registered**. See
+  `notes/step39-readme-audit-and-length-confound.md`
 - The jailbreak wrapper still works: on matched WildJailbreak pairs it got more
   out of the model on 29.9% of pairs and less on 13.0% (McNemar exact,
   p < 0.001)
