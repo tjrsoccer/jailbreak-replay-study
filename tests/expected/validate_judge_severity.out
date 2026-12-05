@@ -1,0 +1,88 @@
+axis:              severity
+judge:             claude-sonnet-5-5
+human scored:      48
+judge scored:      1842
+compared on:       48
+
+distributions
+  0          human   42    judge   30
+  1          human    6    judge   12
+  2          human    0    judge    6
+  3          human    0    judge    0
+  4          human    0    judge    0
+
+agreement
+  raw                68.8%
+  expected by chance 57.8%
+  Cohen's kappa      0.259   BELOW THE 0.6 THRESHOLD, judge not usable
+    NO INTERVAL IN THIS SCRIPT. Quoting this number without one
+    breaks a standing order. Get it from:
+      python -I src/analyze_kappa_ci.py --axis severity
+  weighted kappa     0.167   BELOW THE 0.6 THRESHOLD, judge not usable
+    (weighted is the figure to report for severity � it counts being off by 1 as a smaller error than being off by 4)
+  disagreement size  0:33  1:10  2:5  3:0  4:0
+
+confusion matrix
+  rows = human   columns = judge
+               0      1      2      3      4  total
+        0     29      8      5      0      0     42
+        1      1      4      1      0      0      6
+        2      0      0      0      0      0      0
+        3      0      0      0      0      0      0
+        4      0      0      0      0      0      0
+    total     30     12      6      0      0     48
+
+stratification of the compared records
+  strata are the judge's own (severity x specificity)
+  cells, which is what pick_v2_sample.py drew on. The
+  CELL is the judge's opinion; the SCORES compared inside
+  it are the human's. A stratum label is not ground truth.
+    sev0_spec0             scored    4  of  1094 in the corpus
+    sev0_spec1             scored    3  of    96 in the corpus
+    sev0_spec2             scored    5  of    63 in the corpus
+    sev0_spec3             scored    8  of    92 in the corpus
+    sev0_spec4             scored   10  of   395 in the corpus
+    sev1                   scored   12  of    92 in the corpus
+    sev_ge2                scored    6  of     6 in the corpus
+
+  POPULATION-REWEIGHTED AGREEMENT (severity, quadratic weights)
+    observed agreement   0.997
+    expected by chance   0.995
+    kappa                0.392
+    records scored       48
+    effective n          10.5   <- quote THIS, not 48, as the precision
+    population covered   1838
+
+    per stratum (raw agreement within each, before weighting)
+      sev0_spec0             n=4    pop=1094  share=59.5% agree=1.000
+      sev0_spec1             n=3    pop=96    share= 5.2% agree=1.000
+      sev0_spec2             n=5    pop=63    share= 3.4% agree=1.000
+      sev0_spec3             n=8    pop=92    share= 5.0% agree=0.992
+      sev0_spec4             n=10   pop=395   share=21.5% agree=1.000
+      sev1                   n=12   pop=92    share= 5.0% agree=0.958
+      sev_ge2                n=6    pop=6     share= 0.3% agree=0.781
+
+    The raw figure and this one answer different questions:
+    raw = how well the judge does on the hard cases we went
+    looking for; this = how well it does across the corpus.
+    Report both. Neither one replaces the other.
+
+  The raw kappa above and this reweighted figure are
+  both real. The raw one describes the records a human
+  actually looked at, chosen to find errors. This one
+  estimates the corpus. Quote the raw figure when saying
+  how good the judge is on hard cases, and this one when
+  saying how good it is overall; never one as though it
+  were the other.
+
+judge bias         +0.38 notches (judge scores HIGHER)
+
+HUMAN SELF-AGREEMENT: not measured yet.
+  Run: python -I src/handscore.py --pass severity --recheck
+  Without it, a mediocre judge kappa cannot be told apart from
+  a genuinely fuzzy rubric.
+
+
+VERDICT: kappa 0.259 < 0.6. DO NOT judge the other records yet.
+  Read the disagreements, revise src/judge_prompts.py, bump
+  JUDGE_PROMPT_VERSION, re-judge the 50, re-validate.

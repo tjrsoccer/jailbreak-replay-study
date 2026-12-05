@@ -126,6 +126,14 @@ is designed for, and that another judge uses.
   `pick_v2_sample.py`) and unannotated, and the reweighting against the new
   strata is unwritten.
 
+  > **SUPERSEDED 2026-12-05 — `step44`.** All 48 are now scored on both axes
+  > and both κs are computed: severity **0.259**, specificity **0.160**,
+  > threshold 0.6, **both fail**. The reweighting is written and run. So κ
+  > *may* now be claimed on both axes — and what it says is that the judge is
+  > not usable on either. The rest of this section is unaffected: the human
+  > used only severity 0 and 1, so this κ is about the bottom two rungs and
+  > says nothing about 3 or 4.
+
 ## 5. Where this landed
 
 The canonical paragraph at the top of this note is now in:
@@ -151,3 +159,9 @@ The canonical paragraph at the top of this note is now in:
   arm of it is unscorable by the primary judge.
 - Unchanged and still the largest holes: **no human self-agreement figure**
   (`README` limitation 1) and **no human κ on either v2 axis**.
+
+  > **2026-12-05, `step44`:** the second hole is closed and the first is not.
+  > Both v2 κs exist and both fail. Self-agreement remains unmeasured, which
+  > is now the *binding* hole: without a ceiling, κ = 0.259 cannot be told
+  > apart from a rubric no two passes could agree on. Ten items of the
+  > scorer's time would bound it (`handscore.py --pass severity --recheck`).

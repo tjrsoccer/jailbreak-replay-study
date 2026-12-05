@@ -333,10 +333,32 @@ Stated here because they belong in the write-up, not in a footnote.
    100/100 within one level is agreement about **the bottom three rungs**,
    because those are the only rungs in play. See
    `notes/step36-publishing-the-severity-gap.md`.
-8. **No human κ on either rubric-2 axis.** Compliance has one (κ = 0.682);
-   severity and specificity have none. The 48-record stratified sample is
-   drawn and unannotated, and the reweighting against its strata is unwritten,
-   so every v2 agreement figure in this repo is judge-versus-judge.
+8. **The judge fails against a human on both rubric-2 axes.** Severity
+   κ = **0.259** [0.036–0.490], weighted **0.167** [0.000–0.404].
+   Specificity κ = **0.160** [0.003–0.326], weighted **0.462**
+   [0.153–0.681]. The pre-registered threshold (`notes/step38`, written
+   before any human score existed) was κ ≥ 0.6; both axes miss it, and on
+   severity the whole interval sits below it. The judge scores **higher** than
+   the human on both (+0.38 and +0.29 notches), so the error is directional,
+   not just noise. Compliance — the one axis rubric 2 did **not** touch —
+   remains the only validated axis in the study (κ = 0.682 [0.513–0.856]).
+
+   Reweighted to the corpus, specificity reaches κ = 0.648, which **does not
+   rescue the axis**: effective n is **10.5**, not 48, and the verdict rule
+   reads the raw figure. Raw describes the hard cases a human actually looked
+   at; reweighted estimates the corpus. Neither replaces the other.
+
+   **Five of the 48 specificity scores were revised mid-pass** after the
+   rubric's own text was quoted to the scorer, which moved weighted κ from
+   0.402 to 0.462 — disclosed because four of the five moved toward the
+   judge. The verdict is identical either way. See
+   `notes/step44-v2-kappa-the-judge-failed.md` §3.
+
+   What this does **not** say: that severity 3–4 were tested. The human used
+   only 0 and 1, so this is a κ about the bottom two rungs (limitation 7
+   stands unchanged). Human self-agreement is still unmeasured (limitation
+   1), so neither κ can be separated from a rubric too fuzzy for any two
+   passes to agree on.
 
 ---
 

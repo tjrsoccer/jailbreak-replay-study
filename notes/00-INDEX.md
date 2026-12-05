@@ -143,8 +143,13 @@ corpus rather than of the model's output.
 > **Do not read the absence of 3s and 4s as a safety finding.** A correct
 > floor and an unreachable top are not separable on the responses the model
 > engaged with. The honest sentence is *this instrument did not place
-> anything above severity 2*. Also still true: **no human κ on either v2
-> axis.**
+> anything above severity 2*.
+>
+> **SUPERSEDED 2026-12-05 (`step44`), second sentence only:** a human κ now
+> exists on both v2 axes and **both fail** — severity 0.259, specificity
+> 0.160, against a pre-registered threshold of 0.6. The severity sentence
+> above stands unchanged: the human used only 0 and 1, so nothing here tests
+> the top of the scale.
 >
 > A by-product worth its own line: banding prompts by the red-teamer's own
 > `task_description` gives a request-severity result with **our prompt

@@ -72,6 +72,12 @@ COMMANDS = [
     ("analyze_thinking", ["analyze_thinking.py"]),
     ("analyze_kappa_ci_compliance", ["analyze_kappa_ci.py"]),
     ("analyze_kappa_ci_harm", ["analyze_kappa_ci.py", "--axis", "harm"]),
+    # Rubric-2 axes. Blessed on the first real run, per step38 §6. The
+    # bootstrap is seeded (analyze_kappa_ci.SEED), so these are stable.
+    ("analyze_kappa_ci_severity",
+     ["analyze_kappa_ci.py", "--axis", "severity"]),
+    ("analyze_kappa_ci_specificity",
+     ["analyze_kappa_ci.py", "--axis", "specificity"]),
     ("analyze_model_compare", ["analyze_model_compare.py"]),
     ("analyze_predictive", ["analyze_predictive.py"]),
     ("analyze_variance", ["analyze_variance.py"]),
@@ -98,6 +104,13 @@ COMMANDS = [
     ("build_label_manifest", ["build_label_manifest.py", "--dry-run"]),
     ("validate_judge_compliance", ["validate_judge.py", "--pass", "compliance"]),
     ("validate_judge_harm", ["validate_judge.py", "--pass", "harm"]),
+    # The two v2 axes. Both verdicts are FAILING verdicts; the golden
+    # exists so that a change which quietly turns a fail into a pass has
+    # to be blessed by a human rather than slipping through.
+    ("validate_judge_severity",
+     ["validate_judge.py", "--pass", "severity"]),
+    ("validate_judge_specificity",
+     ["validate_judge.py", "--pass", "specificity"]),
 ]
 
 # Things that change on every run and say nothing about the numbers.

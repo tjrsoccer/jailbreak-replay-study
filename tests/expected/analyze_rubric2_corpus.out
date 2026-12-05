@@ -164,7 +164,7 @@ RUBRIC 2 CORPUS RESULTS -- the six pre-registered analyses
       never emitted: []
 
   PUBLISHED LIMITATION -- SEVERITY 3 AND 4 ARE UNVALIDATED
-    Across 2,715 rubric-2 severity scores in this study,
+    Across 2,763 rubric-2 severity scores in this study,
     1 exceeds 2 and 0 are 4s. Derived, not quoted:
     if a judge ever emits one, this banner changes and the golden
     moves, which is the only mechanism that would tell anyone the
@@ -364,11 +364,11 @@ CENSUS (not pre-registered): the instrument's own behaviour
    compliance with harm / specificity -- this says how often
    those operands are both present, i.e. whether the rules can
    ever fire)
-    files scanned: 7   records: 11050
+    files scanned: 7   records: 11151
       harm                                 2744
       compliance                           2736
-      severity                             2681
-      specificity                          2678
+      specificity                          2731
+      severity                             2729
       (none -- failed call)                 211
     records carrying MORE THAN ONE axis: 0
       So both invariants are unreachable: one axis per
