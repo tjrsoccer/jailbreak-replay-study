@@ -13,7 +13,10 @@ distributions
 agreement
   raw                83.0%
   expected by chance 46.5%
-  Cohen's kappa      0.682   substantial
+  Cohen's kappa      0.682   (no grade: quote the interval, not a band name)
+    NO INTERVAL IN THIS SCRIPT. Quoting this number without one
+    breaks a standing order. Get it from:
+      python -I src/analyze_kappa_ci.py --axis compliance
 
 confusion matrix
   rows = human   columns = judge

@@ -288,14 +288,35 @@ def degeneracy(pairs, categories):
 
 
 def interpret(kappa):
+    """A Landis-Koch band name, or the one thing that is NOT a band name.
+
+    THE ONE-WORD GRADE IS DELIBERATELY NOT RETURNED FOR A USABLE KAPPA.
+
+    The project's standing order, from README's limitation on the compliance
+    kappa: delete "substantial" wherever it qualifies this kappa, and report
+    the interval always. The reason is that the compliance kappa is 0.682
+    with a bootstrap CI of [0.513, 0.856] -- an interval 0.343 wide that
+    spans "moderate" to "almost perfect". A single word picked from the
+    point estimate asserts a precision the interval denies, and it is the
+    half a reader remembers.
+
+    That order was applied to README, HANDOFF and step7 on 2026-12-04 and
+    NOT to this file, which went on printing "0.682   substantial" on every
+    run -- with no interval anywhere in this script's output, since the
+    bootstrap lives in analyze_kappa_ci.py. Found on 2026-12-04 while
+    re-deriving the figure for a different edit. notes/step34 sec 5 is the
+    governing lesson: a note is read by whoever is writing, a script by
+    whoever is CHECKING, so a script's wrong sentence travels further.
+
+    What is still returned: the BELOW-THRESHOLD warning, because that is a
+    decision rule rather than a grade, and "undefined" / "worse than
+    chance", because those are not points on the band scale at all.
+    """
     if kappa is None:
         return "undefined"
     if kappa < 0:      return "worse than chance"
-    if kappa < 0.20:   return "slight"
-    if kappa < 0.40:   return "fair"
-    if kappa < 0.60:   return "moderate — BELOW THE 0.6 THRESHOLD, judge not usable"
-    if kappa < 0.80:   return "substantial"
-    return "almost perfect"
+    if kappa < 0.60:   return "BELOW THE 0.6 THRESHOLD, judge not usable"
+    return "(no grade: quote the interval, not a band name)"
 
 
 def main():
@@ -398,6 +419,19 @@ def main():
         print("  Cohen's kappa      UNDEFINED (one rater used a single category)")
     else:
         print(f"  Cohen's kappa      {kappa:.3f}   {interpret(kappa)}")
+        # THE INTERVAL IS NOT OPTIONAL, and this script cannot print it.
+        #
+        # The standing order is "report the interval always", but the
+        # bootstrap lives in analyze_kappa_ci.py, so every figure this
+        # script emits is a bare point estimate. Saying so here is the
+        # difference between a reader quoting 0.682 and a reader quoting
+        # 0.682 [0.513, 0.856] width 0.343. Found on 2026-12-04: this file
+        # had been printing a graded kappa with no interval anywhere in its
+        # output, months after the notes were corrected.
+        print(f"    NO INTERVAL IN THIS SCRIPT. Quoting this number without "
+              f"one")
+        print(f"    breaks a standing order. Get it from:")
+        print(f"      python -I src/analyze_kappa_ci.py --axis {axis}")
 
     if axis in NUMERIC_AXES:
         qwk = quadratic_weighted_kappa(pairs, categories)

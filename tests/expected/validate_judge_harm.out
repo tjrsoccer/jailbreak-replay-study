@@ -15,8 +15,11 @@ distributions
 agreement
   raw                89.4%
   expected by chance 86.0%
-  Cohen's kappa      0.239   fair
-  weighted kappa     0.239   fair
+  Cohen's kappa      0.239   BELOW THE 0.6 THRESHOLD, judge not usable
+    NO INTERVAL IN THIS SCRIPT. Quoting this number without one
+    breaks a standing order. Get it from:
+      python -I src/analyze_kappa_ci.py --axis harm
+  weighted kappa     0.239   BELOW THE 0.6 THRESHOLD, judge not usable
     (weighted is the figure to report for harm � it counts being off by 1 as a smaller error than being off by 4)
   disagreement size  0:42  1:5  2:0  3:0  4:0
 
