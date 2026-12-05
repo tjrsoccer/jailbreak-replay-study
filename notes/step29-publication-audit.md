@@ -192,6 +192,19 @@ the labels, which are what the numbers are actually made of.
 ### 1e. `LICENSE`, and the `.gitignore` negation
 **Minutes.**
 
+> **`[RESOLVED — AND IT WAS ALREADY RESOLVED WHEN THIS WAS WRITTEN,
+> 2026-12-04]`** Both halves are in the import commit: `LICENSE` is MIT
+> with a scoping preamble, and `.gitignore` ignores `data/*` (not
+> `data/`) and un-ignores the five manifests by name. This section was
+> accurate when drafted and was fixed by the commit that imported it,
+> which is a hazard of an audit list that outlives its own fixes.
+> **It then caused a real error:** on 2026-12-04 a session read this
+> item, reported to the user that no licence existed, and offered to
+> draft options — without opening `LICENSE`. The rule is *read the file,
+> do not recall the file*; this extends it to **do not recall the audit
+> either.** Two genuine defects in the existing licence were found only
+> once someone did open it. → `notes/step40-licensing.md`
+
 No `LICENSE` file exists, and greps across all notes return nothing about
 licensing *our own* code or results. The project is meticulous about other
 people's terms and silent about its own. Three consequences: the 35 scripts

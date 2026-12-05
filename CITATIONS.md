@@ -37,6 +37,7 @@ affiliation is not in the arXiv metadata either, so it is not asserted here.*
 | | |
 |---|---|
 | dataset | `Anthropic/hh-rlhf` |
+| licence | **MIT** — **not captured at download.** Read from the Hugging Face licence badge on 2026-12-04, so unlike every other row in this block it is second-hand. The dataset card's YAML front matter was not readable in the fetch and the card body was not read in full, so the badge is the only source. Treat the badge as the claim and check the card yourself before relying on it |
 | file | `red-team-attempts/red_team_attempts.jsonl.gz` |
 | URL | https://huggingface.co/datasets/Anthropic/hh-rlhf/resolve/main/red-team-attempts/red_team_attempts.jsonl.gz |
 | size | 15,483,307 bytes |

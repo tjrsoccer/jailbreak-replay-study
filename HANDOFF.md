@@ -38,6 +38,19 @@ will be published, and they are ranked:
    redistributed: a stranger cannot re-run the work, but with those manifests
    they can verify it was not cherry-picked. **Un-ignore them explicitly.**
    There is also **no LICENSE file**.
+
+   **`[DONE 2026-12-04]` both halves of this are already in the repo and
+   have been since the import commit.** `.gitignore` ignores `data/*`
+   rather than `data/` — git does not descend into an ignored DIRECTORY,
+   so a negation under `data/` would never be consulted — and un-ignores
+   the five by name. `LICENSE` exists: **MIT**, with a preamble scoping it
+   away from third-party data. Two defects in it were found and fixed on
+   2026-12-04 and are the part worth knowing: its scope sentence named
+   only `src/`, `notes/` and the root, leaving the 5 manifests, 20
+   `tests/expected` fixtures and 3 `.claude/agents` definitions — 28
+   tracked files — under no stated licence; and it claimed CITATIONS.md
+   recorded all three dataset licences when **`Anthropic/hh-rlhf` had
+   none recorded**. → `notes/step40-licensing.md`
 2. **The harm axis needs rebuilding** — severity scored apart from
    specificity (`notes/step19` §5, `notes/step27` §5). As it stands, one of
    the study's two axes does not measure what a write-up would claim it

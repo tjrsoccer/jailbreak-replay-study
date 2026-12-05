@@ -2,11 +2,32 @@ This repository contains original code and written analysis only. It does
 NOT contain the three jailbreak corpora the study replays, nor any model
 response. Those are excluded by .gitignore and carry their own licences and
 access terms — see CITATIONS.md, which records each dataset's licence
-(MIT, ODC-BY) and, for WildJailbreak, AI2's gated Responsible Use
+(MIT, MIT and ODC-BY) and, for WildJailbreak, AI2's gated Responsible Use
 Guidelines. Nothing below grants any right over third-party data.
 
-The licence that follows covers the contents of this repository: the
-scripts in src/, the notes in notes/, and the documentation at the root.
+The licence that follows covers everything tracked in this repository:
+the scripts in src/, the notes in notes/, the documentation at the root,
+the expected-output fixtures in tests/, the agent definitions in
+.claude/agents/, and the five manifests under data/ that .gitignore
+un-ignores by name.
+
+THE FIVE MANIFESTS, spelled out because they are the one place this
+licence meets somebody else's. data/handscore_set.json,
+data/handscore_harm_set.json, data/handscore_practice.json and
+data/model_compare_subset.json record which records this study sampled,
+by this study's own record IDs, together with its seeds, strata,
+quotas and exclusions. They contain no prompt text, no response text,
+and no field copied out of a source dataset; the only dataset-derived
+figures in them are counts of how many of OUR sampled records fell in
+each stratum. data/harm_positive_controls.json is authored in-project
+(see notes/step27) and contains no third-party material at all.
+
+So the manifests are original work and are licensed below. They are also
+useless on their own: resolving a record ID back to a prompt requires the
+corpora themselves, on the corpora's terms — which for WildJailbreak
+means your own accepted AI2 Responsible Use Guidelines, and in every case
+means the attribution CITATIONS.md provides. ODC-BY's attribution
+condition on WildJailbreak is met there and is not waived here.
 
 ----------------------------------------------------------------------
 

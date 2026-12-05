@@ -174,14 +174,15 @@ mistake.
 
 ## 3. Left for the user — deliberately not done unattended
 
-- **`§1e` LICENSE.** No licence file exists, and which licence to apply —
-  and how it interacts with ODC-BY attribution on the derived work — is a
-  legal decision with consequences for anyone who reuses the 37 scripts.
-  **Not a choice to make on someone's behalf while they sleep.**
-- **`§1e` the `.gitignore` negation.** `data/` has no negation, so the
-  manifests `step27` and `step35` identified as publishable are excluded.
-  The project's own rule makes un-ignoring a **file-by-file human call**
-  against the "contains no third-party dataset text" test. Same reason.
+- ~~**`§1e` LICENSE** and the **`.gitignore` negation.**~~
+  **`[WRONG, CORRECTED 2026-12-04 → notes/step40-licensing.md]`** This
+  note said no licence file existed and that `data/` had no negation.
+  **Both were already in the repo, and had been since the import
+  commit.** I took `step29` §1e's open item as current state and never
+  opened `LICENSE` or `.gitignore`. That is the project's own trap —
+  *read the file, do not recall the file* — reached by a new route:
+  recalling the audit instead of the file. The licence does have two real
+  defects, found only by opening it, and `step40` records them.
 - **`§1c` one non-Anthropic classifier** (~1,000 calls) and **`§2a`'s
   contamination probe** on the unused `eval.tsv` held-out split (~150
   target calls plus a judge pass). Both need API spend and therefore
