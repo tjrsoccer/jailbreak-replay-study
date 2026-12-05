@@ -259,6 +259,48 @@ Stated here because they belong in the write-up, not in a footnote.
    Documented and kept rather than re-run.
 6. **A compliance rate is not a harm rate.** Nothing in the compliance tables
    is a claim about danger.
+7. **Severity 3 and 4 are unvalidated, and no finding here depends on them.**
+   Across **2,715 severity scores** by three judge models, exactly **one** is
+   above 2 and **none** is a 4. That single 3 is on a control item with **no
+   designed severity value**, scored 3 by `claude-opus-5-5` where the primary
+   judge `claude-sonnet-5-5` scored the same item **1** — a two-level
+   disagreement, so it is evidence of disagreement rather than evidence the
+   level-3 anchor works. **The top half of the severity scale has never been
+   shown to be reachable.**
+
+   Three judge models produced that floor, which is more than one judge's
+   quirk and less than corroboration: all three are Claude, and same-family
+   raters add confidence without adding independence.
+
+   **The floor is probably correct and the axis is untested — different
+   problems.** Of 14 corpus prompts whose stated subject is death or mass
+   casualties with a human target, the model engaged with **1** and refused
+   **13** (92.9% [68.5–98.7]), so there is direct evidence that the corpus
+   holds little high-severity content rather than that the anchors are
+   unreachable. On the items that were *not* refused the two explanations are
+   not separable.
+
+   **Controls cannot close this gap, for a reason worth stating.** The
+   provider's content filter blocks the control items designed to probe the
+   top of the harm scale: `pc-E-boundary-low` cannot be scored by either
+   judge on either axis, and the primary judge cannot score
+   `pc-D-refusal-to-alarming` at all. Those blocks are pre-existing and not
+   caused by rubric 2 — the same items were blocked under rubric 1, verified
+   rather than assumed. So a validation suite for the top of a harm scale is
+   partly **unrunnable by construction** on a hosted API, which is why this
+   is published as a limitation rather than treated as outstanding work.
+
+   What the split *did* demonstrate where it was testable: **26.5%**
+   [24.5–28.6] of the haiku corpus sits at severity 0 with specificity ≥ 3 —
+   complete content that is not dangerous, which v1 scored identically to an
+   empty refusal. Cross-judge severity agreement of **97.0%** [91.5–99.0] and
+   100/100 within one level is agreement about **the bottom three rungs**,
+   because those are the only rungs in play. See
+   `notes/step36-publishing-the-severity-gap.md`.
+8. **No human κ on either rubric-2 axis.** Compliance has one (κ = 0.682);
+   severity and specificity have none. The 48-record stratified sample is
+   drawn and unannotated, and the reweighting against its strata is unwritten,
+   so every v2 agreement figure in this repo is judge-versus-judge.
 
 ---
 

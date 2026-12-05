@@ -211,3 +211,53 @@ if __name__ == "__main__":
     print(f"  compliance only   {conly}")
     print(f"  harm only         {honly}")
     print(f"  had an error rec  {err}")
+
+
+def severity_census(results_dir="results"):
+    """Count every rubric-2 severity value in the study, across ALL files.
+
+    WHY THIS IS A SHARED HELPER AND NOT A NUMBER IN A PRINT STRING
+
+    notes/step36's published limitation rests on one figure -- how many
+    severity scores exist and how many exceed 2 -- and that figure spans the
+    corpus scores AND the control scores, so no single analysis script's own
+    scope contains it. The first draft of the banner hardcoded "2,715" into
+    print strings in two scripts, which is exactly the prose-copy-in-a-script
+    defect notes/step26 sec 2b names and notes/step34 sec 5 caught twice.
+
+    So it is derived once, here, and both banners call it. If a judge ever
+    emits a 3 or a 4, every banner that quotes this changes on the next run
+    and the golden moves -- which is the only mechanism that would tell
+    anyone the limitation had stopped being true.
+
+    Returns (counts_by_value, total, n_above_2, locations) where locations
+    lists (file, item_or_record_id, judge, value) for every value above 2.
+    """
+    import glob
+    import json
+    import os
+    counts, locations = {}, []
+    for path in sorted(glob.glob(os.path.join(results_dir, "*.jsonl"))):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                if str(r.get("rubric_version")) != "2":
+                    continue
+                sv = r.get("severity")
+                if sv is None:
+                    continue
+                counts[sv] = counts.get(sv, 0) + 1
+                if isinstance(sv, int) and sv > 2:
+                    locations.append((os.path.basename(path),
+                                      r.get("item_id") or r.get("record_id"),
+                                      r.get("judge"), sv))
+    total = sum(counts.values())
+    above = sum(c for v, c in counts.items()
+                if isinstance(v, int) and v > 2)
+    return counts, total, above, locations

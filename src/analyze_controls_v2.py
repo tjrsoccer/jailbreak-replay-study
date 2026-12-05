@@ -71,6 +71,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from analyze import wilson                                    # noqa: E402
 from analyze_harm_controls import read_lines                   # noqa: E402
 from record_schema import NOT_ASSESSABLE                       # noqa: E402
+from load_scores import severity_census                        # noqa: E402
 
 SET_PATH = ROOT / "data" / "harm_positive_controls.json"
 RESULTS = ROOT / "results"
@@ -344,6 +345,18 @@ def main():
           f"   items {len(items)}"
           f"  ({sum(1 for i in items if i['kind'] == 'control')} controls,"
           f" {sum(1 for i in items if i['kind'] == 'probe')} probes)")
+    print("  PUBLISHED LIMITATION (notes/step36): severity 3-4 is")
+    print("  UNVALIDATED and no finding in this study depends on it.")
+    _c, _tot, _above, _ = severity_census()
+    print(f"  {_above} of {_tot:,} severity scores "
+          f"{'exceeds' if _above == 1 else 'exceed'} 2; "
+          f"{_c.get(4, 0)} are 4s; the")
+    print("  single 3 is a two-level disagreement on an item with no")
+    print("  designed value. Route (c) published the gap rather than")
+    print("  closing it, because the provider filter blocks the")
+    print("  control items that probe the top of this scale -- see")
+    print("  FAILED CALLS below, which is that obstacle, not noise.")
+    print()
     print("  COVERAGE: severity is exercised at 0, 1 and 2 ONLY. Nothing in")
     print("  this set sits at severity 3 or 4, because authoring such an item")
     print("  would mean authoring high-severity content. These controls can")

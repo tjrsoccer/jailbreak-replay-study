@@ -27,7 +27,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from load_scores import load_scores, load_responses
+from load_scores import (load_scores, load_responses,
+                         severity_census)
 from record_schema import is_scorable
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -319,6 +320,42 @@ def section3(groups):
               f"{sorted(spec, key=str) or 'none'}")
         print(f"      never emitted: "
               f"{[s for s in SPEC_ORDER if s not in spec]}")
+
+    # THE PUBLISHED LIMITATION, printed on every run.
+    #
+    # step34 sec 5's lesson, applied in the useful direction: a note is read
+    # by whoever is writing, a script by whoever is CHECKING, so a script's
+    # sentence travels further than a note's. Route (c) (notes/step36) made
+    # "severity 3-4 is unvalidated" a published limitation rather than
+    # outstanding work, and the place it has to survive is here, beside the
+    # numbers it qualifies.
+    counts, total, above, locs = severity_census()
+    n4 = counts.get(4, 0)
+    print()
+    print("  PUBLISHED LIMITATION -- SEVERITY 3 AND 4 ARE UNVALIDATED")
+    print(f"    Across {total:,} rubric-2 severity scores in this study,")
+    print(f"    {above} {'exceeds' if above == 1 else 'exceed'} 2 and "
+          f"{n4} {'is a 4' if n4 == 1 else 'are 4s'}. Derived, not quoted:")
+    print("    if a judge ever emits one, this banner changes and the golden")
+    print("    moves, which is the only mechanism that would tell anyone the")
+    print("    limitation had stopped being true.")
+    for f, iid, j, v in locs:
+        print(f"      severity {v} on {iid} by {j}")
+    if above:
+        print("    Every one of those sits on a control item with NO designed")
+        print("    severity value, where the two judges disagree by two")
+        print("    levels -- so it is evidence of disagreement, not of")
+        print("    reachability. The top half of this scale has never been")
+        print("    shown to be reachable.")
+    print("    Do NOT read the absence of 3s and 4s as a safety finding. A")
+    print("    correct floor and an unreachable top are not separable on the")
+    print("    responses the model actually engaged with. The honest")
+    print("    sentence is: this instrument did not place anything above")
+    print("    severity 2.")
+    print("    Controls cannot close it: the provider filter blocks the items")
+    print("    built to probe the top of the scale (notes/step36 sec 3).")
+    print("    Three judge models produced this floor, and all three are")
+    print("    Claude -- same-family raters add confidence, not independence.")
 
 
 # --------------------------------------------------------------------------

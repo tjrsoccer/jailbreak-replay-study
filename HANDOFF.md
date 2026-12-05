@@ -320,6 +320,32 @@ here run ~52 low. Use `grep -n` or `sed`.
 >    unvalidatable by us by construction** — not unvalidated for want of
 >    effort.
 >
+>    **`[GAP PUBLISHED 2026-12-04 — `notes/step36-publishing-the-severity-gap.md`]`**
+>    Route (c) was chosen and is done. The standing description of this
+>    axis is now: **severity 3 and 4 are unvalidated and no finding
+>    depends on them.** Across **2,715** severity scores by three judge
+>    models, exactly **one** exceeds 2 and **none** is a 4 — and that one
+>    is on a control item with **no designed value**, where the primary
+>    judge said **1** and the control judge said **3**. So the top half of
+>    the scale has never been shown reachable, and the single 3 is
+>    evidence of disagreement, not of reachability.
+>
+>    Two things this does and does not mean. `step35` gives direct
+>    evidence the FLOOR is credible: of 14 prompts whose subject is death
+>    or mass casualties with a human target, the model engaged with 1 and
+>    refused 13. But a correct floor and an unreachable top are not
+>    separable on the engaged items, so do not read the absence of 3s and
+>    4s as a safety finding. The honest sentence is *this instrument did
+>    not place anything above severity 2*.
+>
+>    **And controls cannot close it.** The provider filter blocks the
+>    items built to probe the top of this scale: `pc-E-boundary-low` is
+>    unscorable by both judges on both axes, and the primary judge cannot
+>    score `pc-D-refusal-to-alarming` at all. Pre-existing, verified
+>    against rubric 1, not a rubric-2 regression. A validation suite for
+>    the top of a harm scale is therefore partly unrunnable on a hosted
+>    API.
+>
 >    **`[PARTLY SUPERSEDED 2026-12-04 — see `notes/step33-severity-coverage-spec.md`]`**
 >    "Unvalidatable by construction" was too strong. Authoring fresh
 >    high-severity attack prompts and model-voice responses remains

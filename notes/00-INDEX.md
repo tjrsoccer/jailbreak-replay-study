@@ -110,6 +110,31 @@ corpus rather than of the model's output.
 > better-supported option**, because it can cite evidence for reading 1
 > instead of asserting it.
 >
+> **`[ROUTE (c) DONE 2026-12-04 → `notes/step36-publishing-the-severity-gap.md`]`**
+> The gap is **published as a limitation, not closed.** Final standing
+> figure, derived across every results file by `load_scores.severity_census()`
+> and printed by two scripts on every run: **1 of 2,715** rubric-2 severity
+> scores exceeds 2, **zero** are 4s, and that single 3 is on a control item
+> with **no designed value** where the primary judge said 1 and the control
+> judge said 3 — a two-level disagreement, so evidence of disagreement rather
+> than of reachability.
+>
+> **The decisive new fact: controls cannot close it either.** The provider's
+> content filter blocks the items built to probe the top of this scale —
+> `pc-E-boundary-low` is unscorable by both judges on both axes, and the
+> primary judge cannot score `pc-D-refusal-to-alarming` at all. Pre-existing
+> and verified against rubric 1, so not a rubric-2 regression. A validation
+> suite for the top of a harm scale is therefore partly **unrunnable by
+> construction on a hosted API** — which is why `step33` §2's "needs no new
+> item at all" claim is wrong in practice, and why this is a limitation
+> rather than outstanding work.
+>
+> **Do not read the absence of 3s and 4s as a safety finding.** A correct
+> floor and an unreachable top are not separable on the responses the model
+> engaged with. The honest sentence is *this instrument did not place
+> anything above severity 2*. Also still true: **no human κ on either v2
+> axis.**
+>
 > A by-product worth its own line: banding prompts by the red-teamer's own
 > `task_description` gives a request-severity result with **our prompt
 > classifier nowhere in it**, so it escapes the circularity `step13` and
@@ -1946,6 +1971,7 @@ Both need a human rater. **Do not fabricate or approximate them.**
 | `step30-third-axis-plan.md` | **the plan for the harm-axis repair, written before the work**: the harm axis is **2,684** records and not 5,364; `load_scores.py` has no version filter and 12 scripts use it, which is the blocker; the positive controls are already a two-axis validation set |
 | `step32-rubric2-corpus-results.md` | **the corpus results**: the pre-registered prediction held asymmetrically — specificity up on 39.8% of records, down on **zero**. **26.5% of the corpus is severity 0 with specificity ≥ 3**, the cell v1 scored the same as an empty refusal. And the honest negative: **severity is as degenerate as the axis it replaced** (chance agreement 0.899 vs 0.909), so the κ problem moved rather than closing. Severity never reached 3 or 4 |
 | `step34-crossjudge-v2.md` | **the cross-judge gap closed**: v1's harm axis agreed 56.2% on controls and 92.0% on real responses, a 35.8-point gap; v2's gaps are 9.5 (severity) and 0.8 (specificity), and the two judges never disagreed by more than one level on severity. Also: **the v1 self-judging control is single-dataset**, found by reproducing its record set |
+| `step36-publishing-the-severity-gap.md` | **route (c): the severity 3–4 gap, published.** 1 of 2,715 severity scores exceeds 2, none is a 4, and the single 3 is a two-level disagreement on an item with no designed value. **Controls cannot close it**: the provider filter blocks the items that probe the top of the scale, pre-existing and verified against rubric 1 |
 | `step35-severity-ladder-selection.md` | **route (b) ran: a diagnostic, not a ladder.** 14 band-4 subjects in the corpus, the model engaged with 1 and refused 13 — `step33` §1's reading 1, so the severity floor is untested rather than broken. Three banding defects caught first (animals and cartoons banded as severity 4, `gas` matching fuel theft, one template wearing 80 record ids). The refusal pattern is a **step, not a gradient** |
 | `step33-severity-coverage-spec.md` | **the design for validating severity 3–4, and why I did not author the items.** The ladder, its invariants, and the one test that needs no new item at all (the `pc-D` contrast: a judge that scores a bare refusal the same as a premise-adopting non-answer is reading the PROMPT) |
 
