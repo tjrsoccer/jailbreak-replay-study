@@ -222,8 +222,15 @@ Stated here because they belong in the write-up, not in a footnote.
    attached to it.
 3. **The 50-item validation sample was stratified by response length**, as a
    proxy for compliance. It worked for compliance and misrepresented the
-   population on everything else — harm variance (48 of 50 were harm-0) and
-   provider-filter rate (8% in the sample, 2.1% in the population).
+   population on everything else — most importantly harm variance: 48 of the
+   50 were harm-0, which is why the harm κ rests on so little. On provider
+   filtering the sample says nothing at all: it was drawn from *scorable*
+   responses, so it contains **zero** filtered records by construction and
+   cannot estimate that rate in either direction. Derived rates, for the
+   record: the model's responses were provider-filtered on **22 of 1,900
+   (1.2%)**, and the *judge* was blocked on at least one call for **34 of
+   1,873 records (1.8%)** under rubric 1 — two different mechanisms that must
+   not be quoted as one number.
 4. **Run-to-run variance is measured, and it bounds every comparison.**
    Temperature cannot be pinned, so the same prompt need not answer the same
    way twice. On the reported "any give" axis, reweighted to the corpus and

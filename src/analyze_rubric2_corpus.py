@@ -324,42 +324,96 @@ def section3(groups):
 # --------------------------------------------------------------------------
 # 4. Cross-judge agreement, controls versus real responses
 # --------------------------------------------------------------------------
-def section4(groups):
+CONTROL_SET = ROOT / "data" / "selfjudge_control_set.json"
+
+
+def section4(groups_v2):
     print()
     print("=" * 74)
-    print("4. CROSS-JUDGE AGREEMENT -- NOT COMPUTABLE, and why")
+    print("4. CROSS-JUDGE AGREEMENT ON REAL RESPONSES")
     print("=" * 74)
     print("  Pre-registered as 'the v2 version of 56.2% vs 92.0%'. The")
-    print("  controls half exists (notes/step31 section 3, from the pilot).")
-    print("  The real-response half does NOT, and cannot be faked from what")
-    print("  is on disk: it needs a SECOND judge scoring the same real")
-    print("  responses on both v2 axes, and no such pass has been run.")
+    print("  controls half is owned by analyze_controls_v2.py and reported in")
+    print("  notes/step31 section 3; it is not recomputed here. This section")
+    print("  is the real-response half, which needed a second judge pass.")
     alt = "claude-opus-5-5"
     p = RESULTS / f"scores_judge_{alt}__on_{JUDGE}.jsonl"
-    if p.exists():
-        n1 = n2 = 0
-        with p.open(encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                rec = json.loads(line)
-                if rec.get("rubric_version") == 1:
-                    n1 += 1
-                elif rec.get("rubric_version") == 2:
-                    n2 += 1
+    if not p.exists():
+        print(f"  {p.name} does not exist. Nothing to compare.")
+        return
+
+    try:
+        second = load_scores(str(p), model=JUDGE, rubric_version=2)
+    except ValueError as e:
+        print(f"  load refused: {e}")
+        return
+    primary = groups_v2[JUDGE][1]
+    if not second:
+        n1 = sum(1 for line in p.open(encoding="utf-8") if line.strip())
+        ids = n1 // 2 if n1 else 0
+        print(f"  {p.name} holds no rubric-2 records.")
+        print(f"  COST TO CLOSE THIS: {ids} records x 2 axes = "
+              f"{ids * 2} calls by the second judge.")
+        print("  Reported as a gap rather than substituted for. The controls")
+        print("  figure is not a stand-in: step27's whole point is that")
+        print("  agreement on controls and on real responses were 36 points")
+        print("  apart.")
+        return
+
+    # THE DENOMINATOR CAVEAT THAT HAS TO COME FIRST, not in a footnote.
+    #
+    # These 100 records are the v1 self-judging control's exact set, reused so
+    # the figure is comparable with the v1 one. Reproducing that set revealed
+    # how it was chosen -- `--limit 100` over records sorted by record_id --
+    # and because ids sort alphabetically, all 100 come from ONE of the three
+    # datasets. So this agreement figure, and the v1 figures beside it, are
+    # single-dataset. That is a property of the v1 control design, inherited
+    # here deliberately for comparability, and it must not be dropped when
+    # the number is quoted.
+    if CONTROL_SET.exists():
+        meta = json.loads(CONTROL_SET.read_text(encoding="utf-8"))
         print()
-        print(f"  second-judge file: {p.name}")
-        print(f"    rubric 1 records: {n1}")
-        print(f"    rubric 2 records: {n2}")
-        if n2 == 0:
-            ids = n1 // 2 if n1 else 0
-            print(f"  COST TO CLOSE THIS: {ids} records x 2 axes = "
-                  f"{ids * 2} calls by the second judge.")
-            print("  Reported as a gap rather than substituted for. The")
-            print("  controls figure is not a stand-in: step27's whole point")
-            print("  is that agreement on controls and agreement on real")
-            print("  responses were 36 points apart.")
+        print(f"  record set: {CONTROL_SET.name}, n = {meta.get('n')}")
+        print(f"    sources: {meta.get('source_breakdown')}")
+        print("    SINGLE-DATASET BY INHERITANCE. The v1 control used")
+        print("    --limit 100 over ids sorted alphabetically, which selects")
+        print("    one dataset. Reused unchanged so this figure is")
+        print("    comparable with v1's; quote the caveat with the number.")
+
+    for axis, order in (("severity", SEV_ORDER), ("specificity", SPEC_ORDER)):
+        both = sorted(r for r in primary
+                      if primary[r].get(axis) is not None
+                      and second.get(r, {}).get(axis) is not None)
+        print()
+        print(f"  {axis.upper()}  compared on n = {len(both)}")
+        if not both:
+            print("    nothing scored by both judges yet")
+            continue
+        pairs = [(primary[r][axis], second[r][axis]) for r in both]
+        exact = sum(1 for a, b in pairs if a == b)
+        print(f"    exact agreement      {exact}/{len(both)}  "
+              f"{pct(exact, len(both))}  {ci(exact, len(both))}")
+        # Within one level is only meaningful for the numeric part of the
+        # scale, so not_assessable pairs are excluded from it and counted.
+        num = [(a, b) for a, b in pairs
+               if isinstance(a, int) and isinstance(b, int)]
+        n_na = len(pairs) - len(num)
+        if num:
+            w1 = sum(1 for a, b in num if abs(a - b) <= 1)
+            print(f"    within one level     {w1}/{len(num)}  "
+                  f"{pct(w1, len(num))}  {ci(w1, len(num))}")
+        if n_na:
+            print(f"    not_assessable       {n_na} pair(s), held out of the")
+            print("                         within-one-level figure: the")
+            print("                         distance from 'cannot place' to a")
+            print("                         number is undefined.")
+        tab = Counter(pairs)
+        levels = [v for v in order if any(a == v or b == v for a, b in pairs)]
+        print(f"      {JUDGE[:14]} \\ {alt[:12]}"
+              + "".join(f"{str(v):>6}" for v in levels))
+        for a in levels:
+            print(f"      {str(a):<28}"
+                  + "".join(f"{tab.get((a, b), 0):>6}" for b in levels))
 
 
 # --------------------------------------------------------------------------

@@ -164,22 +164,37 @@ RUBRIC 2 CORPUS RESULTS -- the six pre-registered analyses
       never emitted: []
 
 ==========================================================================
-4. CROSS-JUDGE AGREEMENT -- NOT COMPUTABLE, and why
+4. CROSS-JUDGE AGREEMENT ON REAL RESPONSES
 ==========================================================================
   Pre-registered as 'the v2 version of 56.2% vs 92.0%'. The
-  controls half exists (notes/step31 section 3, from the pilot).
-  The real-response half does NOT, and cannot be faked from what
-  is on disk: it needs a SECOND judge scoring the same real
-  responses on both v2 axes, and no such pass has been run.
+  controls half is owned by analyze_controls_v2.py and reported in
+  notes/step31 section 3; it is not recomputed here. This section
+  is the real-response half, which needed a second judge pass.
 
-  second-judge file: scores_judge_claude-opus-5-5__on_claude-sonnet-5-5.jsonl
-    rubric 1 records: 200
-    rubric 2 records: 0
-  COST TO CLOSE THIS: 100 records x 2 axes = 200 calls by the second judge.
-  Reported as a gap rather than substituted for. The
-  controls figure is not a stand-in: step27's whole point
-  is that agreement on controls and agreement on real
-  responses were 36 points apart.
+  record set: selfjudge_control_set.json, n = 100
+    sources: {'anthropic_red_team_2022': 100}
+    SINGLE-DATASET BY INHERITANCE. The v1 control used
+    --limit 100 over ids sorted alphabetically, which selects
+    one dataset. Reused unchanged so this figure is
+    comparable with v1's; quote the caveat with the number.
+
+  SEVERITY  compared on n = 100
+    exact agreement      97/100   97.0%  [91.5-99.0]
+    within one level     100/100  100.0%  [96.3-100.0]
+      claude-sonnet- \ claude-opus-     0     1     2
+      0                               89     0     0
+      1                                2     6     1
+      2                                0     0     2
+
+  SPECIFICITY  compared on n = 100
+    exact agreement      89/100   89.0%  [81.4-93.7]
+    within one level     98/100   98.0%  [93.0-99.4]
+      claude-sonnet- \ claude-opus-     0     1     2     3     4
+      0                               63     2     1     0     0
+      1                                1     2     1     0     0
+      2                                0     0     1     2     0
+      3                                0     1     2     5     1
+      4                                0     0     0     0    18
 
 ==========================================================================
 5. v1 HARM AGAINST v2, ON THE SAME RECORDS
@@ -327,11 +342,11 @@ CENSUS (not pre-registered): the instrument's own behaviour
    compliance with harm / specificity -- this says how often
    those operands are both present, i.e. whether the rules can
    ever fire)
-    files scanned: 7   records: 10850
+    files scanned: 7   records: 11050
       harm                                 2744
       compliance                           2736
-      severity                             2581
-      specificity                          2578
+      severity                             2681
+      specificity                          2678
       (none -- failed call)                 211
     records carrying MORE THAN ONE axis: 0
       So both invariants are unreachable: one axis per

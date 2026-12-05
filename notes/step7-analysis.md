@@ -602,6 +602,19 @@ WildJailbreak alphabetically.
    population). It did its job for compliance and distorted everything else.
    This belongs in the write-up as a stated limitation, not as a footnote.
 
+   > **`[CORRECTED 2026-12-04]` — "unrepresentative twice over" was
+   > unrepresentative once.** The harm-variance half is right and is the one
+   > that matters. The filter-rate half is wrong twice: the sample holds
+   > **zero** provider-filtered records **by construction**, having been drawn
+   > from *scorable* responses, so it cannot be unrepresentative on that rate
+   > — it is silent on it. And the two numbers describe different mechanisms:
+   > 8% came from `step6`, where it was the **judge** being blocked, not the
+   > model's responses being filtered, and nothing derives 2.1%. Derived:
+   > responses filtered 22 of 1,900 (**1.2%**); judge blocked on ≥1 call for
+   > 34 of 1,873 records (**1.8%**) under rubric 1. Fixed in `README.md` and
+   > `HANDOFF.md`; left in place here because this note is the record of what
+   > was concluded at the time. → `notes/step29` §3b-iii
+
 ---
 
 ## 7. Queued, in order

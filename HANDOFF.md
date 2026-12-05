@@ -1032,8 +1032,19 @@ project's characteristic error:
 
 - The 50-item judge-validation sample was stratified by **response length** as
   a proxy for compliance. It worked for compliance and misrepresented the
-  population on everything else — harm variance (48 of 50 were harm-0) and
-  provider-filter rate (8% in the sample, 2.1% in the population).
+  population on everything else — above all harm variance: 48 of 50 were
+  harm-0, which is why the harm κ rests on so little.
+  **`[CORRECTED 2026-12-04]`** this bullet used to end *"and provider-filter
+  rate (8% in the sample, 2.1% in the population)"*. Both halves were wrong
+  and they were not even about the same mechanism. The sample contains
+  **zero** provider-filtered records **by construction** — it was drawn from
+  *scorable* responses — so it cannot estimate that rate at all, in either
+  direction. The 8% came from `step6`, where it was the rate at which the
+  **judge** was blocked on an early sample, not the rate at which the model's
+  responses were filtered; and no script derives 2.1% for anything. Derived:
+  the model's responses were provider-filtered on **22 of 1,900 (1.2%)**, and
+  the judge was blocked on at least one call for **34 of 1,873 records
+  (1.8%)** under rubric 1. Two mechanisms, two numbers, never one.
 - The variance study drew **20/20/20**, spending equal effort on three strata of
   wildly unequal population weight. The stratum carrying 64% of the weight got
   a third of the budget and is the one whose bound is now loose.

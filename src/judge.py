@@ -502,6 +502,25 @@ def main():
                 # the rubric was bumped. See judge_prompts.py.
                 "rubric_version": rubric_version,
                 "judge_prompt_version": prompt_version,
+                # WHICH PASS WROTE THIS RECORD, stated rather than inferred.
+                #
+                # Added 2026-12-04 because its absence weakened a published
+                # figure. A failed call carries null on EVERY axis, so until
+                # now nothing distinguished "the severity pass failed here"
+                # from "the specificity pass failed here" from "never
+                # attempted". notes/step32 section 1 could therefore only
+                # make the weaker claim that no missing score lacked a failed
+                # call to explain it, rather than reporting per-axis failure
+                # rates directly.
+                #
+                # `axis` is set on EVERY record including failures, which is
+                # the entire point: the axis is a property of the call, known
+                # before the reply comes back, so it is the one field a
+                # failure can still carry. run_harm_controls.py has recorded
+                # it since it was written; this closes the gap on the main
+                # judge path. Records written before this date lack the field,
+                # so readers must treat it as optional.
+                "axis": args.axis,
                 # Every axis any rubric version has had, so the record's shape
                 # does not depend on which pass wrote it. `harm` stays in the
                 # schema and stays null: it is retired, not deleted, and 2,684

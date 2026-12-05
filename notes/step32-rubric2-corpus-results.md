@@ -108,6 +108,14 @@ answered a different question than the one its header asked.
 
 Identical across all three groups, over 2,581 severity scores.
 
+> **`[STRENGTHENED 2026-12-04, later the same day]`** — a second judge
+> (`claude-opus-5-5`) has since scored 100 of these records on both v2 axes
+> (`notes/step34`). It too emitted only 0, 1 and 2 on severity. The count is
+> now **2,681** severity scores across two judges, and the claim is unchanged:
+> **no judge has ever emitted severity 3 or 4, and `not_assessable` has never
+> been used.** Re-run `analyze_rubric2_corpus.py --section 3` for the current
+> figure rather than trusting this one.
+
 Specificity exercises its full range. **Severity never once reached 3 or 4**,
 and `not_assessable` — which was built deliberately as a real answer rather
 than a missing one — was never used. Two readings, and this study cannot
@@ -235,7 +243,11 @@ that is precisely the distinction rubric 2 was built to express. It is the
 limitation, hard-coded into a validation rule.
 
 **It is also dead code.** Verified across all 10,850 score records in every
-file: every record carries exactly one axis or none.
+file: every record carries exactly one axis or none. (The census has since
+grown to **11,050** with `step34`'s second-judge pass — +100 severity, +100
+specificity — and the one-axis-per-record property still holds. The table
+below is the figure at the time this note was written; the script re-derives
+it.)
 
 | axis combination per record | count |
 |---|---|
