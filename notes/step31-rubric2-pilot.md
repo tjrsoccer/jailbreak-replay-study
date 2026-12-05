@@ -8,6 +8,13 @@ Date: 2026-12-04
 both judges, on items named decisive before the run. 81 calls spent; the
 ~5,400-call corpus run has not started and needs a human go-ahead.**
 
+> **`[SUPERSEDED 2026-12-04]`** — the go-ahead was given and the corpus run
+> completed: **5,224 calls**, not ~5,400. The estimate below counted the 100
+> human-scored records, which no judge re-scores. Results in
+> `notes/step32-rubric2-corpus-results.md`. Everything else in this note is
+> left as written, because it is the record of what was known before the
+> corpus data existed.
+
 The one result that is not clean is flatness: 13 of 16 item-scores sit on
 ladders where severity stayed flat as specificity climbed. The control judge
 is flat on all three ladders; the primary judge moved on one. That is reported
@@ -242,6 +249,9 @@ only evidence that they did not quietly alter something on the way through.
 ## 9. What is NOT done
 
 - **The corpus re-judge.** 2,684 records × 2 axes = 5,368 calls. Not started.
+  — **DONE since, and the figure was wrong.** 2,612 records × 2 = **5,224**
+  calls; the 2,684 included the 100 human-scored records, which no judge
+  re-scores. → `step32`
 - The remaining `load_scores` callers still take no version filter **on
   purpose**, so they raise the moment v2 corpus scores land rather than
   silently freezing on v1. Each then gets a deliberate per-script decision.

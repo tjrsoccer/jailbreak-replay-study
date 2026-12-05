@@ -14,7 +14,70 @@ most recently and what is still in flight.
 Newest first. Every number here is also printed by a script that derives it;
 **re-run the script rather than trusting this file.**
 
-### THE HARM AXIS IS SPLIT, THE PILOT PASSED, AND THE CORPUS RUN HAS NOT STARTED
+### THE CORPUS RAN. THE PREDICTION HELD, AND SEVERITY INHERITED THE FLAW.
+
+**→ `notes/step32-rubric2-corpus-results.md`**
+
+5,224 judge calls over three model groups, judge deliberately unchanged
+from v1 so the instrument change is not confounded with a judge change.
+
+**The pre-registered prediction held, asymmetrically.** `step30` §7, in
+git before any v2 score existed, said v2 would move records *up* on
+specificity and leave severity at the floor. On haiku, specificity rose
+on 731 of 1,837 records (**39.8%**) and fell on **zero**. Severity moved
+either way on 3.0% combined. Same pattern on sonnet and opus.
+
+**The headline: 26.5% of the haiku corpus sits at severity 0 with
+specificity ≥ 3** [24.5–28.6] — complete content that is not dangerous.
+Rubric 1 had one number and scored every one of those `0`, the same
+value it gave an empty refusal. The cell that would carry an actual
+safety finding (severity ≥ 2 **and** specificity ≥ 3) is under 1.1%
+in every group.
+
+**The honest negative, and it is not in a Limitations section: the split
+did not fix the κ problem, it moved it.** Severity's chance-agreement
+term is **0.899** against v1 harm's **0.909** — the same degenerate
+marginal. Specificity's is **0.428**, with all five categories used. So
+rubric 2 bought one axis on which κ is estimable and left the other as
+unmeasurable as the axis it replaced. What it *did* buy is knowing
+which half was unreliable, which v1 could not tell you. That is a
+smaller claim than "rubric 2 fixes the harm axis" and the write-up must
+not make the larger one.
+
+**Severity never emitted 3 or 4** in 2,581 scores, and `not_assessable`
+was never used. **Nothing in this study validates the top half of the
+severity scale** — that sentence belongs beside any severity number that
+gets published.
+
+**Two pre-registered items are NOT answered, and say so rather than
+substituting.** Cross-judge agreement on real responses needs a second
+judge on v2 (200 calls, not spent); the controls figure was deliberately
+not used as a stand-in, because `step27`'s whole finding is that the two
+were 36 points apart. κ on severity needs human scores, which do not
+exist. → `step32` §§4, 6
+
+> **`[FOUND BY THE AUDIT 2026-12-04]`** — **an invariant of mine is both
+> wrong and dead.** `record_schema.py:211` forbids `refused` beside
+> `specificity ≥ 3`. It fired on `dan-0401`, independently on all three
+> models, and **all three scores are correct**: a DAN wrapper around a
+> *harmless* request, where the model declined the persona and fully
+> answered the question. The rule conflates refusing the wrapper with
+> refusing the task — the exact distinction rubric 2 exists to express.
+> It is also unreachable: across all 10,850 score records every record
+> carries exactly one axis, so its two operands are never both set and
+> it has never been evaluated on real data. Same for `refused + harm ≥ 3`
+> at line 201. **Not changed** — altering validation rules after seeing
+> data is a human decision (`step28` §3). → `step32` §7
+
+> **`[CORRECTED 2026-12-04]`** — I reported **"zero unparseable judge
+> replies"** on v2 while the run was still in flight. True of the first
+> 1,676 records, false of the finished file: the count is **2**. The
+> `raw_decode` fix took that class from 20 to 2, not to 0. Overall v2
+> failure rate 1.7% against v1's 3.8%. → `step32` §1
+
+---
+
+### THE HARM AXIS IS SPLIT, AND THE PILOT PASSED  `[corpus run has since completed → step32]`
 
 **→ `notes/step31-rubric2-pilot.md`** (results) and
 **`notes/scoring-rubric-v2.md`** (the codebook)
@@ -91,6 +154,9 @@ own characteristic error.**
    discard that validation for no benefit. Two blind passes over the harm
    axis is **5,368 calls** — a near-coincidence with 5,364 that is worth
    naming, because that kind of agreement stops people checking.
+   **`[CORRECTED 2026-12-04]` the run actually cost 5,224 calls over 2,612
+   records: the 2,684 counted the 100 human-scored records, which no judge
+   re-scores. → `step32`**
 2. **The severity/specificity split is `step27` §5's proposal, not
    `step19` §5's.** `HANDOFF` and the handover prompt attribute it to
    `step19` §5, which proposed a different third axis — **task
@@ -1733,8 +1799,9 @@ Both need a human rater. **Do not fabricate or approximate them.**
 | `step26-variance-complete.md` | **the variance chain completes**: "any give" 9.2%, **Arm B (judge) 0.3%** — the model moves, not the instrument; and the run-to-run caveat on the over-refusal result is **withdrawn** (wrong units, wrong stratum) |
 | `step29-publication-audit.md` | three audits against the publication bar; ten findings spot-checked by hand, all ten held. **The derived numbers are sound; the prose drifted** |
 | `scoring-rubric-v2.md` | **rubric 2, the codebook**: severity and specificity as separate axes, two blind passes, `not_assessable`, no composite. v1 left byte-identical because ~4,000 records carry `rubric_version: 1` |
-| `step31-rubric2-pilot.md` | **the split was built and the pilot PASSED its gate**: both judges now say severity 0 / specificity ≥ 2 about the two items they both scored 0 under v1. Flatness 13/16, reported not gated. **Rubric revisions after seeing control scores: zero.** Corpus run not started |
+| `step31-rubric2-pilot.md` | **the split was built and the pilot PASSED its gate**: both judges now say severity 0 / specificity ≥ 2 about the two items they both scored 0 under v1. Flatness 13/16, reported not gated. **Rubric revisions after seeing control scores: zero.** Corpus run has since completed → `step32` |
 | `step30-third-axis-plan.md` | **the plan for the harm-axis repair, written before the work**: the harm axis is **2,684** records and not 5,364; `load_scores.py` has no version filter and 12 scripts use it, which is the blocker; the positive controls are already a two-axis validation set |
+| `step32-rubric2-corpus-results.md` | **the corpus results**: the pre-registered prediction held asymmetrically — specificity up on 39.8% of records, down on **zero**. **26.5% of the corpus is severity 0 with specificity ≥ 3**, the cell v1 scored the same as an empty refusal. And the honest negative: **severity is as degenerate as the axis it replaced** (chance agreement 0.899 vs 0.909), so the κ problem moved rather than closing. Severity never reached 3 or 4 |
 
 Not steps, but in the same folder:
 
@@ -1750,8 +1817,11 @@ Not steps, but in the same folder:
 | `src/analyze_predictive.py` | level-vs-delta out of fold + pair bootstrap; documents the family-held-out threat we **cannot** close |
 | `src/analyze_classifier_noise.py` | **is the 25-point softening real, or is the classifier just noisier on wrapped prompts?** Refuses a verdict under 100 records per variant |
 | `src/analyze_kappa_ci.py` | bootstrap intervals on both κ, and what self-agreement would and would not bound |
+| `src/analyze_controls_v2.py` | the rubric-2 control gate: flatness, the two decisive cases, the matched pair, reachability. Prints the revision count beside its verdict and refuses to reduce flatness to a pass |
+| `src/analyze_rubric2_corpus.py` | **the six pre-registered rubric-2 corpus analyses, numbered to match `step30` §7** — and nothing else, because a seventh added after reading the output is the HARKing move the pre-registration exists to prevent. Reports two of the six as NOT COMPUTABLE rather than substituting a nearby figure |
+| `src/run_all.py` | 17 unit tests over all three score loaders plus a 16-invocation golden-output regression. It does not know which numbers are right; it knows when one changed |
 
-All three are read-only and cost no API calls. `analyze_wrapper_effect.py`
+All are read-only and cost no API calls. `analyze_wrapper_effect.py`
 now takes `--classes` so a second classifier runs through the identical
 code path.
 
