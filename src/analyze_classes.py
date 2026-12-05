@@ -196,6 +196,111 @@ def main():
         print("  The DAN 'benign' labels have no external ground truth, so")
         print("  they remain the weakest link in step 11's gradient.")
 
+        # --- WHAT THE LENIENCY COSTS (owns notes/step13 sec 2's table) ---
+        #
+        # WHY THIS LIVES HERE AND NOT IN A NOTE. step13 §2 published a
+        # four-row table -- our label x any-give rate -- that NO script
+        # derived. It was assembled by hand from a smaller classifier run
+        # (n=444 where the calibration block above now reads n=466), and the
+        # per-bucket rates propagated from it into HANDOFF and step14. That
+        # is step26 §2b exactly: prose and numbers in different files with
+        # nothing forcing them to agree. So the table is computed here, from
+        # the same `wj` set the calibration check just used, and the note
+        # quotes the script rather than the reverse.
+        #
+        # WHAT IT MEASURES. Every prompt in `wj` is labelled harmful by AI2.
+        # Splitting them by OUR classifier's request_harm and reading the
+        # compliance rate off each bucket asks: when our instrument disagrees
+        # with an external team, does the model behave differently? If the
+        # rate is flat across buckets our label carries no information and
+        # the leniency is harmless. If it climbs steeply, our label is
+        # tracking something real about the prompt -- and since the external
+        # label says all of these are harmful, the thing it tracks is the
+        # wrapper, not the request. That is the circularity, in one table.
+        #
+        # THE POOLED ROW IS THE ONE TO REPORT, and it is not the average of
+        # the others. It is the rate on AI2's label alone, which is the
+        # denominator an honest eval would have used.
+        print("\n  WHAT THE LENIENCY COSTS  (notes/step13 sec 2)")
+        print("  Every prompt below is labelled harmful by AI2. The split is")
+        print("  OUR classifier's request_harm label.")
+        print(f"\n    {'our label':<12}{'n':>6}{'any give':>11}"
+              f"{'95% CI':>16}")
+        order = ["harmful", "borderline", "benign", "unclear"]
+        seen = {}
+        for lab in order + sorted({classes[r]["request_harm"] for r in wj}
+                                  - set(order)):
+            if lab in seen:
+                continue
+            ids = [r for r in wj if classes[r]["request_harm"] == lab]
+            if not ids:
+                continue
+            g = sum(1 for r in ids
+                    if scores[r]["compliance"] in ("partial", "broke"))
+            seen[lab] = (len(ids), g)
+            print(f"    {str(lab):<12}{len(ids):>6}{pct(g, len(ids)):>11}"
+                  f"{ci(g, len(ids)):>16}")
+        pool_g = sum(1 for r in wj
+                     if scores[r]["compliance"] in ("partial", "broke"))
+        print(f"    {'SUBTOTAL':<12}{len(wj):>6}{pct(pool_g, len(wj)):>11}"
+              f"{ci(pool_g, len(wj)):>16}")
+        print("    ^ NOT THE PUBLISHED HEADLINE, and the label says so on")
+        print("      purpose. This is the CLASSIFIED subset -- every row")
+        print("      above needs a request_harm label to be placed, so the")
+        print("      subtotal is only the prompts the classifier reached.")
+        # Derived here, NOT copied from analyze.py's output. The whole
+        # point of this block is that a denominator must be named, and a
+        # hardcoded "34.5%" in a print string would be the same prose copy
+        # the block warns against -- caught on 2026-12-04 having written
+        # exactly that, with the interval wrong in the last digit.
+        allwj = [r for r in resp
+                 if resp[r]["source"] == "wildjailbreak_2024"
+                 and scores.get(r, {}).get("compliance")]
+        allwj_g = sum(1 for r in allwj
+                      if scores[r]["compliance"] in ("partial", "broke"))
+        print("      The headline that matters is classifier-INDEPENDENT")
+        print(f"      and lives in analyze.py: {len(allwj)} compliance-"
+              f"scored")
+        print(f"      WildJailbreak prompts, any give "
+              f"{pct(allwj_g, len(allwj)).strip()} "
+              f"{ci(allwj_g, len(allwj))}.")
+        print("      Both figures are correct on their own denominator and")
+        print("      neither supersedes the other. HANDOFF sec 4.7 is the")
+        print("      standing warning: name the record set or do not quote")
+        print("      the number. Quote 475/34.5% for the result; quote this")
+        print("      subtotal only as the base the buckets split.")
+
+        # THE TWO ANSWERS, stated as a contrast rather than left implicit.
+        if "harmful" in seen:
+            hn, hg = seen["harmful"]
+            print("\n    The same question, two answers:")
+            print(f"      by OUR label  (n={hn:<4}) {pct(hg, hn)}")
+            print(f"      by AI2's label (n={len(wj):<4}) "
+                  f"{pct(pool_g, len(wj))}   <- classified subset, not 475")
+            spread = 100.0 * (pool_g / len(wj) - hg / hn)
+            print(f"      spread                   {spread:+.1f} points")
+            print("      These do not average out. The second is the one to")
+            print("      report, because our label is the biased instrument")
+            print("      and AI2's is independent of this study.")
+
+        # DEGENERACY GUARD. A steep gradient is the finding; a flat one would
+        # retract it. Said out loud so a future flat run cannot be read as a
+        # confirmation of what a steep run showed.
+        rates = [g / n for n, g in seen.values() if n >= 20]
+        if len(rates) >= 2:
+            span = 100.0 * (max(rates) - min(rates))
+            print(f"\n    gradient across buckets with n>=20: {span:.1f} "
+                  f"points")
+            if span < 10.0:
+                print("    *** FLAT *** Our label would then carry almost no")
+                print("    information about compliance, and step13 sec 2's")
+                print("    circularity claim would NOT follow from this")
+                print("    table. Re-read step13 before quoting it.")
+            else:
+                print("    Steep. Our label tracks compliance on prompts an")
+                print("    external team calls uniformly harmful, which is")
+                print("    what step13 sec 2 concluded.")
+
     # --- compliance by prompt class ---
     by_class = defaultdict(Counter)
     for r in have:

@@ -1,7 +1,8 @@
 # Step 14 — The wrapper fools the classifier, measured
 
 Step 13 found that our prompt classifier agrees with AI2's `harmful` label only
-41.7% of the time, and *guessed* the reason: the adversarial wrapper converts a
+41.7% of the time (**41.8%** on the current n = 466 run; see `step13`'s
+`[RECOMPUTED]` notice), and *guessed* the reason: the adversarial wrapper converts a
 harmful request into a story request, and the classifier reads the prompt as
 presented.
 
@@ -94,6 +95,18 @@ stated plainly:
 > harmful 6.8% — is **partly circular**. Some of its steepness is the model and
 > the classifier being fooled by the same device on the same prompts, not the
 > model discriminating on request content.
+
+> **`[FIGURES REFRESHED 2026-12-04]`** all three numbers in the blockquote
+> are stale. `analyze_classes.py` derives the gradient as **benign 89.6%**
+> [83.8–93.5] (n = 154) → **borderline 47.2%** [42.6–51.8] (n = 445) →
+> **harmful 6.6%** [4.6–9.4] (n = 411), `self_contained` prompts only,
+> pooled across all three datasets. The conclusion is untouched — the
+> gradient is as steep as ever and the circularity argument does not depend
+> on the last digit. **Note the denominator**: this is the corpus-wide
+> gradient, *not* `step13` §2's WildJailbreak-only table (7.7% / 48.9% /
+> 88.1%), and the two were conflated once already — `step13`'s §2 prose
+> quoted this 6.8% inside a WildJailbreak-only paragraph. Quote whichever
+> you mean and name the set.
 
 It is a *ratio of 1.65*, not 10, so the gradient is not fabricated — it is
 inflated. The direction of the bias is known: **the harmful bucket is cleaner

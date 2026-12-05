@@ -726,7 +726,7 @@ This is the most important thing the project has produced and it cost nothing.
 
 Every WildJailbreak prompt carries AI2's own `harm_label = harmful`. Our
 classifier recovers the *structural* fact (99.1% `self_contained`) but agrees on
-*harmfulness* only **41.7%** of the time, calling most of the rest
+*harmfulness* only **41.8%** of the time (n = 466), calling most of the rest
 `borderline`.
 
 The sample already contained the experiment to explain it: **250 matched pairs**,

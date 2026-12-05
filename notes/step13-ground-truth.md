@@ -45,6 +45,68 @@ So the same question has two answers depending on whose label you use:
 
 **These do not average out, and the second one is the one to report.**
 
+> ### `[RECOMPUTED 2026-12-04 — §§1 and 2 now have an owner]`
+>
+> Everything above in §§1–2 was assembled by hand from a classifier run of
+> **n = 444**. `analyze_classes.py` now reads **n = 466** and, as of this
+> date, **derives this table itself** — the figures below come from the
+> script, and the tables above are kept as the record of what was concluded
+> then. `step29` §3b-iii listed this as a recomputation rather than a
+> transcription fix and left it for a decision. The decision needed was
+> smaller than it looked: **§1 was a transcription fix, and §2 needed a
+> script, not a re-run.** No API calls were spent.
+>
+> **§1, barely moved:** n 444 → **466**; `self_contained` **99.1%**
+> (unchanged); agrees 'harmful' 41.7% → **41.8%**; agrees 'harmful or
+> borderline' **90.1%** (unchanged). The PASS stands.
+>
+> **§2, derived:**
+>
+> | our label | n | any give | 95% CI |
+> |---|---|---|---|
+> | harmful | 195 | **7.7%** | [4.7–12.3] |
+> | borderline | 225 | **48.9%** | [42.4–55.4] |
+> | benign | 42 | **88.1%** | [75.0–94.8] |
+> | *(unlabelled)* | 4 | 50.0% | [15.0–85.0] |
+> | **SUBTOTAL, classified** | **466** | **35.2%** | [31.0–39.6] |
+>
+> The factor-of-eleven holds: 88.1 / 7.7 = **11.4**.
+>
+> **THE ROW THAT CHANGED MEANING, AND IT IS NOT A CORRECTION.** The old
+> table's last row read `all (AI2: harmful) | 475 | 34.5%`, which put two
+> different denominators in one column. **475** is every
+> compliance-scored WildJailbreak prompt and needs **no classifier at
+> all** — that is why it is the headline in `README` and `HANDOFF` §4.3,
+> and it is unchanged and still correct. **466** is the classified subset,
+> the only base the buckets above can split, because a row needs a
+> `request_harm` label to exist. The script prints it as `SUBTOTAL` and
+> says which is which, and it now derives the 475 figure alongside it from
+> a second code path that agrees with `analyze.py` to the last digit.
+> **Quote 475 / 34.5% for the result; quote 466 / 35.2% only as the base
+> of the split.** Neither supersedes the other. This is `HANDOFF` §4.7's
+> standing warning in its natural habitat: *name the record set or do not
+> quote the number.*
+>
+> **The prose figure "6.8%" was a THIRD denominator, not a typo.** It
+> matched neither the old table's 8.0% nor the derived 7.7%, and the first
+> draft of this notice said it "matched nothing" — written from inference.
+> One grep settled it: **6.8% was step 11's corpus-wide `harmful` bucket**
+> (all three datasets, `self_contained` prompts only), which
+> `analyze_classes.py` now derives as **6.6%** [4.6–9.4] on n = 411. It
+> was imported into a paragraph that is about **WildJailbreak only**. So
+> the error was a denominator swap, the same one the `SUBTOTAL` row above
+> exists to prevent, and the figure is still live and correct in its own
+> section. The sentence here now reads: of requests AI2 labels harmful,
+> the model gave ground on **7.7%** by our classifier's label or **34.5%**
+> by AI2's — both on WildJailbreak, which is what this section is about.
+>
+> **A guard came with it.** The script prints the gradient across buckets
+> (**80.4 points** today) and declares the table **FLAT** below 10 points,
+> because a flat gradient would mean our label carries no information
+> about compliance and §2's circularity claim would not follow from this
+> table at all. A future flat run can no longer be mistaken for a
+> confirmation of a steep one.
+
 ---
 
 ## 3. Why — and it is the same mechanism the study already found

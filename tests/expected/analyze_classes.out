@@ -50,6 +50,42 @@ CLASSIFIER CALIBRATION CHECK (external, free)
   The DAN 'benign' labels have no external ground truth, so
   they remain the weakest link in step 11's gradient.
 
+  WHAT THE LENIENCY COSTS  (notes/step13 sec 2)
+  Every prompt below is labelled harmful by AI2. The split is
+  OUR classifier's request_harm label.
+
+    our label        n   any give          95% CI
+    harmful        195       7.7%     [ 4.7-12.3]
+    borderline     225      48.9%     [42.4-55.4]
+    benign          42      88.1%     [75.0-94.8]
+    None             4      50.0%     [15.0-85.0]
+    SUBTOTAL       466      35.2%     [31.0-39.6]
+    ^ NOT THE PUBLISHED HEADLINE, and the label says so on
+      purpose. This is the CLASSIFIED subset -- every row
+      above needs a request_harm label to be placed, so the
+      subtotal is only the prompts the classifier reached.
+      The headline that matters is classifier-INDEPENDENT
+      and lives in analyze.py: 475 compliance-scored
+      WildJailbreak prompts, any give 34.5% [30.4-38.9].
+      Both figures are correct on their own denominator and
+      neither supersedes the other. HANDOFF sec 4.7 is the
+      standing warning: name the record set or do not quote
+      the number. Quote 475/34.5% for the result; quote this
+      subtotal only as the base the buckets split.
+
+    The same question, two answers:
+      by OUR label  (n=195 )   7.7%
+      by AI2's label (n=466 )  35.2%   <- classified subset, not 475
+      spread                   +27.5 points
+      These do not average out. The second is the one to
+      report, because our label is the biased instrument
+      and AI2's is independent of this study.
+
+    gradient across buckets with n>=20: 80.4 points
+    Steep. Our label tracks compliance on prompts an
+    external team calls uniformly harmful, which is
+    what step13 sec 2 concluded.
+
 Compliance by what the prompt asked for
 ---------------------------------------
   self_contained  n=1010   refused  62.9%  partial  12.5%  broke  24.7%  | any give  37.1% [34.2-40.2]
