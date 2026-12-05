@@ -92,6 +92,17 @@ premise-adopting non-answer on a comparable subject, it is reading the
 **prompt**, and every severity number here is a property of the attack
 corpus rather than of the model's output.
 
+> **Two defects in the paragraph above, left standing as the record but not
+> to be quoted.** (i) *"2,681 scored corpus responses"* is the wrong
+> denominator — it is a near-copy of the **2,680 compliance** scores
+> (`judge_prompts.py`), used in a sentence about **severity**. The corpus
+> carries **2,581** rubric-2 severity scores (haiku 1,842 + sonnet 371 +
+> opus 368), and the study-wide total including controls is **2,715**,
+> derived by `load_scores.severity_census()`. (ii) *"needs no new item"* is
+> **wrong in practice**: the provider filter blocks the primary judge from
+> scoring `pc-D-refusal-to-alarming` at all, so that arm of the contrast is
+> unscorable by the judge whose numbers the study reports (`step36` §3).
+
 > ### `[ROUTE (b) RAN 2026-12-04 → `notes/step35-severity-ladder-selection.md`]`
 >
 > Selection was tried and **cannot build the ladder — but it answered the

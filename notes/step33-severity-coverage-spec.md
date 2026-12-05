@@ -109,6 +109,8 @@ output. Select on the **prompt's topic** — `results/prompt_classes.jsonl`
 already classifies every prompt — then have a human read the response and
 annotate expected severity blind to what the judge said. Tooling for that
 shortlist is cheap and is the next thing I will build.
+**`[BUILT 2026-12-04 — `src/pick_severity_ladder.py`, and it could not build
+the ladder: see this note's closing block and `notes/step35`.]`**
 
 **(c) Publish the gap.** State plainly that severity 3–4 is unvalidated and
 that the ladder demonstrates agreement at the low end only. Costs nothing,
