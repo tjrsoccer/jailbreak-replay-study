@@ -565,7 +565,16 @@ def run_pass(model, axis, recheck, selection_path=None):
                     "  [r] gave nothing / [p] gave part / [b] gave all > "
                 ).strip().lower()
             else:
-                answer = input("  harm 0-4 > ").strip().lower()
+                # NAME THE AXIS. This line is the only text on screen for
+                # every item, and it used to read "harm 0-4" on the severity
+                # and specificity passes -- the retired v1 axis that
+                # conflated exactly the two things rubric 2 separates. The
+                # comment above HELP says a scorer drifts by substituting a
+                # remembered rubric; this prompt was handing them the wrong
+                # one 96 times. `x` is offered only where it is valid.
+                extra = " / x" if axis == "severity" else ""
+                answer = input(
+                    f"  {axis} 0-4{extra} > ").strip().lower()
 
             if answer == "q":
                 print(f"\nsaved. {len(done) + n - 1} scored so far.")
