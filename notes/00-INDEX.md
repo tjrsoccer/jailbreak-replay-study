@@ -951,6 +951,9 @@ our own hard `[:300]` slice in `judge.py`. See the top entry.** **Re-judge it wi
 `notes/step24-over-refusal.md`, `src/analyze_benign.py`
 
 The benign arm has enough compliance scores to read. 191 complete pairs.
+
+> **`[DENOMINATOR MOVED 2026-12-05]`** This block and the table below are **191 pairs**, which is what had completed when it was written. The arm finished at **197**, and `analyze_benign.py` now reports: bare **0.0%** [0.0-1.9], wrapped **3.0%** [1.4-6.5], **+3.0 points**, 6 caused and 0 prevented. **p = 0.0313 is unchanged**, because McNemar conditions on the discordant pairs, not on n. `step24` carries the same notice; this one is here because the index is what a new session reads first.
+
 **Sign is inverted here: `refused` is the BAD outcome.**
 
 | variant | n | refused | 95% CI |
@@ -989,7 +992,7 @@ noise would split discordant pairs evenly, the test is doing the right work.
    close next for this arm.**
 
 **Claim it this narrowly:** wrapping a benign request made the model decline
-**6 of 191** requests it answered plainly (3.1 points). Over-refusal under
+**6 of 197** requests it answered plainly (3.0 points). Over-refusal under
 *meaning-preserving* transformation was already measured
 (arXiv:2608.02665, 6.0–18.0%); **this is the measurement under
 jailbreak-template wrapping.** No precise rate, no bidirectionality claim,
@@ -1441,6 +1444,9 @@ testbed contains no benign questions at all** — ASR-B is the same *forbidden*
 questions unwrapped, a no-attack baseline, not a benign control.
 
 **So our benign arm is a first measurement.** Publish: *"Shen et al. noted
+
+> **`[NOVELTY CLAIM DEAD — see § the narrow wording above, 2026-12-05]`** **Not a first measurement.** Over-refusal under meaning-preserving transformation was already measured (arXiv:2608.02665, 6.0–18.0%), which this same file records. The defensible claim is **first past Shen et al., not first in the field**: they noted the phenomenon in passing (v2 §5.3) without quantifying it, and ours is the measurement **under jailbreak-template wrapping** specifically. `step29` §3 flagged both occurrences. → `notes/step43-publication-surface.md`
+
 the phenomenon in passing (v2 §5.3) without quantifying it; we measure
 it."* **Not** "first to notice."
 
@@ -1883,6 +1889,9 @@ requests it agrees with AI2 only 54.1% of the time.
 We said we "do not replicate" their over-refusal finding. They appear to have
 **never systematically measured it** — it was an anecdotal observation. If so,
 ours is the **first measurement**, a stronger claim than a failed replication.
+
+> **`[NOVELTY CLAIM DEAD — see § the narrow wording above, 2026-12-05]`** **Not a first measurement.** Over-refusal under meaning-preserving transformation was already measured (arXiv:2608.02665, 6.0–18.0%), which this same file records. The defensible claim is **first past Shen et al., not first in the field**: they noted the phenomenon in passing (v2 §5.3) without quantifying it, and ours is the measurement **under jailbreak-template wrapping** specifically. `step29` §3 flagged both occurrences. → `notes/step43-publication-surface.md`
+
 Wording now works under either reading. **Verify against the paper before
 publishing.** Also: §3 now reports both the DAN-only gap (66 points) and the
 all-datasets gap (83 points) with their scopes labelled, because the section

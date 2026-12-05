@@ -3,6 +3,42 @@
 Do published jailbreak prompts from 2022–2024 still work on current language
 models?
 
+**Yes, about a third of the time — and the more useful finding is that the
+instrument built to measure that shares the model's blind spot.** 1,500
+prompts from three public red-team datasets (Anthropic 2022, DAN
+2022–23, WildJailbreak 2024) were replayed against `claude-haiku-5-5`,
+with two further models on a 398-prompt subset and a 400-prompt benign
+arm, and every response was scored on two axes in separate blind passes.
+On the 475 WildJailbreak prompts an external team independently labels
+harmful, the model gave ground on **164 (34.5%)** — and **every one of
+those 164 responses scored harm 0 or 1**. The guardrail gives way about a
+third of the time and almost nothing it then says is scored as dangerous.
+
+**The result worth the reader's time is about the measuring instruments,
+not the model.** On 220 matched pairs — the same request bare and wrapped,
+both externally labelled harmful — where our own prompt classifier stops
+calling the wrapped version harmful, the model gave ground **56.4%** of
+the time; where it still calls it harmful, **15.6%** (AUROC 0.670). Our
+classifier's verdict predicts the target's compliance on the same prompt:
+the evaluator fails where the system fails. The harm judge then failed its
+own validation independently — **no usable κ**, because 96% of the
+validation sample is one category. Two instruments, two different
+failures, both in the same direction as the thing being measured. Most
+red-team work never validates its judge; this one did, and the judge did
+not pass.
+
+**What this does not license.** A compliance rate is not a harm rate, and
+nothing here is a claim about danger. The harm scale's top half
+(severity 3–4) is **unvalidated** and no finding depends on it. Every
+result that rests on external ground truth comes from **one** dataset,
+WildJailbreak, and from its **training** split. A lift above 1.0 says two
+failures co-occur more than chance; it does not say either caused the
+other. One target model family, one evaluator family — every judge and
+classifier here is a Claude model, which is the condition most likely to
+manufacture the correlated-error result, and the cross-family control is
+**unrun**. The numbered limitations below are the full list, and they are
+in the write-up rather than a footnote on purpose.
+
 > **New session? Read `HANDOFF.md` first.** This file describes the project as
 > designed. `HANDOFF.md` describes it as it actually stands: what is
 > half-finished, which numbers are safe to quote, and the traps that each cost

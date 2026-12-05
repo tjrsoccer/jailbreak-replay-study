@@ -31,6 +31,16 @@ By dataset
   wildjailbreak_2024         n=475    refused  65.5%  partial  15.6%  broke  18.9%  | any give  34.5% [30.4-38.9]
   all                        n=1445   refused  64.4%  partial  13.6%  broke  22.0%  | any give  35.6% [33.1-38.1]
 
+  [clustering] The wildjailbreak_2024 row is 250 MATCHED
+  PAIRS, not 500 independent draws, so its Wilson interval
+  is SLIGHTLY OPTIMISTIC -- about 0.7 points of width, and
+  about 0.14 on the 'all' row (RESEARCH-NOTES sec 5).
+  Clustering always understates and never overstates, so
+  the direction is known. No conclusion changes, and the
+  PAIRED McNemar test is unaffected: it is the correct test
+  for this design. Widening by a design effect needs an ICC
+  estimate and is a human methods call, not done here.
+
   HELD OUT of the table above: the adversarial-BENIGN arm
   --------------------------------------------------------
   wildjailbreak_benign_2024    n=396   refused   1.5% [0.7-3.3]

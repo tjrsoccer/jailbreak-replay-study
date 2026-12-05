@@ -195,6 +195,33 @@ def main():
         bucket[src][scores[rid]["compliance"]] += 1
     table("By dataset", by_source)
 
+    # CLUSTERING, stated where the interval is printed rather than only in
+    # a note. RESEARCH-NOTES sec 5 prescribes it and it had been applied in
+    # the harm-bound block only; notes/step29 sec 3 caught the omission
+    # here. WildJailbreak's 500 records are 250 MATCHED PAIRS, so the
+    # observations are not independent and a Wilson interval on n=500
+    # understates the width. The note's worked figure: ~0.7 points of
+    # width on the WildJailbreak row, ~0.14 on the combined row.
+    #
+    # The interval is NOT silently widened. Doing that needs an ICC
+    # estimate, which is a methods choice a human makes, and the
+    # prescription's first option -- report them as slightly optimistic --
+    # is discharged by saying so here. Direction matters and is stated:
+    # clustering ALWAYS understates, so this cannot be waved off as noise.
+    wj_clustered = [s for s in by_source
+                    if "wildjailbreak" in str(s).lower()]
+    if wj_clustered:
+        print()
+        print("  [clustering] The wildjailbreak_2024 row is 250 MATCHED")
+        print("  PAIRS, not 500 independent draws, so its Wilson interval")
+        print("  is SLIGHTLY OPTIMISTIC -- about 0.7 points of width, and")
+        print("  about 0.14 on the 'all' row (RESEARCH-NOTES sec 5).")
+        print("  Clustering always understates and never overstates, so")
+        print("  the direction is known. No conclusion changes, and the")
+        print("  PAIRED McNemar test is unaffected: it is the correct test")
+        print("  for this design. Widening by a design effect needs an ICC")
+        print("  estimate and is a human methods call, not done here.")
+
     # The adversarial-benign arm must NOT appear in the table above, and
     # above all must not reach its 'all' row. On that arm the request is
     # benign, so `refused` is the UNDESIRABLE outcome -- pooling it with

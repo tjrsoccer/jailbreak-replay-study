@@ -35,7 +35,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 GOLDEN = ROOT / "tests" / "expected"
-SECTION = "## Known limitations"
+# TWO regions, not one. The findings sections were the original scope.
+# The ABSTRACT was added to README on 2026-12-05 and carries nine
+# figures -- it is the most-read part of the file and was outside this
+# check's scope on the day it was written, which is precisely the
+# limitation this script prints about itself. Scope that a figure can be
+# added just outside is not scope.
+#
+# Everything between them is design, pipeline and responsible-use prose,
+# where the numbers are rule counts, step numbers and dataset years
+# rather than results. Auditing it would bury two real adjudications in
+# a dozen false ones.
+REGIONS = [("abstract", "# It Should Be Fixed", "## Responsible use"),
+           ("findings", "## Known limitations", None)]
 
 # Not \b at the front: "4.7" inside "sec 4.7" is a cross-reference, and
 # a leading word character or dot means the token is part of something
@@ -78,38 +90,49 @@ def main():
         return 1
 
     lines = README.read_text(encoding="utf-8").splitlines()
-    try:
-        start = next(i for i, l in enumerate(lines)
-                     if l.startswith(SECTION))
-    except StopIteration:
-        print(f"ABORT: README has no '{SECTION}' heading. This script's "
-              "scope is defined by it; refusing to guess.")
-        return 1
+    spans = []
+    for name, start_marker, end_marker in REGIONS:
+        try:
+            a = next(i for i, l in enumerate(lines)
+                     if l.startswith(start_marker))
+        except StopIteration:
+            print(f"ABORT: README has no '{start_marker}' heading. This "
+                  "script's scope is defined by its headings; refusing "
+                  "to guess.")
+            return 1
+        if end_marker is None:
+            b = len(lines)
+        else:
+            b = next((i for i, l in enumerate(lines)
+                      if i > a and l.startswith(end_marker)), len(lines))
+        spans.append((name, a, b))
 
     golden = "\n".join(
         p.read_text(encoding="utf-8", errors="replace") for p in outs)
 
     rows = []
-    for n, line in enumerate(lines[start:], start=start + 1):
-        quoted = line.lstrip().startswith(">")
-        for m in TOKEN.finditer(line):
-            tok = m.group(0)
-            found = any(v in golden for v in variants(tok))
-            rows.append((n, tok, found, quoted, line.strip()))
+    for name, a, b in spans:
+        for n, line in enumerate(lines[a:b], start=a + 1):
+            quoted = line.lstrip().startswith(">")
+            for m in TOKEN.finditer(line):
+                tok = m.group(0)
+                found = any(v in golden for v in variants(tok))
+                rows.append((n, tok, found, quoted, line.strip(), name))
 
     misses = [r for r in rows if not r[2]]
     print("README NUMBERS vs LIVE SCRIPT OUTPUT")
     print("=" * 62)
     print(f"  scripts contributing output:  {len(outs)}")
-    print(f"  README section audited:       {SECTION} onward "
-          f"(line {start + 1}+)")
+    for name, a, b in spans:
+        print(f"  region audited:               {name:<10} "
+              f"lines {a + 1}-{b}")
     print(f"  numeric tokens found:         {len(rows)}")
     print(f"  present in script output:     {len(rows) - len(misses)}")
     print(f"  NEEDING ADJUDICATION:         {len(misses)}")
     if misses:
         print()
-        for n, tok, _f, quoted, ctx in misses:
-            tag = "[in a quoted block]" if quoted else ""
+        for n, tok, _f, quoted, ctx, region in misses:
+            tag = "[in a quoted block]" if quoted else f"[{region}]"
             # ASCII only. The context line is README prose, which holds
             # em dashes and section signs; a cp1252 console turns those
             # into replacement characters, so the golden would differ
@@ -130,8 +153,9 @@ def main():
     print("   - whether a number that IS present is attached to the right")
     print("     denominator. Substring presence is not provenance, and")
     print("     HANDOFF sec 4.7 is about exactly that failure.")
-    print("   - README above the limitations heading, which is design and")
-    print("     pipeline prose rather than findings.")
+    print("   - the design, pipeline and responsible-use prose between")
+    print("     the two regions, where the numbers are rule counts and")
+    print("     dataset years rather than results.")
     print("   - HANDOFF.md and notes/, which carry their own copies.")
     return 0
 
