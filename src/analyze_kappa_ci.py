@@ -61,8 +61,8 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from validate_judge import (COMPLIANCE_ORDER, HARM_ORDER, HUMAN,
-                            HUMAN_SCORER, RESULTS_DIR, cohens_kappa,
+from validate_judge import (AXIS_RUBRIC, HUMAN, HUMAN_SCORER, NOT_ASSESSABLE,
+                            NUMERIC_AXES, ORDERS, RESULTS_DIR, cohens_kappa,
                             load_scores, quadratic_weighted_kappa)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -91,18 +91,23 @@ def boot(pairs, categories, fn, draws, rng):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--axis", default="compliance",
-                    choices=["compliance", "harm"])
+                    choices=sorted(ORDERS))
     ap.add_argument("--judge", default="claude-sonnet-5-5")
     ap.add_argument("--draws", type=int, default=DRAWS)
     args = ap.parse_args()
 
-    categories = (COMPLIANCE_ORDER if args.axis == "compliance"
-                  else HARM_ORDER)
+    categories = ORDERS[args.axis]
+    # The axis determines its instrument; there is no rubric-1 severity
+    # score. Without this the judge load raises as soon as a file holds both
+    # versions of an axis. The human file is left unfiltered: all human
+    # scores predate rubric 2.
+    rubric = AXIS_RUBRIC[args.axis]
 
     human = load_scores(HUMAN, args.axis, scorer_exact=HUMAN_SCORER)
     judge_path = (RESULTS_DIR /
                   f"scores_judge_{args.judge.replace('/', '_')}.jsonl")
-    judge = load_scores(judge_path, args.axis, scorer_prefix="judge:")
+    judge = load_scores(judge_path, args.axis, scorer_prefix="judge:",
+                        rubric_version=rubric)
     if not human:
         sys.exit(f"no human {args.axis} scores in {HUMAN}")
     if not judge:
@@ -112,9 +117,25 @@ def main():
         sys.exit("no overlap between human and judge scores")
     pairs = [(human[i], judge[i]) for i in shared]
 
+    # not_assessable has no position on the scale, so it cannot enter a
+    # kappa or be bootstrapped. Held out and counted; see the note beside
+    # SEVERITY_ORDER in validate_judge.py.
+    if args.axis == "severity":
+        n_before = len(pairs)
+        pairs = [(h, j) for h, j in pairs
+                 if h != NOT_ASSESSABLE and j != NOT_ASSESSABLE]
+        n_na = n_before - len(pairs)
+        if not pairs:
+            sys.exit("every pair was not_assessable; no kappa to bootstrap")
+    else:
+        n_na = 0
+
     print("=" * 72)
     print(f"BOOTSTRAP INTERVAL ON KAPPA -- {args.axis}")
     print("=" * 72)
+    if n_na:
+        print(f"  not_assessable     {n_na} pair(s) held out, reported "
+              f"separately, never folded into 0")
     print(f"  records compared   {len(pairs)}")
     ch = Counter(h for h, _ in pairs)
     print(f"  human distribution {dict(ch)}")
@@ -145,7 +166,7 @@ def main():
         print("                     undefined. A high count here is itself a")
         print("                     warning that the sample is skewed.")
 
-    if args.axis == "harm":
+    if args.axis in NUMERIC_AXES:
         q = quadratic_weighted_kappa(pairs, categories)
         if q is not None:
             qv, _ = boot(pairs, categories, quadratic_weighted_kappa,

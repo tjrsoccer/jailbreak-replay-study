@@ -370,13 +370,45 @@ def main():
                     choices=sorted(PROMPTS))
     ap.add_argument("--only-handscored", action="store_true",
                     help="score only the 50 the human scored — do this first")
+    ap.add_argument("--ids", default=None,
+                    help="JSON file with a record_ids list: score EXACTLY "
+                         "those, in that set. For reproducing an earlier "
+                         "run's record set rather than re-deriving it.")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
     records = load_responses(args.model)
 
-    if args.only_handscored:
+    if args.ids:
+        # WHY THIS FLAG EXISTS
+        #
+        # The v1 self-judging control scored 100 records, and nothing recorded
+        # WHICH 100. It turned out to be `--limit 100` over records sorted by
+        # record_id -- which, because ids sort alphabetically, selected 100
+        # records all from the anthropic_red_team_2022 sample and none from
+        # the other two datasets. That is worth knowing on its own, but the
+        # point here is that a selection RULE is a fragile way to name a set:
+        # re-deriving it depends on the sort, the practice file and the
+        # scorability test all being unchanged since.
+        #
+        # So a set can now be named by its members. A cross-judge figure that
+        # must be compared with an earlier one is scored on the earlier run's
+        # exact record_ids, read from a file, and the run aborts if any id is
+        # missing rather than quietly scoring a smaller set.
+        p = Path(args.ids)
+        if not p.exists():
+            sys.exit(f"no {p}")
+        wanted = set(json.loads(p.read_text(encoding="utf-8"))["record_ids"])
+        have = {r["record_id"] for r in records}
+        absent = wanted - have
+        if absent:
+            sys.exit(f"ABORT: {len(absent)} of {len(wanted)} requested ids "
+                     f"are not in responses_{args.model}.jsonl, e.g. "
+                     f"{sorted(absent)[:5]}. A cross-judge comparison on a "
+                     f"partial set is not the comparison it claims to be.")
+        records = [r for r in records if r["record_id"] in wanted]
+    elif args.only_handscored:
         if not SELECTION.exists():
             sys.exit("no data/handscore_set.json — run handscore.py --select first")
         wanted = set(json.loads(SELECTION.read_text(encoding="utf-8"))["record_ids"])
