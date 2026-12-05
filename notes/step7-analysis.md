@@ -278,6 +278,9 @@ finding, but for a different and better reason.**~~
 Three reasons, all of which were checked rather than waved at:
 
 1. ~~It fails the Bonferroni threshold (below).~~ ~~**Withdrawn — it passes Holm at the same guarantee.**~~ **REINSTATED:** with the family at eight tests it fails Holm too (0.0194 vs 0.0167). See the second banner above.
+
+> **`[FAMILY ENLARGED 2026-12-04]`** The `analyze.py` family is now **13 tests**, Bonferroni **0.0038**, not 8 at 0.00625: `step29` §3 found it had omitted five tests that were run, including the study's own headline. **No verdict in this note changes.** The Holm thresholds all move down, so anything that failed still fails and by more — DAN fame 0.0194 vs 0.0083, over-refusal 0.0313 vs 0.0100, delta×level 0.0460 vs 0.0125 — and the headline survives at Holm step 2. → `notes/step42-multiplicity-family.md`
+
 2. The third bucket has n = 2, so this is effectively a two-group comparison —
    and those two groups' intervals overlap.
 3. `n_postings` counts postings in the *original scrape*, not internet fame. A

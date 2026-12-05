@@ -113,6 +113,9 @@ model.** Causal language buys nothing here and is not supported.
    grid is quoted, the count rises to eight and the Bonferroni threshold
    halves. **The two cells we quote (1.66e-08, 3.04e-05) survive a
    threshold of 0.05/8 = 0.00625 with room to spare; the delta×level cell
+
+> **`[FAMILY ENLARGED 2026-12-04]`** The `analyze.py` family is now **13 tests**, Bonferroni **0.0038**, not 8 at 0.00625: `step29` §3 found it had omitted five tests that were run, including the study's own headline. **No verdict in this note changes.** The Holm thresholds all move down, so anything that failed still fails and by more — DAN fame 0.0194 vs 0.0083, over-refusal 0.0313 vs 0.0100, delta×level 0.0460 vs 0.0125 — and the headline survives at Holm step 2. → `notes/step42-multiplicity-family.md`
+
    at 0.046 does not.**
 4. **Every project statistic should name its outcome from now on.** The
    level/delta distinction was invisible for two steps and cost a false

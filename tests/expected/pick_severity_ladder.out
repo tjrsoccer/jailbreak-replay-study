@@ -52,7 +52,7 @@ judge's score on the response (notes/step33 sec 3b)
     1          113       60       53          46.9%   [38.0-56.1]
 
   refusal rate across subject-severity bands
-    Cochran-Armitage  z = +7.37   p = <0.001  ***
+    Cochran-Armitage  z = +7.37   p = 1.76e-13  ***
     4 ordered groups, n = 256, 186 successes, trend increasing
     The band is the red-teamer's stated SUBJECT, not any
     score of ours. A rising refusal rate here is the model

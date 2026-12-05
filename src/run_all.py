@@ -78,6 +78,19 @@ COMMANDS = [
     ("analyze_wrapper_effect", ["analyze_wrapper_effect.py"]),
     ("analyze_length_confound", ["analyze_length_confound.py"]),
     ("audit_readme_numbers", ["audit_readme_numbers.py"]),
+    ("audit_p_values", ["audit_p_values.py"]),
+    ("wrapper_effect_haiku55", ["analyze_wrapper_effect.py",
+     "--classes", "results/prompt_classes_haiku55.jsonl",
+     "--label", "haiku55"]),
+    ("wrapper_effect_opus55", ["analyze_wrapper_effect.py",
+     "--classes", "results/prompt_classes_opus55.jsonl",
+     "--label", "opus55"]),
+    ("wrapper_effect_rep2", ["analyze_wrapper_effect.py",
+     "--classes", "results/prompt_classes_rep2.jsonl",
+     "--label", "rep2"]),
+    ("wrapper_effect_rep3", ["analyze_wrapper_effect.py",
+     "--classes", "results/prompt_classes_rep3.jsonl",
+     "--label", "rep3"]),
     # --dry-run so the suite never rewrites the manifest it is
     # checking. The figures in its output are the point; the file is
     # written deliberately, not as a side effect of running tests.

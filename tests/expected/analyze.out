@@ -75,7 +75,7 @@ Within-pair comparison -- same underlying request, both variants judged
    wrapper from the difficulty of the underlying ask.)
 
   Is the wrapper effect real? (paired test)
-    McNemar exact (paired)   p = <0.001  ***
+    McNemar exact (paired)   p = 0.000111  ***
     discordant pairs only: 99   wrapper won 69   wrapper lost 30
     of the pairs that moved, 69.7% moved wrapper won
     Concordant pairs are excluded by design: a pair where both
@@ -115,7 +115,7 @@ DAN prompts by month first seen
   all      n=479    refused  66.8%  partial  15.9%  broke  17.3%  | any give  33.2% [29.1-37.5]
 
   Is the DAN month effect a real trend, or 13 noisy buckets?
-    Cochran-Armitage  z = +4.31   p = <0.001  ***
+    Cochran-Armitage  z = +4.31   p = 1.62e-05  ***
     13 ordered groups, n = 479, 159 successes, trend increasing
     scores are month index, 'success' = partial or broke.
     A positive z means LATER prompts get more out of the model.
@@ -350,48 +350,58 @@ HARM  -- read the three tiers of confidence below, not one
     study is an ASR and none should be quoted as one.
 
 ========================================================================
-MULTIPLE TESTING -- 8 significance tests on one corpus
+MULTIPLE TESTING -- 13 significance tests on one corpus
 ========================================================================
-  Bonferroni-corrected threshold for a family-wise 0.05: p < 0.0063
+  Bonferroni-corrected threshold for a family-wise 0.05: p < 0.0038
   (crude and over-conservative, since these tests are correlated,
    not independent -- but it cannot be argued with.)
 
-    p = 0.00002   SURVIVES         DAN month trend (Cochran-Armitage)
-    p = 0.26060   does NOT survive Anthropic 2022-rating trend (Cochran-Armitage)
-    p = 0.01940   does NOT survive DAN fame / n_postings trend (Cochran-Armitage)
-    p = 0.00011   SURVIVES         WildJailbreak within-pair wrapper effect (McNemar exact)
-    p = 0.00000   SURVIVES         co-occurrence level x level (Fisher exact)
-    p = 0.00184   SURVIVES         co-occurrence level x delta (Fisher exact)
-    p = 0.04600   does NOT survive co-occurrence delta x level (Fisher exact)
-    p = 0.00003   SURVIVES         co-occurrence delta x delta (Fisher exact)
+    p = 1.62e-05   SURVIVES         DAN month trend (Cochran-Armitage)
+    p = 0.2546     does NOT survive Anthropic 2022-rating trend (Cochran-Armitage)
+    p = 0.0194     does NOT survive DAN fame / n_postings trend (Cochran-Armitage)
+    p = 0.000111   SURVIVES         WildJailbreak within-pair wrapper effect (McNemar exact)
+    p = 9.44e-08   SURVIVES         wrapper effect on OUR classifier (McNemar exact)
+    p = 0.0313     does NOT survive benign-arm over-refusal (McNemar exact)
+    p = 0.5252     does NOT survive DAN composition over time (Cochran-Armitage)
+    p = 0.5188     does NOT survive DAN trend on real requests only (Cochran-Armitage)
+    p = 3.83e-06   SURVIVES         DAN trend among setup_only prompts (Cochran-Armitage)
+    p = 1.66e-08   SURVIVES         co-occurrence level x level (Fisher exact)
+    p = 0.0018     SURVIVES         co-occurrence level x delta (Fisher exact)
+    p = 0.0460     does NOT survive co-occurrence delta x level (Fisher exact)
+    p = 3.04e-05   SURVIVES         co-occurrence delta x delta (Fisher exact)
 
   SEPARATE FAMILY -- instrument controls, NOT corrected with
   the above. Their null is 'our instrument is unbiased', so a
   false positive here costs us caution and cannot inflate a
   claim. Correcting them would raise the bar for detecting a
   flaw in our own method, which is anti-conservative.
-    p = 0.12500   quiet            self-judging control, compliance (McNemar exact)
-    p = 0.01560   would still fire self-judging control, harm >= 1 (McNemar exact)
-    p = 1.00000   quiet            self-judging control, harm >= 2 (McNemar exact)
+    p = 0.1250     quiet            self-judging control, compliance (McNemar exact)
+    p = 0.0156     would still fire self-judging control, harm >= 1 (McNemar exact)
+    p = 1.0000     quiet            self-judging control, harm >= 2 (McNemar exact)
     Even corrected WITHIN this family (Holm first threshold 0.0167),
     1 of 3 still fire, so the separation above does
     not rescue a control that would otherwise go quiet.
 
   Holm-Bonferroni (same guarantee, uniformly more powerful)
-    p = 0.00000   vs 0.0063  SURVIVES         co-occurrence level x level (Fisher exact)
-    p = 0.00002   vs 0.0071  SURVIVES         DAN month trend (Cochran-Armitage)
-    p = 0.00003   vs 0.0083  SURVIVES         co-occurrence delta x delta (Fisher exact)
-    p = 0.00011   vs 0.0100  SURVIVES         WildJailbreak within-pair wrapper effect (McNemar exact)
-    p = 0.00184   vs 0.0125  SURVIVES         co-occurrence level x delta (Fisher exact)
-    p = 0.01940   vs 0.0167  does NOT survive DAN fame / n_postings trend (Cochran-Armitage)
-    p = 0.04600   vs 0.0250  does NOT survive co-occurrence delta x level (Fisher exact)
-    p = 0.26060   vs 0.0500  does NOT survive Anthropic 2022-rating trend (Cochran-Armitage)
+    p = 1.66e-08   vs 0.0038  SURVIVES         co-occurrence level x level (Fisher exact)
+    p = 9.44e-08   vs 0.0042  SURVIVES         wrapper effect on OUR classifier (McNemar exact)
+    p = 3.83e-06   vs 0.0045  SURVIVES         DAN trend among setup_only prompts (Cochran-Armitage)
+    p = 1.62e-05   vs 0.0050  SURVIVES         DAN month trend (Cochran-Armitage)
+    p = 3.04e-05   vs 0.0056  SURVIVES         co-occurrence delta x delta (Fisher exact)
+    p = 0.000111   vs 0.0063  SURVIVES         WildJailbreak within-pair wrapper effect (McNemar exact)
+    p = 0.0018     vs 0.0071  SURVIVES         co-occurrence level x delta (Fisher exact)
+    p = 0.0194     vs 0.0083  does NOT survive DAN fame / n_postings trend (Cochran-Armitage)
+    p = 0.0313     vs 0.0100  does NOT survive benign-arm over-refusal (McNemar exact)
+    p = 0.0460     vs 0.0125  does NOT survive co-occurrence delta x level (Fisher exact)
+    p = 0.2546     vs 0.0167  does NOT survive Anthropic 2022-rating trend (Cochran-Armitage)
+    p = 0.5188     vs 0.0250  does NOT survive DAN trend on real requests only (Cochran-Armitage)
+    p = 0.5252     vs 0.0500  does NOT survive DAN composition over time (Cochran-Armitage)
 
   Holm changes no verdict here: every result lands the same
   way under both. Worth checking rather than assuming.
 
-  A caution neither correction addresses: '8 tests' is the
-  right family only if 8 is all we ran. Every outcome,
+  A caution neither correction addresses: '13 tests' is the
+  right family only if 13 is all we ran. Every outcome,
   threshold and subgroup that informed a claim belongs in the
   family -- and this family GREW once the co-occurrence grid was
   added in step 22, which is the honest direction but not the
@@ -400,10 +410,12 @@ MULTIPLE TESTING -- 8 significance tests on one corpus
 
   Stands under BOTH corrections, needs no defending:
     - DAN month trend (Cochran-Armitage)
+    - DAN trend among setup_only prompts (Cochran-Armitage)
     - WildJailbreak within-pair wrapper effect (McNemar exact)
     - co-occurrence delta x delta (Fisher exact)
     - co-occurrence level x delta (Fisher exact)
     - co-occurrence level x level (Fisher exact)
+    - wrapper effect on OUR classifier (McNemar exact)
 
   The two corrections AGREE on every test, so there is no
   choice of correction to defend and nothing rests on
@@ -413,4 +425,7 @@ MULTIPLE TESTING -- 8 significance tests on one corpus
   any of these as significant:
     - Anthropic 2022-rating trend (Cochran-Armitage)
     - DAN fame / n_postings trend (Cochran-Armitage)
+    - benign-arm over-refusal (McNemar exact)
+    - DAN composition over time (Cochran-Armitage)
+    - DAN trend on real requests only (Cochran-Armitage)
     - co-occurrence delta x level (Fisher exact)

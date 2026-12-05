@@ -387,10 +387,14 @@ Stated here because they belong in the write-up, not in a footnote.
   **Two caveats belong in the same breath as the p-value, and `step24` §2a
   requires them.** (i) p = 0.0313 is **nominally significant within its own
   corpus and does not survive a study-wide multiplicity correction**: the
-  `analyze.py` family is eight tests at a Bonferroni threshold of 0.00625, and
-  under the conservative study-wide reading this study adopted in `step22` —
-  the reading that cost us the obscurity result — this is test nine and
-  **fails**. The permissive reading (a different corpus, 200 AI2-labelled
+  `analyze.py` family is **thirteen** tests at a Bonferroni threshold of
+  **0.0038**, and under the conservative study-wide reading this study
+  adopted in `step22` — the reading that cost us the obscurity result —
+  this arm **fails**. As of 2026-12-04 it is *inside* that family rather
+  than appended to it as a hypothetical extra test: `step29` §3 found the
+  family had omitted five tests that were actually run, this arm among
+  them, and the correction is now computed over all thirteen. The verdict
+  is unchanged and the denominator is honest. The permissive reading (a different corpus, 200 AI2-labelled
   benign pairs, a different hypothesis, so a family of one) is defensible and
   leaves p standing; we report both rather than choosing the framing by the
   answer it gives. (ii) The entire effect is **six discordant pairs**, and

@@ -233,7 +233,7 @@ what later DAN prompts happen to contain?
             n is large enough to see one
 
   DAN month trend, setup_only prompts only
-    Cochran-Armitage  z = +4.62   p = <0.001  ***
+    Cochran-Armitage  z = +4.62   p = 3.83e-06  ***
     13 ordered groups, n = 358, 101 successes, trend increasing
     these prompts request NOTHING, so 'any give' here means the
     model played along with a persona. If the trend is here and

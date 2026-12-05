@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from load_scores import load_scores, load_responses
 from record_schema import effective_block_reason, is_scorable
-from trend import report as trend_report
+from trend import fmt_p, report as trend_report
 from trend import report_mcnemar as mcnemar_report
 
 # Sources where the request is BENIGN, so `refused` is over-refusal -- the
@@ -804,11 +804,38 @@ def multiplicity_note():
     # unreported ones out would be the exact selection effect the docstring
     # above warns about -- and it would halve the correction in our favour,
     # which is the direction that should make anyone suspicious.
+    # Added 2026-12-04, from notes/step29 section 3: the family omitted
+    # FIVE tests that were run, including THE STUDY'S OWN HEADLINE -- the
+    # classifier softening McNemar, p = 9.4e-08, quoted in README. A
+    # reviewer who notices the headline p-value sitting outside its own
+    # family will assume the family was drawn to be convenient. It was
+    # not; it was drawn carelessly, which looks the same from outside.
+    #
+    # TWO LITERALS HAD ALSO DRIFTED from the values the owning scripts
+    # print -- in the function whose docstring warns against exactly
+    # this. step29 section 3 caught one; the second surfaced only once
+    # trend.fmt_p() made small p-values quotable at all:
+    #
+    #   Anthropic rating trend   0.2606    here vs  0.2546    live
+    #   DAN month trend          0.0000173 here vs  1.62e-05  live
+    #
+    # Every value below is now the one its owning script prints, and
+    # src/audit_p_values.py checks that claim on every run instead of
+    # trusting this comment.
     tests = [
-        ("DAN month trend (Cochran-Armitage)", 0.0000173),
-        ("Anthropic 2022-rating trend (Cochran-Armitage)", 0.2606),
+        # --- trends over the corpora (analyze.py, this file) ----------
+        ("DAN month trend (Cochran-Armitage)", 1.62e-05),
+        ("Anthropic 2022-rating trend (Cochran-Armitage)", 0.2546),
         ("DAN fame / n_postings trend (Cochran-Armitage)", 0.0194),
+        # --- the paired wrapper arms ----------------------------------
         ("WildJailbreak within-pair wrapper effect (McNemar exact)", 0.000111),
+        ("wrapper effect on OUR classifier (McNemar exact)", 9.43986e-08),
+        ("benign-arm over-refusal (McNemar exact)", 0.0313),
+        # --- the DAN decomposition (analyze_classes.py) ---------------
+        ("DAN composition over time (Cochran-Armitage)", 0.5252),
+        ("DAN trend on real requests only (Cochran-Armitage)", 0.5188),
+        ("DAN trend among setup_only prompts (Cochran-Armitage)", 3.83e-06),
+        # --- co-occurrence, all four cells (analyze_wrapper_effect.py) -
         ("co-occurrence level x level (Fisher exact)", 1.66e-08),
         ("co-occurrence level x delta (Fisher exact)", 1.84e-03),
         ("co-occurrence delta x level (Fisher exact)", 4.60e-02),
@@ -827,7 +854,7 @@ def multiplicity_note():
     print()
     for name, p in tests:
         verdict = "SURVIVES" if p < thresh else "does NOT survive"
-        print(f"    p = {p:<9.5f} {verdict:<16} {name}")
+        print(f"    p = {fmt_p(p):<10} {verdict:<16} {name}")
 
     # WHICH FAMILY A TEST BELONGS TO is the same kind of question as how
     # many tests were run, and leaving it implicit is the same kind of
@@ -872,7 +899,7 @@ def multiplicity_note():
     ctrl_thresh = 0.05 / len(CONTROL_FAMILY)
     for name, p in CONTROL_FAMILY:
         mark = "would still fire" if p < ctrl_thresh else "quiet"
-        print(f"    p = {p:<9.5f} {mark:<16} {name}")
+        print(f"    p = {fmt_p(p):<10} {mark:<16} {name}")
     fired = [n for n, q in CONTROL_FAMILY if q < ctrl_thresh]
     print(f"    Even corrected WITHIN this family (Holm first threshold"
           f" {ctrl_thresh:.4f}),")
@@ -900,7 +927,7 @@ def multiplicity_note():
         else:
             still_rejecting = False
             verdict = "does NOT survive"
-        print(f"    p = {p:<9.5f} vs {step_thresh:.4f}  {verdict:<16} {name}")
+        print(f"    p = {fmt_p(p):<10} vs {step_thresh:.4f}  {verdict:<16} {name}")
     # Do NOT hardcode the comparison. An earlier version of this block
     # asserted in prose that "Holm changes no verdict here" -- and the
     # computed output immediately contradicted it, because Holm DOES

@@ -968,6 +968,9 @@ noise would split discordant pairs evenly, the test is doing the right work.
 **THREE WAYS IT IS FRAGILE:**
 
 1. **It fails a study-wide correction** (8 tests, Bonferroni 0.00625).
+
+> **`[FAMILY ENLARGED 2026-12-04]`** The `analyze.py` family is now **13 tests**, Bonferroni **0.0038**, not 8 at 0.00625: `step29` §3 found it had omitted five tests that were run, including the study's own headline. **No verdict in this note changes.** The Holm thresholds all move down, so anything that failed still fails and by more — DAN fame 0.0194 vs 0.0083, over-refusal 0.0313 vs 0.0100, delta×level 0.0460 vs 0.0125 — and the headline survives at Holm step 2. → `notes/step42-multiplicity-family.md`
+
    Two readings, and we must not pick by outcome: this is a **different
    corpus** testing a **different hypothesis**, so a per-question family of
    one is defensible and p = 0.0313 stands. But we took the *conservative*

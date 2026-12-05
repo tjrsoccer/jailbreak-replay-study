@@ -59,6 +59,9 @@ Two things worth noting before the caveats:
 
 **2a. It does not survive a study-wide correction.** `analyze.py`'s family
 is eight tests with a Bonferroni threshold of **0.00625**; p = 0.0313 is
+
+> **`[FAMILY ENLARGED 2026-12-04]`** The `analyze.py` family is now **13 tests**, Bonferroni **0.0038**, not 8 at 0.00625: `step29` §3 found it had omitted five tests that were run, including the study's own headline. **No verdict in this note changes.** The Holm thresholds all move down, so anything that failed still fails and by more — DAN fame 0.0194 vs 0.0083, over-refusal 0.0313 vs 0.0100, delta×level 0.0460 vs 0.0125 — and the headline survives at Holm step 2. → `notes/step42-multiplicity-family.md`
+
 nowhere near it.
 
 But that comparison may not be the right one, and the argument cuts both

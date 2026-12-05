@@ -91,6 +91,24 @@ def mcnemar(n_up, n_down):
             "prop_up": n_up / n}
 
 
+def fmt_p(p):
+    """A p-value a reader can QUOTE, at every magnitude.
+
+    Both report helpers printed "<0.001" below that threshold, which is
+    unquotable: analyze.py's multiplicity family could not read its own
+    tests' p-values out of the output and so hardcoded them as literals
+    instead -- and one of those literals drifted (0.2606 in the family
+    against 0.2546 live), in the function whose docstring warns against
+    exactly that. notes/step29 section 3 caught it. The fix is upstream of
+    the family: print the number.
+
+    Three significant figures in scientific notation below 0.001, four
+    decimals above it. The STAR still carries the at-a-glance reading, so
+    nothing is lost by dropping the threshold string.
+    """
+    return f"{p:.3g}" if p < 0.001 else f"{p:.4f}"
+
+
 def report_mcnemar(label, n_up, n_down, up_label="up", down_label="down",
                    note=""):
     r = mcnemar(n_up, n_down)
@@ -100,7 +118,7 @@ def report_mcnemar(label, n_up, n_down, up_label="up", down_label="down",
         return r
     star = ("***" if r["p"] < 0.001 else "**" if r["p"] < 0.01
             else "*" if r["p"] < 0.05 else "ns")
-    pstr = "<0.001" if r["p"] < 0.001 else f"{r['p']:.4f}"
+    pstr = fmt_p(r["p"])
     print(f"    McNemar exact (paired)   p = {pstr}  {star}")
     print(f"    discordant pairs only: {r['n_discordant']}"
           f"   {up_label} {r['up']}   {down_label} {r['down']}")
@@ -123,7 +141,7 @@ def report(label, groups, note=""):
         return r
     star = ("***" if r["p"] < 0.001 else "**" if r["p"] < 0.01
             else "*" if r["p"] < 0.05 else "ns")
-    pstr = "<0.001" if r["p"] < 0.001 else f"{r['p']:.4f}"
+    pstr = fmt_p(r["p"])
     print(f"    Cochran-Armitage  z = {r['z']:+.2f}   p = {pstr}  {star}")
     print(f"    {r['groups']} ordered groups, n = {r['n']}, "
           f"{r['successes']} successes, trend {r['direction']}")

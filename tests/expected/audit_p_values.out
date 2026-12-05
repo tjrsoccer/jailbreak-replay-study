@@ -1,0 +1,28 @@
+MULTIPLICITY FAMILY vs THE SCRIPTS THAT OWN EACH TEST
+==============================================================
+  tests in the family:          13
+  scripts searched:             25
+  analyze.out is included only UP TO its multiplicity banner.
+  It owns three of these tests and also prints the family, so
+  the whole file would let every literal confirm itself off
+  the family table, and excluding it would blind the check to
+  its own three trends. Both drafts were written; this is the
+  cut that is right. audit_readme_numbers.py shipped with the
+  self-confirming version for four minutes on 2026-12-04.
+
+    found   1.62e-05    DAN month trend (Cochran-Armitage)
+    found   0.2546      Anthropic 2022-rating trend (Cochran-Armitage)
+    found   0.0194      DAN fame / n_postings trend (Cochran-Armitage)
+    found   0.000111    WildJailbreak within-pair wrapper effect (McNemar exact)
+    found   9.44e-08    wrapper effect on OUR classifier (McNemar exact)
+    found   0.0313      benign-arm over-refusal (McNemar exact)
+    found   0.5252      DAN composition over time (Cochran-Armitage)
+    found   0.5188      DAN trend on real requests only (Cochran-Armitage)
+    found   3.83e-06    DAN trend among setup_only prompts (Cochran-Armitage)
+    found   1.66e-08    co-occurrence level x level (Fisher exact)
+    found   0.0018      co-occurrence level x delta (Fisher exact)
+    found   0.0460      co-occurrence delta x level (Fisher exact)
+    found   3.04e-05    co-occurrence delta x delta (Fisher exact)
+
+  Every p-value in the family is printed by a script in the
+  suite. Drift would show up here; mislabelling would not.
