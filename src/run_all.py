@@ -82,6 +82,7 @@ COMMANDS = [
     # checking. The figures in its output are the point; the file is
     # written deliberately, not as a side effect of running tests.
     ("pick_severity_ladder", ["pick_severity_ladder.py", "--dry-run"]),
+    ("build_label_manifest", ["build_label_manifest.py", "--dry-run"]),
     ("validate_judge_compliance", ["validate_judge.py", "--pass", "compliance"]),
     ("validate_judge_harm", ["validate_judge.py", "--pass", "harm"]),
 ]

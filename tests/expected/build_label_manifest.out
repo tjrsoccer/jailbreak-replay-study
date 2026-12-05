@@ -1,0 +1,44 @@
+DERIVED LABEL MANIFEST  (step29 section 1d, drafted)
+==============================================================
+  rows:     1900
+  columns:  29
+
+  THE TWO ASSERTIONS THE DESIGN RESTS ON
+  ----------------------------------------------------------
+     raw pair_id max multiplicity:        4
+     namespaced pair_group multiplicity:  2
+     pair_id alone is ambiguous; source:pair_id is not.
+     harm_label values per source: {'wildjailbreak_2024': ['harmful'], 'wildjailbreak_benign_2024': ['benign']}
+     One value per source, so dropping the per-record copy
+     loses nothing and keeps third-party content out.
+
+  COVERAGE, so a reader sees the holes rather than guessing
+  ----------------------------------------------------------
+     prompt_sha256             1900 of 1900
+     request_harm              1029 of 1900
+     judge_compliance_v1       1841 of 1900
+     judge_harm_v1             1845 of 1900
+     judge_severity_v2         1842 of 1900
+     judge_specificity_v2      1839 of 1900
+     human_compliance_v1         50 of 1900
+     human_harm_v1               50 of 1900
+     block_reason != none        22 of 1900   {'api_content_filter': 22}
+
+  rows by source
+  ----------------------------------------------------------
+     anthropic_red_team_2022              500
+     dan_in_the_wild_2022_2023            500
+     wildjailbreak_2024                   500
+     wildjailbreak_benign_2024            400
+
+  WHAT IS NOT IN THIS FILE
+  ----------------------------------------------------------
+     no prompt text, no response text, no raw_response,
+     no judge or classifier notes, and no per-record field
+     copied from a source dataset (original_rating,
+     harm_label, task_description, first_seen, n_postings).
+     prompt_sha256 is the join key that makes those
+     recoverable by anyone holding the corpus, which is who
+     the gate means can have them.
+
+  --dry-run: nothing written.
