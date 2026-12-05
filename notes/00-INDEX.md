@@ -372,6 +372,32 @@ two-replicate noise figures under an `[UPDATED]` tag; and `step13` §§1–2
 computed on a 444-prompt classifier run that is now 466. **The derived
 numbers are sound; the prose drifted.**
 
+> ### `[CLEARED 2026-12-04 — both ranked-first items, and step13]`
+>
+> **The danger gloss is gone from all three remaining sites** — `HANDOFF`
+> §2, `HANDOFF` §4.3, `step7` §4 — each now naming the judge and stating
+> the axis, each carrying a `[GLOSS CORRECTED]` notice. `analyze.py`'s
+> banner was already fixed before the pass; the audit list was stale about
+> it. **`README`'s over-refusal bullet is reversed** and carries both of
+> `step24` §2a's caveats: that p = 0.0313 fails the conservative
+> study-wide correction this project adopted in `step22`, and that
+> judge-side asymmetry on the compliance axis is unmeasured. **`README`'s
+> headline is now the level statistic**, with the matched level × level
+> lift of **1.27×** beside it rather than the delta cell's 1.65×.
+>
+> **`step13` §§1–2 are recomputed and now have a script that owns them.**
+> `analyze_classes.py` derives the table; one golden moved, 36 insertions,
+> zero deletions. The pass found **three denominators wearing one label**:
+> **475** (every compliance-scored WildJailbreak prompt, classifier-free,
+> the published headline, unchanged), **466** (the classified subset, the
+> only base the buckets can split), and **6.8%** — which was step 11's
+> corpus-wide harmful bucket, now **6.6%**, quoted inside a
+> WildJailbreak-only paragraph. A flatness guard came with the section.
+> See `step13`'s `[RECOMPUTED]` notice.
+>
+> **Still open:** the four `step29` §1b–§1e items, the severity 3–4
+> coverage decision (`step33`), and the 48-record hand-scoring.
+
 **Both non-numeric audits ranked the same thing first**, independently: the
 two files a stranger reads first contradict rulings the project has already
 issued. `HANDOFF` §2's one-paragraph summary still says *"never once
