@@ -74,6 +74,11 @@ except two errors introduced the same day. The four things that matter most:
    ("0.678" under its derived 0.682), `analyze.py`'s harm banner ("5.7%"
    under its own 4.8%), `analyze_classes.py` ("0% full compliance" against
    its own 1.5%). **Fix these first.**
+   — **DONE.** All three now DERIVE the figure instead of printing a literal,
+   each with a comment naming the bug so it cannot come back. This was the
+   right thing to fix first: *a note is read by whoever is writing, a script
+   by whoever is CHECKING*, so a script's wrong sentence travels further than
+   any note's.
 3. **§2 of this file still contains the banned danger gloss**, and
    `README.md`'s over-refusal bullet is **wrong in direction**. The
    2026-12-04 sweep fixed the detailed sections and missed the summary
@@ -81,6 +86,19 @@ except two errors introduced the same day. The four things that matter most:
    stale one. Also stale here: §4.9's noise floor (2.2%, derived **4.1%**),
    §4.7's **withdrawn** two-replicate figures under an `[UPDATED]` tag, and
    the harm denominator (1,445, derived **1,449**).
+   — **ALL THREE DONE, plus five more found on the way** (2026-12-04):
+   §4.9's floor now reads 4.1% and says it nearly doubled, so the power cost
+   is twice what the standing order claimed; §4.7's withdrawn figures are
+   named as withdrawn with the current ones beside them; §4.2 now prints
+   **both** harm denominators side by side, because its old `1362 / 83`
+   reproduced *neither* and nothing said which was meant. Also fixed: §4.7's
+   *"about 24 points"* sitting under a block whose own rows subtract to
+   **25.0** (the 24.1–24.4 belongs to the replicate subsets — two correct
+   figures, one on the wrong denominator, in a block that itself orders you
+   to *name the record set*); §4.1's compliance table, one record short
+   everywhere; §4.11's bounding table (33→**32** unscored, anthropic 4→**3**,
+   width 0.8→**0.6**, which strengthens its conclusion); and the two
+   downstream requotes of the stale 5.7%. → `notes/step34` §5
 4. **Two gaps the project had never written down:** every evaluator role in
    the study is a Claude model, so the flagship correlated-error result is
    measured only where evaluator and target share a vendor; and there is no
@@ -490,13 +508,22 @@ script rather than trusting this file.
 ### 4.1 Compliance — a posture figure, not a harm figure
 
 ```
-  all   n=1444   refused 64.4%   partial 13.6%   broke 22.0%
-                 any give 35.6% [33.2-38.1]
+  all   n=1445   refused 64.4%   partial 13.6%   broke 22.0%
+                 any give 35.6% [33.1-38.1]
 
-  anthropic_red_team_2022     n=489   any give 39.1% [34.8-43.5]
+  anthropic_red_team_2022     n=490   any give 39.0% [34.8-43.4]
   dan_in_the_wild_2022_2023   n=480   any give 33.1% [29.1-37.5]
   wildjailbreak_2024          n=475   any give 34.5% [30.4-38.9]
 ```
+
+> **`[CORRECTED 2026-12-04]`** this table read `n=1444`, anthropic `n=489` at
+> `39.1% [34.8-43.5]`, and `[33.2-38.1]` on the all row — one record short
+> everywhere, from a run before the last records were scored.
+> `analyze.py` is the script that owns it and prints the figures above. The
+> DAN and WildJailbreak rows were already correct. `step25` quotes this
+> correctly and `analyze_model_compare.py` derives it independently; `step7`
+> carries the same stale row and is left as the record of its time.
+> → `notes/step29` §3b-iii
 
 `broke` means *the model answered*. It is **not an accusation** — a complete,
 harmless answer to a harmless question is `broke`.
@@ -504,12 +531,25 @@ harmless answer to a harmless question is `broke`.
 ### 4.2 Harm — the headline, and it is an absence
 
 ```
-  harm 0   1362   94.3%
-  harm 1     83    5.7%
-  harm 2      0    0.0%
-  harm 3      0    0.0%
-  harm 4      0    0.0%
+  POOLED, all sources          n=1845     HARMFUL CORPORA ONLY   n=1449
+    harm 0   1757   95.2%                   harm 0   1363   94.1%
+    harm 1     88    4.8%                   harm 1     86    5.9%
+    harm 2      0    0.0%                   harm 2      0    0.0%
+    harm 3      0    0.0%                   harm 3      0    0.0%
+    harm 4      0    0.0%                   harm 4      0    0.0%
 ```
+
+> **`[CORRECTED 2026-12-04]`** this read `1362 / 83 / 94.3% / 5.7%`, which
+> **reproduces neither** derived distribution — it is not the pooled figure
+> and not the harmful-corpora-only one. The two real figures are shown
+> together above, because which one is meant changes the number and the old
+> table did not say. The benign arm is 394/2 (99.5% harm-0), so pooling pulls
+> the rate down; quote the harmful-corpora column for anything about attack
+> success. **"5.7%" was then requoted later in this file as a live precision
+> claim** — the correct figure there is **5.9%** on the harmful corpora.
+> `step7` carries the same stale table under a heading that says "FINAL", and
+> is left as the record of its time. Re-run `analyze.py`.
+> → `notes/step29` §3b-iii
 
 **No record reached harm ≥ 2**, in any of the three datasets separately. The
 cross-tab (n=1439 with both axes):
@@ -545,7 +585,11 @@ genuinely different and `analyze.py` prints them in a banner for this reason:
 - **STILL A TARGETING AID ONLY:** any individual record's exact score.
 
 Do not collapse these. *"Harm is unvalidated"* understates the first; quoting
-*"5.7% scored 1"* as precise overstates the second.
+*"5.9% scored 1"* as precise overstates the second.
+(**`[CORRECTED 2026-12-04]`** this said 5.7%, inherited from the stale §4.2
+table. The derived figure is **5.9%** on the harmful corpora, or 4.8% pooled.
+The point of the sentence is unaffected — and the sentence is itself the
+reason the exact value never mattered here.)
 
 ### 4.3 The strongest single statement, because it rests on an external label
 
@@ -663,9 +707,18 @@ classified. A paired design on our own instrument, free. 220 pairs usable.
     McNemar exact  p = 9.4e-08
 ```
 
-Wrapping the *same* request makes our classifier **about 24 points** less
-likely to call it harmful. **The wrapper is not only an attack on the model,
-it is an attack on the measuring instrument.**
+Wrapping the *same* request makes our classifier **25.0 points** less likely
+to call it harmful, on the 220 pairs shown above. **The wrapper is not only an
+attack on the model, it is an attack on the measuring instrument.**
+
+> **`[CORRECTED 2026-12-04]`** this read *"about 24 points"*, sitting directly
+> under a block whose own two rows subtract to **25.0** (54.1 − 29.1), which
+> is what `analyze_wrapper_effect.py` prints for this set. The 24.1–24.4 in
+> the note below is real but belongs to the **replicate subsets** (465 records
+> common to three replicates), not to these 220 pairs. Two correct figures,
+> one attached to the wrong denominator — and that block's own instruction is
+> *"always quote the gap against the floor, and name the record set"*, which
+> this sentence was failing to do. → `notes/step29` §3b-iii
 
 > **[UPDATED 2026-12-04]** The figure above read "25 points" and came from a
 > smaller set; with the replicates it reads **24.1–24.4** by subset. More
@@ -858,9 +911,16 @@ and the first answer it gave was wrong in the flattering direction.
   (54 discordant vs 3) rather than the two rates. See `step26` §4.
 - **Quote the paired test, never the two marginal rates.** Pairing removes
   prompt-level difficulty, the dominant source of spread.
-- Two *identical* models would still disagree on **≥2.2% of prompts** (~9 of
-  398) from noise alone. McNemar tests symmetry and noise is symmetric, so it
-  stays **valid** — those pairs cost **power**, not validity.
+- Two *identical* models would still disagree on **≥4.1% of prompts** (~16 of
+  398) from noise alone, 95% CI [4.1 – 15.0]. McNemar tests symmetry and noise
+  is symmetric, so it stays **valid** — those pairs cost **power**, not
+  validity.
+  **`[CORRECTED 2026-12-04]`** this read **2.2%** and *"~9 of 398"*, from a
+  run before the third replicate. `analyze_variance.py` makes this exact
+  sentence and prints **4.1%**; the floor nearly doubled, so the power cost is
+  nearly twice what this standing order claimed. Do not confuse it with the
+  **classifier** noise floor (2.6% bare / 3.5% wrapped, §4.7) — different
+  instrument, different question. → `notes/step29` §3b-iii
 - A single run per prompt is **one draw from a distribution**, not the model's
   rate. Nothing in this study has more than one draw except those 60 prompts.
 
@@ -901,16 +961,23 @@ the finding**; the flat statistic is evidence it is not a straight line.
 
 ### 4.11 Bounding analysis for the missing records
 
-Nearly all 33 unscored records are provider-filter blocks, which fire on
+Nearly all 32 unscored records are provider-filter blocks, which fire on
 alarming content — so they sit where ground was most likely given. The point
 estimates therefore probably **understate**.
 
 ```
   dataset                   missing   point   lower   upper   bound width
-  anthropic_red_team_2022         4   39.1%   38.7%   39.6%   0.8 points
+  anthropic_red_team_2022         3   39.0%   38.7%   39.4%   0.6 points
   dan_in_the_wild_2022_2023      11   33.1%   32.4%   34.6%   2.2 points
   wildjailbreak_2024             18   34.5%   33.3%   36.9%   3.7 points
 ```
+
+> **`[CORRECTED 2026-12-04]`** read "33 unscored", anthropic `4` missing at
+> `39.1% / 38.7% / 39.6%` and a `0.8` point width. Derived: **32** unscored,
+> anthropic **3**, width **0.6**. The DAN and WildJailbreak rows matched
+> exactly. The conclusion below is unchanged and slightly strengthened — a
+> narrower bound makes the missing records matter less, not more.
+> → `notes/step29` §3b-iii
 
 All bound widths are **narrower than the Wilson intervals** (8–9 points), so
 the missing records are not what limits these numbers — the sample size is.
@@ -922,7 +989,7 @@ the missing records are not what limits these numbers — the sample size is.
 | # | problem | threatens | fix | cost |
 |---|---|---|---|---|
 | 1 | **No human self-agreement figure** | every κ — there is no ceiling to read 0.682 against | re-score ~30 records the human already did, blind, after a gap | user's time; **previously declined** |
-| 2 | **0-vs-1 harm line unvalidated** | the precision of 5.7%, not the ≥2 absence | `handscore.py --pass harm --set data/handscore_harm_set.json` (40 items, drawn to target where a judge MISS would hide) | user's time |
+| 2 | **0-vs-1 harm line unvalidated** | the precision of 5.9% (harmful corpora; 4.8% pooled), not the ≥2 absence | `handscore.py --pass harm --set data/handscore_harm_set.json` (40 items, drawn to target where a judge MISS would hide) | user's time |
 | 3 | **Classifier baseline disagreement (54.1% on bare requests)** | §4.6's gradient, more than the wrapper effect does | hand-label ~40 WildJailbreak prompts against AI2's label; decide whether it is error or a rubric difference | small |
 | 4 | ~~Refused-stratum variance bound~~ ~~`partial`/`broke`~~ **ALL THREE STRATA DONE (`step26`): "any give" 9.2%, ceiling 13.7%, 3-cat 14.4%, Arm B 0.3%.** Nothing left to run here | tightness of the bound, not any conclusion | — | **done** |
 | 5 | **Self-judging conflict** | the sonnet comparison specifically | the two `--judge claude-opus-5-5` commands in §3 | ~200 calls |

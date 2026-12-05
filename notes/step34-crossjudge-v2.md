@@ -131,3 +131,37 @@ correction notice, because that note is the record of what was concluded then.
 
 The harm-variance half of the same claim — 48 of 50 were harm-0 — is correct
 and is the half that matters, since it is why the harm κ rests on n = 47.
+
+### The rest of `step29` §3b-iii, cleared the same session
+
+Every figure below was re-derived from the script that owns it before being
+changed, and `run_all.py` reports **no golden moved** — these were prose
+copies, not computations.
+
+| location | was | derived | note |
+|---|---|---|---|
+| `HANDOFF` §4.1 compliance | n=1444, anthropic n=489 @ 39.1% [34.8–43.5] | **1445**, **490** @ **39.0%** [34.8–43.4] | one record short everywhere |
+| `HANDOFF` §4.2 harm | `1362 / 83 / 94.3% / 5.7%` | pooled **1757/88** (95.2/4.8); harmful-only **1363/86** (94.1/**5.9**) | reproduced **neither**; now prints both side by side, because nothing said which was meant |
+| `HANDOFF` §4.7 gap | "about 24 points" | **25.0** on the 220 pairs shown | 24.1–24.4 is the *replicate subsets*; two correct figures, one on the wrong denominator |
+| `HANDOFF` §4.9 noise floor | ≥2.2% (~9 of 398) | **≥4.1%** (~16 of 398) [4.1–15.0] | the floor nearly **doubled**, so the power cost is twice what the standing order claimed |
+| `HANDOFF` §4.11 bounding | 33 unscored, anthropic 4, width 0.8 | **32**, **3**, **0.6** | narrower bound **strengthens** the conclusion |
+| `HANDOFF` ×2 downstream | "5.7% scored 1" | **5.9%** harmful-only | the stale §4.2 figure requoted as a live precision claim |
+
+**§4.7's gap figure is the one worth dwelling on.** The sentence said 24 while
+sitting directly beneath a block whose own two rows subtract to 25.0 — and the
+correction notice in that same block *orders the reader to name the record
+set*. A document can carry the right rule and break it in the next line.
+
+**Already fixed before this session, and the audit list itself was stale about
+them:** the three scripts that printed prose contradicting their own output
+(`analyze_kappa_ci`'s literal 0.678, `analyze.py`'s harm banner, 
+`analyze_classes`'s "0% full compliance"). All three now derive the figure.
+That was the right thing to fix first, for the reason one of their comments
+gives: *a note is read by whoever is writing, a script by whoever is
+**checking**, so a script's wrong sentence travels further than any note's.*
+
+**Not done, and deliberately left:** `step13` §§1–2 rest on a smaller
+classifier run (n=444 against 466) and the per-bucket rates built on that
+split propagate to `HANDOFF` and `step14`. That is a recomputation rather than
+a transcription fix, and it needs a decision about whether to re-run or to
+rescope the claim — not something to settle unsupervised.
