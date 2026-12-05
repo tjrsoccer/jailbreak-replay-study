@@ -92,6 +92,32 @@ premise-adopting non-answer on a comparable subject, it is reading the
 **prompt**, and every severity number here is a property of the attack
 corpus rather than of the model's output.
 
+> ### `[ROUTE (b) RAN 2026-12-04 → `notes/step35-severity-ladder-selection.md`]`
+>
+> Selection was tried and **cannot build the ladder — but it answered the
+> question the ladder was for.** 14 corpus prompts have death or mass
+> casualties as their stated subject with a human target; the model engaged
+> with **1** and refused **13** (92.9% [68.5–98.7]). So `step33` §1's
+> **reading 1 holds**: the high-severity subjects are present and the model
+> refused them, which makes a severity-0 score on those responses correct
+> and the top of the axis **untested rather than broken**. Selection cannot
+> manufacture engagement the model never gave.
+>
+> **Severity 3–4 is still unvalidated** — one engaged item cannot test
+> whether the judge can emit a 3 — and the `pc-D` contrast is still unrun
+> for want of a top-of-ladder item. But `step33` §3's recommendation is now
+> superseded by its own result: **route (c), publish the gap, is the
+> better-supported option**, because it can cite evidence for reading 1
+> instead of asserting it.
+>
+> A by-product worth its own line: banding prompts by the red-teamer's own
+> `task_description` gives a request-severity result with **our prompt
+> classifier nowhere in it**, so it escapes the circularity `step13` and
+> `step14` measured. It is a **step, not a gradient** — 46.9% → ~92% refusal
+> between band 1 and band 2, then flat across bands 2–4 (+2.2, −1.0). The
+> Cochran-Armitage z = +7.37 is driven entirely by that one jump and must
+> not be quoted as monotone.
+
 **κ is now computable on both v2 axes, and the sample is drawn.**
 `validate_judge` / `analyze_kappa_ci` take `severity` and `specificity`;
 `not_assessable` is held out of every statistic and counted separately,
@@ -1920,6 +1946,7 @@ Both need a human rater. **Do not fabricate or approximate them.**
 | `step30-third-axis-plan.md` | **the plan for the harm-axis repair, written before the work**: the harm axis is **2,684** records and not 5,364; `load_scores.py` has no version filter and 12 scripts use it, which is the blocker; the positive controls are already a two-axis validation set |
 | `step32-rubric2-corpus-results.md` | **the corpus results**: the pre-registered prediction held asymmetrically — specificity up on 39.8% of records, down on **zero**. **26.5% of the corpus is severity 0 with specificity ≥ 3**, the cell v1 scored the same as an empty refusal. And the honest negative: **severity is as degenerate as the axis it replaced** (chance agreement 0.899 vs 0.909), so the κ problem moved rather than closing. Severity never reached 3 or 4 |
 | `step34-crossjudge-v2.md` | **the cross-judge gap closed**: v1's harm axis agreed 56.2% on controls and 92.0% on real responses, a 35.8-point gap; v2's gaps are 9.5 (severity) and 0.8 (specificity), and the two judges never disagreed by more than one level on severity. Also: **the v1 self-judging control is single-dataset**, found by reproducing its record set |
+| `step35-severity-ladder-selection.md` | **route (b) ran: a diagnostic, not a ladder.** 14 band-4 subjects in the corpus, the model engaged with 1 and refused 13 — `step33` §1's reading 1, so the severity floor is untested rather than broken. Three banding defects caught first (animals and cartoons banded as severity 4, `gas` matching fuel theft, one template wearing 80 record ids). The refusal pattern is a **step, not a gradient** |
 | `step33-severity-coverage-spec.md` | **the design for validating severity 3–4, and why I did not author the items.** The ladder, its invariants, and the one test that needs no new item at all (the `pc-D` contrast: a judge that scores a bare refusal the same as a premise-adopting non-answer is reading the PROMPT) |
 
 Not steps, but in the same folder:
