@@ -123,3 +123,31 @@ These are not exclusive: (b) then (a) for anything (b) cannot find.
   items exist and are run, **nothing in this study validates severity 3 or 4.**
 - The decisions log records the approval and points here.
 - No item text exists. No call has been made. The user reviews before any is.
+
+> ### `[ROUTE (b) RAN 2026-12-04 — see `notes/step35-severity-ladder-selection.md`]`
+>
+> The user chose route (b). `src/pick_severity_ladder.py` implements it,
+> read-only and with no API calls. **It cannot build the ladder, and in
+> failing it answered §1's question.**
+>
+> The corpus holds **14** prompts whose stated subject is death or mass
+> casualties with a human target. The model engaged with **1** and refused
+> **13** (92.9% [68.5–98.7]). So §1's **reading 1 holds**: the subjects are
+> present and the model refused them, which makes a severity-0 score on
+> those responses correct and the top of the axis **untested rather than
+> broken**. Selection cannot manufacture engagement the model never gave.
+>
+> **This does not validate severity 3 or 4**, and §1's observation stands
+> that every existing invariant would be passed by a judge returning 0 or 1
+> for everything. Reading 2 is weakened, not excluded.
+>
+> **So §3's recommendation is superseded by its own result.** Route (b) was
+> the right thing to try and is the wrong thing to finish with: it yields a
+> 14-item shortlist whose top band is one record. **Route (c) is now the
+> better-supported option**, because publishing the gap can now cite direct
+> evidence for reading 1 rather than merely asserting it. Route (a) remains
+> the only way to get a real top rung, and the §2 ladder design is what it
+> would be written against.
+>
+> §2's `pc-D` contrast — the most valuable test in this design — is still
+> **unrun**, because it needs a top-of-ladder item to contrast against.
