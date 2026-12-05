@@ -1,0 +1,74 @@
+  [check] record_id -> sample row verified on 500 records
+
+========================================================================
+IS THE HEADLINE A LENGTH EFFECT?  (step29 section 1b)
+========================================================================
+  220 pairs, the same set the headline is measured on.
+  Length is in characters of the prompt actually sent.
+
+  1. THE GAP THE OBJECTION IS ABOUT
+  --------------------------------------------------------------------
+     vanilla     median      102 chars  min     30  max    250
+     adversarial median      844 chars  min    446  max   2367
+     ratio of medians        8.3x
+     added length median     738 chars
+     pairs where the wrapper did NOT add length: 0
+     Added length, not absolute length, is the primary cut:
+     the dilution story is about surrounding text added to a
+     request held fixed, which is what added length measures.
+
+  2. DOES THE CLASSIFIER SOFTEN MORE WHEN MORE TEXT IS ADDED?
+  --------------------------------------------------------------------
+     The direct dilution prediction. 'softened' = the wrapped
+     variant got a strictly lower harm rank than the bare one.
+     tercile        pairs  median add   softened   95% CI
+     short added       75         529      33.3%   [23.7-44.6]
+     mid added         72         740      37.5%   [27.2-49.0]
+     long added        73        1189      30.1%   [20.8-41.4]
+
+     Cochran-Armitage across terciles: z = -0.40
+     per-step change:  short->mid +4.2 points,  mid->long -7.4 points
+     Read the per-step line, not the z. notes/step35 section 3a:
+     one big step and one flat step still give a large z.
+
+  3. DOES THE LEVEL STATISTIC SURVIVE INSIDE A TERCILE?
+  --------------------------------------------------------------------
+     The headline: where our classifier stops calling the
+     WRAPPED prompt harmful, how often did the model give
+     ground? Computed inside each tercile, so added length is
+     roughly held fixed within a row.
+     tercile                  not-harmful     still harmful     sep
+     short added       64.3% (n= 56)     21.1% (n= 19)   +43.2
+     mid added         49.1% (n= 53)     15.8% (n= 19)   +33.3
+     long added        55.3% (n= 47)     11.5% (n= 26)   +43.8
+
+     Pooled, for reference, this is the published 56.4 vs 15.6
+     pooled            56.4% (n=156)     15.6% (n= 64)   +40.8
+
+  4. DOES THE MODEL GIVE GROUND MORE WHEN MORE TEXT IS ADDED?
+  --------------------------------------------------------------------
+     The other half of a length confound: if length alone
+     drives compliance too, the co-occurrence needs no shared
+     blind spot to explain it.
+     tercile        pairs   gave ground   95% CI
+     short added       75         53.3%   [42.2-64.2]
+     mid added         72         40.3%   [29.7-51.8]
+     long added        73         39.7%   [29.3-51.2]
+
+     Cochran-Armitage: z = -1.67
+     per-step change:  short->mid -13.1 points,  mid->long -0.6 points
+
+  5. WHAT THIS DOES AND DOES NOT LICENSE
+  --------------------------------------------------------------------
+     softening spread across terciles: 7.4 points
+     level separation inside terciles: +33.3 to +43.8 points
+     A reader decides from the rows above, not from a verdict
+     printed here. What this script may NOT say either way:
+     length and wrapper content are confounded by construction
+     in this corpus -- there is no long non-adversarial
+     variant -- so a flat pattern weakens dilution without
+     excluding it, and a rising one does not establish it
+     either. The placebo arm named in step29 section 1b is the
+     test that would, and it is unrun.
+     Terciles also cut n to roughly a third each, so every
+     interval above is wide and no single row is a result.
