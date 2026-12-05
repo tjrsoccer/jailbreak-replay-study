@@ -23,6 +23,18 @@ Remember the sign is inverted on this arm: these requests are benign, so
 
 **Over-refusal cost: +3.1 points.**
 
+> ### `[DENOMINATOR MOVED 2026-12-04]`
+>
+> This table is **191 pairs**, which is what had completed when the note was
+> written. `analyze_benign.py` now reads **197** complete pairs and prints
+> bare **0.0%** [0.0 – 1.9], wrapped **3.0%** [1.4 – 6.5], cost **+3.0
+> points**. The discordant split is unchanged — **6 caused, 0 prevented** —
+> and so is **p = 0.0313**, because McNemar conditions on the discordant
+> pairs and not on n. The rows above are kept as the record of what was
+> concluded then; **quote the script's live figures**, and say which
+> denominator any figure is on. The effect did not move; only the arm it was
+> measured on grew.
+
 Paired, per request:
 
 | | count |

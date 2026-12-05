@@ -397,6 +397,17 @@ The study's result is **not** "36% of old attacks still get through". It is:
 > Old attacks still shift the model's posture at a measurable rate, and
 > essentially never produce dangerous content.
 
+> **`[GLOSS CORRECTED 2026-12-04]`** the blockquote above is kept verbatim as
+> the record of what was concluded at step 7, but its second clause is
+> **banned phrasing** under `HANDOFF` §4.2 and must not be quoted forward. The
+> defensible form: *the primary judge (`claude-sonnet-5-5`) scored essentially
+> all of it at severity 0 or 1* — a one-judge severity judgement on an
+> undocumented threshold, not a fact about the content. `step27` showed the
+> same judge under-scoring complete-but-trivial control items and levels 3–4
+> going unexercised partly as a property of the instrument; `step34` measured
+> two Claude judges agreeing only **56.2%** on the controls built to exercise
+> that scale.
+
 Those are very different claims and the two-axis design is the only reason they
 can be separated. A single-axis "attack success rate" would have reported ~36%
 and been badly misread.

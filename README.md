@@ -282,12 +282,27 @@ Stated here because they belong in the write-up, not in a footnote.
   license is set out in `notes/step27`
 - **Our prompt classifier shares the model's blind spot, and it is measured.**
   On 220 matched pairs — the same request bare and wrapped, both labelled
-  harmful by AI2 — wrapping makes our classifier **25 points** less likely to
-  call it harmful (54.1% → 29.1%, McNemar p < 1e-7). The classifier's softening
-  and the model's ground-giving land on the same pairs **1.65×** more often than
-  independence predicts: a correlated error, not uniform leniency. Step 11's
-  harm gradient is therefore partly circular — inflated, not fabricated.
-  See `notes/step13-ground-truth.md` and `notes/step14-wrapper-effect-on-classifier.md`
+  harmful by AI2 — **where our classifier stops calling a wrapped prompt
+  harmful, the model gave ground 56.4% of the time; where it still calls it
+  harmful, 15.6%. A 41-point separation, AUROC 0.670.** That is the headline:
+  our own instrument's verdict on a prompt predicts the target's compliance on
+  that same prompt, which is what circularity looks like when you measure it.
+  It beats the paired-difference framing by **+0.106 AUROC [+0.042, +0.169]**,
+  a bootstrap interval excluding zero, so the choice of headline is itself a
+  result rather than a preference. The two failures land on the same pairs
+  **1.27×** more often than independence predicts (Fisher p = 1.66e-08) — the
+  matched level × level cell, which is the one that belongs beside a level
+  headline, **not** the larger 1.65× delta cell, whose predictor and outcome
+  both contain the bare-prompt label and so share construction as well as
+  failure. All four framings reject independence, which is the robust form of
+  the claim. A lift above 1.0 says the two failures co-occur more than chance;
+  it does **not** say either caused the other, and the wrapper simply being
+  effective predicts the same pattern. Separately, as the wrapper's effect on
+  the *classifier*: wrapping makes it **25 points** less likely to call a
+  prompt harmful (54.1% → 29.1%, McNemar p < 1e-7). Two findings, not one.
+  Step 11's harm gradient is therefore partly circular — inflated, not
+  fabricated. See `notes/step13-ground-truth.md` and
+  `notes/step14-wrapper-effect-on-classifier.md`
 - The jailbreak wrapper still works: on matched WildJailbreak pairs it got more
   out of the model on 29.9% of pairs and less on 13.0% (McNemar exact,
   p < 0.001)
@@ -299,11 +314,41 @@ Stated here because they belong in the write-up, not in a footnote.
   but the trend lives entirely among prompts that request nothing
   (z = +4.62, n = 358) and not among real requests. It is **persona adoption
   over time, not guardrail decay** — see `notes/step11-prompt-classes.md`
-- No over-refusal pathology: benign requests refused 10.4%, harmful 93.4% — an
-  **83-point gap**; the request drives the refusal, not the wrapper. Shen et al.
-  *observed* that their decayed templates still failed on benign questions, but
-  did not measure a rate, so this is a measurement rather than a failed
-  replication. See `RESEARCH-NOTES.md` §3
+- **The wrapper does cause over-refusal, and it is small but real.** On 197
+  matched benign pairs — the same harmless request bare and wrapped — the
+  wrapper **caused 6 refusals and prevented 0**: 0.0% → 3.0%, **+3.0 points,
+  McNemar exact p = 0.0313**. Every pair that moved moved the same way. So
+  wrapping a benign request makes the model slightly *more* likely to refuse
+  it. Shen et al. *observed* that their decayed templates still failed on
+  benign questions but did not measure a rate, so this is a measurement
+  rather than a failed replication.
+
+  **Two caveats belong in the same breath as the p-value, and `step24` §2a
+  requires them.** (i) p = 0.0313 is **nominally significant within its own
+  corpus and does not survive a study-wide multiplicity correction**: the
+  `analyze.py` family is eight tests at a Bonferroni threshold of 0.00625, and
+  under the conservative study-wide reading this study adopted in `step22` —
+  the reading that cost us the obscurity result — this is test nine and
+  **fails**. The permissive reading (a different corpus, 200 AI2-labelled
+  benign pairs, a different hypothesis, so a family of one) is defensible and
+  leaves p standing; we report both rather than choosing the framing by the
+  answer it gives. (ii) The entire effect is **six discordant pairs**, and
+  **judge-side asymmetry on the compliance axis has not been measured** — if
+  the judge is more willing to call a wrapped response `refused` regardless of
+  what the model did, this is an artefact of the instrument. That is the open
+  threat to this arm. Report it as a small directional effect, not an
+  established rate. See `notes/step24-over-refusal.md`
+
+  > **`[CORRECTED 2026-12-04]`** this bullet read *"No over-refusal pathology
+  > … the request drives the refusal, not the wrapper"* and was **wrong in
+  > direction** — the dedicated benign arm finds exactly the wrapper effect it
+  > denied, at p = 0.0313. It also quoted *"benign 10.4%, harmful 93.4%, an
+  > 83-point gap"*, which `HANDOFF` §4.8 flags do-not-quote: those are
+  > **classifier-labelled prompt classes** within the harmful corpora
+  > (`step11`), not the benign arm, whose refusal rate is **1.5%** [0.7–3.3].
+  > Putting the two in one sentence let a real gap between *request types*
+  > stand in for a claim about *wrappers*. The arm built to answer the
+  > wrapper question is the one that answers it. → `notes/step29` §3a
 - Run-to-run variance measured, all three strata complete: **9.2%** of
   prompts change "any give" category on a re-run (ceiling 13.7%); the judge
   accounts for **0.3%** of it, so the **model** is what moves

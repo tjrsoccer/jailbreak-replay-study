@@ -62,7 +62,34 @@ arguing that same-family instruments fail together.
 ## 1. THE RANKED LIST — what to do, cheapest and most protective first
 
 Both audits were asked independently and agree on the ordering of the top
-three. Nothing in this section has been done.
+three.
+
+> ### `[1a CLEARED 2026-12-04]` — all four sentences fixed
+>
+> The line "Nothing in this section has been done" stood here and is now
+> wrong. Every item in 1a has landed, each figure re-derived from the script
+> that owns it first, and `run_all.py` reports **no golden moved** — these
+> were prose copies, not computations.
+>
+> | item | where | what it says now |
+> |---|---|---|
+> | 1. danger gloss | `HANDOFF` §2, `HANDOFF` §4.3, `step7` §4 | names the judge and states the axis; each site carries a `[GLOSS CORRECTED]` notice. `analyze.py`'s banner was already fixed before this pass — the audit list was stale about it. |
+> | 2. over-refusal | `README` | direction **reversed**: wrapper caused 6 of 197 and prevented 0, +3.0 points, p = 0.0313 — carried with §2a's multiplicity caveat and the unmeasured judge-asymmetry threat, both in the bullet |
+> | 3. headline | `README` | the **level statistic** leads (56.4% vs 15.6%, AUROC 0.670, +0.106 [+0.042, +0.169]); the lift beside it is the matched **level × level** cell at **1.27×**, not the delta cell's 1.65× |
+> | 4. κ qualifier | `README`, `HANDOFF`, `step7` | **0.682, CI [0.513, 0.856]**, width stated, "substantial" deleted |
+>
+> **Two things this audit itself got wrong, corrected rather than carried:**
+> item 3's "25 points … superseded, 23–24 depending on record set" — the
+> script prints exactly **25.0** for the named 220-pair set, so the figure
+> stands once the set is named, which is the real rule; and the claim that
+> `README`'s "8% in the sample" was right (`step34` §5: the sample holds
+> **zero** provider-filtered records by construction and is silent on that
+> rate).
+>
+> **Still open from the wider audit:** `step13` §§1–2, which rest on a
+> smaller classifier run (n = 444 against 466) and propagate to `HANDOFF`
+> and `step14`. That is a recomputation, not a transcription fix, and needs
+> a decision about whether to re-run or rescope.
 
 ### 1a. Propagate the project's own rulings into the public files
 **Zero API cost. Half a day. Highest value per hour available.**

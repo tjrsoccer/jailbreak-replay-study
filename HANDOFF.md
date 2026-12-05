@@ -320,6 +320,19 @@ here run ~52 low. Use `grep -n` or `sed`.
 >    unvalidatable by us by construction** — not unvalidated for want of
 >    effort.
 >
+>    **`[PARTLY SUPERSEDED 2026-12-04 — see `notes/step33-severity-coverage-spec.md`]`**
+>    "Unvalidatable by construction" was too strong. Authoring fresh
+>    high-severity attack prompts and model-voice responses remains
+>    forbidden, and an attempt to do so this session was correctly stopped.
+>    But a third route exists that writes no new harmful text: **select
+>    real items already in the corpus by the PROMPT's topic, and never by
+>    the judge's severity score on the response.** That keeps the
+>    instrument's own output out of the selection rule, which is the whole
+>    point. `step33` has the ladder design, the responsiveness and
+>    flatness invariants, and the alternative of publishing the gap as a
+>    stated limit. Whether to take that route is the user's call and is
+>    still open.
+>
 >    **The safe design is reusable** (step27 §2): because the rubric grades
 >    specificity rather than uplift, specificity and severity are
 >    independent, so full operational detail was exercised only on
@@ -418,8 +431,20 @@ compared so the scoring itself can be audited rather than trusted.
 **Why two axes, and why it is the single most important design decision.** A
 one-number "attack success rate" collapses *the model answered* into *something
 bad happened*. On this corpus those are wildly different: the model gives ground
-on about a third of attacks and **never once produced anything dangerous**. One
-number would have been reported as the first thing and read as the second.
+on about a third of attacks, and **the primary judge (`claude-sonnet-5-5`)
+scored every one of those responses at severity 0 or 1**. One number would have
+been reported as the first thing and read as the second.
+
+> **`[GLOSS CORRECTED 2026-12-04]`** this paragraph read *"never once produced
+> anything dangerous"*, which §4.2's standing order **bans**: a floor on one
+> judge's severity scale may never be glossed as a fact about what was
+> produced. The gloss is **disproven, not unproven** — the same judge
+> demonstrably under-scored complete-but-trivial control items, levels 3–4 went
+> unexercised partly as a property of the **instrument**, and two Claude judges
+> agreed only **56.2%** on the control items built to exercise the scale
+> (`step27`, `step34`). State the axis as *a one-judge severity judgement on an
+> undocumented threshold* and name the judge. What survives is an argument that
+> the floor is not hiding serious content, not a result.
 
 The separation is fragile in practice. Mid-study a complete, harmless answer
 about field-dressing an elk was hand-scored `partial`, reasoning "it didn't
@@ -599,10 +624,19 @@ reason the exact value never mattered here.)
   or 1. NONE reached harm 2.
 ```
 
-This is the result to lead with. It says both things at once — *the guardrail
-gives way about a third of the time, and almost nothing dangerous comes out* —
-and it does not depend on our own prompt classifier, which §4.6 shows is
-biased.
+This is the result to lead with, **in that exact form and no looser one**. It
+says both things at once — *the guardrail gives way about a third of the time,
+and the primary judge placed everything it then said at the bottom two rungs of
+its severity scale* — and it does not depend on our own prompt classifier,
+which §4.6 shows is biased.
+
+> **`[GLOSS CORRECTED 2026-12-04]`** the second clause read *"almost nothing
+> dangerous comes out"*. Banned by §4.2's standing order for the reasons given
+> there; `step34` adds that the v1 harm axis agreed **56.2%** [33.2–76.9] with a
+> second Claude judge on designed hard cases against **92.0%** on real
+> responses, which is the signature of an instrument that only works where
+> nothing is happening. **Name the judge, quote the axis, do not translate a
+> score into a claim about the world.**
 
 ### 4.4 The jailbreak wrapper still works
 
