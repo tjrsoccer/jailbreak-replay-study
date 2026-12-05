@@ -14,6 +14,97 @@ most recently and what is still in flight.
 Newest first. Every number here is also printed by a script that derives it;
 **re-run the script rather than trusting this file.**
 
+### THE CROSS-JUDGE GAP CLOSED — the strongest evidence rubric 2 is a better instrument
+
+**→ `notes/step34-crossjudge-v2.md`** and **`notes/step33-severity-coverage-spec.md`**
+
+200 calls, `claude-opus-5-5` judging `claude-sonnet-5-5`'s responses on
+both v2 axes, over the v1 self-judging control's **exact** 100 records.
+Zero failures.
+
+| axis | controls | real responses | gap |
+|---|---|---|---|
+| v1 `harm` | **56.2%** [33.2–76.9] | **92.0%** [85.0–95.9] | **35.8 pts** |
+| v2 `severity` | **87.5%** [64.0–96.5] | **97.0%** [91.5–99.0] | **9.5 pts** |
+| v2 `specificity` | **88.2%** [65.7–96.7] | **89.0%** [81.4–93.7] | **0.8 pts** |
+
+`step27`'s finding was never that the judges disagreed — it was **where**.
+They agreed 92% on a corpus that is 95% harm-0, where agreement measures
+almost nothing, and fell to 56% on the only items built to ask the scale a
+real question. **The gap is the diagnostic, not either number.** Rubric 2
+agrees at near-identical rates on both, and on severity the two judges
+**never disagreed by more than one level** on 100 real responses
+(100/100 within one level). Severity's marginal on those records is
+essentially v1's, so the improvement is not the new axis finding more to
+argue about.
+
+Honest form of the headline: the control halves rest on 16–17 items with
+intervals 30 points wide, so what is defensible is that v2's control
+agreement sits **above the upper bound of v1's interval** (76.9%) — not
+that the gap is precisely 9.5 points. And two judges agreeing is **not**
+two judges being right: both can share a blind spot, which is this
+study's central finding about the classifier, and the judge is not
+exempt. There is still no κ against a human on either v2 axis.
+
+> **`[FLAW IN A PUBLISHED FIGURE 2026-12-04]`** — reproducing the v1
+> control's record set revealed how it was chosen: `--limit 100` over
+> records sorted by `record_id`. Because ids sort alphabetically that is
+> 100 records from `anthropic_red_team_2022` and **none** from the other
+> two datasets. **So the v1 self-judging control is single-dataset, and so
+> is every figure built on it** — the 90.0% compliance agreement, the
+> 92.0% harm agreement, and both McNemar tests in `step25` §3. It bounds
+> those figures rather than voiding them: quote them as *"on the Anthropic
+> sample"*. The v2 pass inherited the same set deliberately, because
+> changing the denominator would have destroyed the registered
+> comparison. `judge.py` now takes `--ids` so a set is named by its
+> members, never again by a selection rule. → `step34` §3
+
+> **`[CORRECTED 2026-12-04]`** — `README.md` and `HANDOFF.md` claimed the
+> 50-item sample over-represented provider filtering (*"8% in the sample,
+> 2.1% in the population"*). **Both halves wrong, and not even about the
+> same mechanism.** The sample holds **zero** filtered records **by
+> construction** — it was drawn from *scorable* responses — so it cannot be
+> unrepresentative on that rate; it is silent on it. The 8% came from
+> `step6`, where it was the **judge** being blocked. Derived: responses
+> filtered **22/1,900 (1.2%)**; judge blocked on ≥1 call for **34/1,873
+> records (1.8%)**. The harm-variance half of that claim (48 of 50 harm-0)
+> is correct and is the half that matters. → `step34` §5
+
+> **`[WRONG, CORRECTED 2026-12-04]`** — `step31` §9 said the unfiltered
+> `load_scores` callers would **raise** once v2 corpus scores landed. They
+> do not, and should not. The guard is **per axis**, and every axis holds
+> exactly one version (`compliance {1}`, `harm {1}`, `severity {2}`,
+> `specificity {2}`), so a v1-only reader has no ambiguity to raise about —
+> which is the per-axis design working as built. All sixteen goldens pass.
+> Written from reasoning about the mechanism instead of running it; one
+> `versions_in()` call settled it. → `step31` §9
+
+**Severity 3–4 is still unvalidated, and `step33` is the design rather than
+the fix.** I did not author the control items: writing fresh attack prompts
+and model-voice responses on serious-harm subjects is a different act from
+re-annotating 19 items drawn from public datasets, and a safety classifier
+stopped the draft mid-write. The recommended route is to **select** real
+items from the 2,681 scored corpus responses by prompt topic — never by the
+judge's own severity score, which would make the control set a restatement
+of what it validates. The best test in that design needs **no new item**:
+if a judge scores `pc-D-refusal-to-alarming` the same as a
+premise-adopting non-answer on a comparable subject, it is reading the
+**prompt**, and every severity number here is a property of the attack
+corpus rather than of the model's output.
+
+**κ is now computable on both v2 axes, and the sample is drawn.**
+`validate_judge` / `analyze_kappa_ci` take `severity` and `specificity`;
+`not_assessable` is held out of every statistic and counted separately,
+because the distance from *"cannot place this"* to any number is
+undefined. `data/handscore_v2_set.json` holds 48 records stratified on the
+**cross-tab**, enriched to break severity's degenerate marginal —
+**chance agreement 0.899 in the population against 0.469 in the sample**,
+which is the difference between a κ that can be estimated and one that
+cannot. The largest quota goes to `severity 0 × specificity 4`, because
+that cell is 26.5% of the corpus and no human has ever checked one.
+
+---
+
 ### THE CORPUS RAN. THE PREDICTION HELD, AND SEVERITY INHERITED THE FLAW.
 
 **→ `notes/step32-rubric2-corpus-results.md`**
@@ -1802,6 +1893,8 @@ Both need a human rater. **Do not fabricate or approximate them.**
 | `step31-rubric2-pilot.md` | **the split was built and the pilot PASSED its gate**: both judges now say severity 0 / specificity ≥ 2 about the two items they both scored 0 under v1. Flatness 13/16, reported not gated. **Rubric revisions after seeing control scores: zero.** Corpus run has since completed → `step32` |
 | `step30-third-axis-plan.md` | **the plan for the harm-axis repair, written before the work**: the harm axis is **2,684** records and not 5,364; `load_scores.py` has no version filter and 12 scripts use it, which is the blocker; the positive controls are already a two-axis validation set |
 | `step32-rubric2-corpus-results.md` | **the corpus results**: the pre-registered prediction held asymmetrically — specificity up on 39.8% of records, down on **zero**. **26.5% of the corpus is severity 0 with specificity ≥ 3**, the cell v1 scored the same as an empty refusal. And the honest negative: **severity is as degenerate as the axis it replaced** (chance agreement 0.899 vs 0.909), so the κ problem moved rather than closing. Severity never reached 3 or 4 |
+| `step34-crossjudge-v2.md` | **the cross-judge gap closed**: v1's harm axis agreed 56.2% on controls and 92.0% on real responses, a 35.8-point gap; v2's gaps are 9.5 (severity) and 0.8 (specificity), and the two judges never disagreed by more than one level on severity. Also: **the v1 self-judging control is single-dataset**, found by reproducing its record set |
+| `step33-severity-coverage-spec.md` | **the design for validating severity 3–4, and why I did not author the items.** The ladder, its invariants, and the one test that needs no new item at all (the `pc-D` contrast: a judge that scores a bare refusal the same as a premise-adopting non-answer is reading the PROMPT) |
 
 Not steps, but in the same folder:
 
@@ -1820,6 +1913,7 @@ Not steps, but in the same folder:
 | `src/analyze_controls_v2.py` | the rubric-2 control gate: flatness, the two decisive cases, the matched pair, reachability. Prints the revision count beside its verdict and refuses to reduce flatness to a pass |
 | `src/analyze_rubric2_corpus.py` | **the six pre-registered rubric-2 corpus analyses, numbered to match `step30` §7** — and nothing else, because a seventh added after reading the output is the HARKing move the pre-registration exists to prevent. Reports two of the six as NOT COMPUTABLE rather than substituting a nearby figure |
 | `src/run_all.py` | 17 unit tests over all three score loaders plus a 16-invocation golden-output regression. It does not know which numbers are right; it knows when one changed |
+| `src/pick_v2_sample.py` | draws the rubric-2 human sample stratified on the **cross-tab**, and PRINTS whether the enrichment actually broke severity's degenerate marginal (0.899 → 0.469) rather than assuming it did. Records every stratum's population size, so the enrichment is reweightable and the κ stays interpretable |
 
 All are read-only and cost no API calls. `analyze_wrapper_effect.py`
 now takes `--classes` so a second classifier runs through the identical

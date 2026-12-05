@@ -255,9 +255,25 @@ only evidence that they did not quietly alter something on the way through.
 - The remaining `load_scores` callers still take no version filter **on
   purpose**, so they raise the moment v2 corpus scores land rather than
   silently freezing on v1. Each then gets a deliberate per-script decision.
+  — **`[WRONG, CORRECTED 2026-12-04]` they do not raise, and they should
+  not.** The v2 corpus scores have landed and all sixteen golden invocations
+  still pass. The guard is **per axis**, and the corpus file now reads
+  `compliance {1: 1841}`, `harm {1: 1845}`, `severity {2: 1842}`,
+  `specificity {2: 1839}` — every axis has exactly **one** version, so for a
+  reader of `harm` or `compliance` there is no ambiguity to raise about. That
+  is the per-axis design doing precisely what it was built for: v1-only
+  scripts keep reading v1 untouched after a new instrument lands beside them.
+  The guard fires only if the **same axis** acquires two versions — which
+  would need compliance or harm to be re-judged under rubric 2, and rubric 2
+  cannot write either. So there is no pending per-script decision. I wrote
+  the original bullet from reasoning about the mechanism instead of running
+  it; one `versions_in()` call settled it. `notes/step34`.
 - `validate_judge` / `analyze_kappa_ci` have no category orders for the new
   axes, so κ on severity and specificity is not computable yet. Needed before
-  human scores mean anything.
+  human scores mean anything. — **DONE 2026-12-04.** Both take
+  `severity`/`specificity`; `not_assessable` is held out of every statistic
+  and counted separately. Both correctly report *no human scores exist yet*,
+  which is the true state. `notes/step34`.
 - **The hand-score sample is not drawn.** The tooling is built
   (`handscore.py --pass severity|specificity`, with no base-rate anchor; see
   §10). The sample should be drawn **after** the corpus run and stratified on
