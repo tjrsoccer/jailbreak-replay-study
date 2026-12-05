@@ -124,6 +124,20 @@ here run ~52 low. Use `grep -n` or `sed`.
 >    separates compliance 56.4% vs 15.6% (AUROC 0.670, bootstrap CI on the
 >    difference over the delta **[+0.042, +0.169]**). The **1.65x lift is
 >    demoted, not retracted.** → `notes/step16-outside-review.md` §1
+>
+>    **`[ADDED 2026-12-04]` and it is NOT a length effect.** The wrapped
+>    variants are 8.3× longer than the bare ones, so dilution predicts the
+>    whole finding with no shared blind spot in it. Split by how much text
+>    the wrapper *added*: softening is flat and non-monotone (33.3 / 37.5 /
+>    30.1%, z = −0.40), the level separation survives inside every tercile
+>    (+43.2 / +33.3 / +43.8 vs pooled +40.8), and compliance moves the
+>    **wrong** way for dilution (53.3 → 40.3 → 39.7%). You may say the
+>    headline survives a length ablation. You may **not** say length is
+>    excluded: this corpus has no long non-adversarial variant, so the two
+>    are confounded by construction and the length-matched placebo arm is
+>    **unrun**. Terciles cut n to ~73, so quote the shape across rows, never
+>    one row. Not pre-registered — named in a note with no verifiable
+>    timestamp. → `notes/step39-readme-audit-and-length-confound.md` §2
 > 2. **§7's concession to Luo et al. was based on a wrong reading and is
 >    withdrawn.** Their effect is on *internal* channels; the one LLM
 >    classifier they audit moves 3.5 points and ranks at chance, where ours
