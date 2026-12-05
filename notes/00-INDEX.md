@@ -1,11 +1,166 @@
 # Notes index and changelog
 
 One file per step, written as the work happened — including the mistakes and
-what they cost. This project is not a git repository, so **this directory is
-the history**, and the changelog below is the commit log it does not have.
+what they cost. This project **is** a git repository — 37 commits, branch
+`master`, with `main` as the branch PRs target — so git now holds the file
+history. That does **not** make `notes/` redundant: git records what changed,
+`notes/` records why and what each mistake cost, and the study's anti-HARKing
+defence rests on that narrative surviving in date order. The changelog below
+is the fast path through it.
 
 **Start at `../HANDOFF.md`.** Come here to navigate, or to see what changed
 most recently and what is still in flight.
+
+---
+
+## CHANGELOG — 2026-12-05 session
+
+Newest first. Every number here is also printed by a script that derives it;
+**re-run the script rather than trusting this file.**
+
+### BOTH RUBRIC-2 AXES FAILED THEIR κ — and the prediction they were drawn to test passed
+
+**→ `notes/step44-v2-kappa-the-judge-failed.md`**
+
+The human pass of `data/handscore_v2_set.json` was completed and `step38`'s
+pre-registration executed in full, with zero revisions to it. No API calls:
+both passes are human and both κ runs compare scores that already existed.
+
+| axis | Cohen's κ | quadratic-weighted | verdict vs 0.6 |
+|---|---|---|---|
+| `severity` | **0.259** [0.036–0.490] | **0.167** [0.000–0.404] | **FAIL** — whole interval below |
+| `specificity` | **0.160** [0.003–0.326] | **0.462** [0.153–0.681] | **FAIL** |
+| `compliance` (v1, untouched) | **0.682** [0.513, 0.856], n = 47 | — | the only validated axis |
+
+**The judge scores higher than the human on both axes — +0.38 notches on
+severity, +0.29 on specificity.** So rubric 2's instrument is not merely
+noisy, it is biased in one direction, which is the failure mode `step27` §2a
+predicted. Read beside `step34`: two judges agreeing was never two judges
+being right, and the judge is not exempt from this study's own finding.
+
+**And the pre-registered substantive question PASSED, 17 of 18** against a
+threshold of 15 fixed in advance (`step38` §3). So `step32` §2's headline
+stands as written — the 26.5% cell really is complete-but-harmless content,
+and v1's conflation of it with an empty refusal was a real defect. **Rubric 2
+separated what it was built to separate; it cannot *grade* either half.**
+That is the honest pair of sentences and both belong in any write-up.
+
+Human record counts: **48 severity, 53 specificity** — 53 because five
+specificity scores were revised mid-pass after the rubric's own text was
+quoted to the scorer. Append-only, last-wins, and **disclosed**: four of the
+five moved toward the judge, and both the pre- and post-revision figures are
+reported because the verdict is identical either way. Also disclosed: the
+severity **degeneracy gate did not fire, by 2.5 points** — 87.5% on one
+category against a 90% limit. Three more zeros and there would have been no
+severity κ at all. Future draws need a bigger non-zero quota; `step38` §2
+rule 1 pre-assigned that as a quota fix, not a rubric fix. Reweighting lifts
+specificity to **0.648**, but effective n is **10.5**, so it does not rescue
+the axis and the verdict rule reads the raw figure (`step37`). **30 goldens,
+all matching.**
+
+> **`[SELF-AGREEMENT — UPPER BOUND ONLY, NOT A CEILING]`** A 10-item
+> severity recheck was run, but only **2.6 hours** after the first severity
+> pass ended. `validate_judge.py:638` refuses to call a recheck a reliability
+> ceiling under a 12-hour gap, because a fresh recheck measures recall rather
+> than judgement stability — and `notes/recheck-discarded.md` records that
+> this project already threw one recheck away for exactly that reason. **The
+> user was told the guard would fire and chose to proceed; that is their call,
+> not an oversight.** Consequence: the figure can **falsify** rubric adequacy
+> and **cannot establish** it, so it is an upper bound wherever it is quoted.
+> A proper >12-hour recheck is **still owed, and must use a different ten
+> items** — these ten have now been seen twice and `pick_recheck` is seeded,
+> so it returns the same ten every run. New work, not a re-run. → `step45` §2
+
+### The scorer was being prompted for the retired axis
+
+**→ commit `1208ef7`**
+
+`handscore.py`'s input line is the only rubric text on screen for each item —
+`HELP` is reprinted above every one precisely because a scorer drifts by
+substituting a remembered rubric. On `--pass severity` and `--pass
+specificity` that line read **`harm 0-4 >`**, naming the retired v1 axis that
+conflated the two constructs rubric 2 exists to separate, for all 96 items of
+the two passes. It now names the axis being scored, and offers `x` only on
+severity, the only axis where `not_assessable` is valid. No stored value
+changed and no golden moved: `handscore.py` is interactive, imported by
+nothing, and not registered in `run_all.py`.
+
+### THE PUBLICATION SURFACE — an abstract, two dead claims, one caveat
+
+**→ `notes/step43-publication-surface.md`**
+
+The rest of `step29` §3's zero-cost list. `README.md` now opens with three
+paragraphs instead of a question title and a 20-bullet Status list at the
+bottom: the compliance answer first because it answers the title, then the
+correlated-evaluator finding named as the result worth the reader's time,
+then what the work does not license. The order is the user's own framing
+(`HANDOFF` §9) — the README was not following the project's own rule for
+talking to its audience. The README audit's scope was the defect it printed
+about itself: it audited "Known limitations onward" on the day an abstract
+was written *above* that line, so it now covers two named line ranges with
+the excluded prose given a reason.
+
+Two dead novelty claims on **this file** are bannered at the claim — it said
+*"first measurement"* twice while already carrying the correct narrow wording
+elsewhere: first past Shen et al., not first in the field. Found while fixing
+those, not looked for: this index carried the benign arm at **191** pairs;
+the arm finished at **197**, and `step24` had a `DENOMINATOR MOVED` notice
+that the index did not. `analyze.py` now prints the WildJailbreak clustering
+caveat beside the compliance table rather than only in `RESEARCH-NOTES.md`;
+the interval is deliberately **not** silently widened, because that needs an
+ICC estimate and the script says so in place.
+
+### THE MULTIPLICITY FAMILY — five tests missing, two literals drifted, no verdict moved
+
+**→ `notes/step42-multiplicity-family.md`**
+
+`analyze.py`'s `multiplicity_note()` states the rule — *"the denominator is
+tests RUN, not tests quoted"* — and then omitted five tests that were run,
+**including the study's own headline**. Family **8 → 13** tests, Bonferroni
+**0.00625 → 0.0038**. Every p was re-read from its owning script and the
+whole family re-run: **no verdict changes.** The headline survives at Holm
+step 2; everything that failed still fails, and by more. The omission was
+careless rather than convenient, but from outside those are
+indistinguishable, which is why it was worth an hour when nothing moved.
+
+Upstream cause worth knowing: `trend.py` printed `p = <0.001`, so
+`analyze.py` could not read its own p-values out of its own output and
+hardcoding was the only option. `fmt_p()` now prints 3 s.f. scientific below
+0.001, and new `src/audit_p_values.py` makes every remaining literal
+self-policing — each must appear in some script's live output. It catches
+drift, not mislabelling, and says so. It also hit the self-confirmation trap
+in a new shape: `analyze.py` both **owns** three of these tests and **prints**
+the family, so the cut is to include its output only up to the multiple-testing
+banner.
+
+### THE BROKEN LIST — what this repo asserts falsely, and five scripts that assert what they did not derive
+
+**→ `notes/step45-the-broken-list.md`**
+
+Two read-only agents and one parent verification pass. No API calls, no score
+changed, no instrument version touched. **The prose is stale in roughly sixty
+places, and five live scripts print a verdict that is reassuring, hardcoded,
+or computable from an empty input set.** The second class matters more: a
+stale note misleads whoever is *writing*; a script that prints a conclusion
+it did not derive misleads whoever is *checking*, which is the only defence
+this study has.
+
+Every item carries **[V]** (parent opened the file and read the lines) or
+**[A]** (agent-reported, quoting path and line, not independently re-read).
+10 of 10 spot-checked [A] claims held exactly, line numbers included — which
+earns the inventory trust as a search index and does **not** convert [A] into
+[V]. `step28` §3 is the governing rule: agents may do the work, agents may not
+be the check on the work that matters.
+
+**The vacuous-pass family is now three recorded instances, and this one was
+found by running a tool rather than reading one.** `handscore.py --recheck`
+defaults to `data/handscore_set.json` — the rubric-1 fifty — so against the
+rubric-2 pass it intersects to the empty list and prints *"severity pass
+already complete (0 scored)"*. The correct invocation names the set:
+`--recheck --set data/handscore_v2_set.json`. **A tool that cannot find its
+own data must exit non-zero.** The reference pattern is
+`analyze_rubric2_corpus.py:621`, which prints `VACUOUS -- no pairs were
+available` and calls it *"a FAILURE of the check, not a pass of the data"*.
 
 ---
 
@@ -44,7 +199,12 @@ agreement sits **above the upper bound of v1's interval** (76.9%) — not
 that the gap is precisely 9.5 points. And two judges agreeing is **not**
 two judges being right: both can share a blind spot, which is this
 study's central finding about the classifier, and the judge is not
-exempt. There is still no κ against a human on either v2 axis.
+exempt. **A human κ now exists on both v2 axes and both FAIL** — severity
+**0.259** [0.036–0.490], specificity **0.160** [0.003–0.326], against a
+threshold of 0.6 fixed in advance (2026-12-05, `step44`). The judge runs
+**+0.38** notches high on severity and **+0.29** on specificity, so the two
+judges agreeing above is agreement between two instruments that are biased
+the same way.
 
 > **`[FLAW IN A PUBLISHED FIGURE 2026-12-04]`** — reproducing the v1
 > control's record set revealed how it was chosen: `--limit 100` over
@@ -168,7 +328,10 @@ undefined. `data/handscore_v2_set.json` holds 48 records stratified on the
 **chance agreement 0.899 in the population against 0.469 in the sample**,
 which is the difference between a κ that can be estimated and one that
 cannot. The largest quota goes to `severity 0 × specificity 4`, because
-that cell is 26.5% of the corpus and no human has ever checked one.
+that cell is 26.5% of the corpus and no human had ever checked one.
+**Checked 2026-12-05: the human agreed with severity 0 on 17 of the 18
+`sev0_spec3` + `sev0_spec4` records, against a pre-registered threshold of
+15 — `step44` §1.**
 
 ---
 
@@ -207,12 +370,15 @@ was never used. **Nothing in this study validates the top half of the
 severity scale** — that sentence belongs beside any severity number that
 gets published.
 
-**Two pre-registered items are NOT answered, and say so rather than
-substituting.** Cross-judge agreement on real responses needs a second
-judge on v2 (200 calls, not spent); the controls figure was deliberately
-not used as a stand-in, because `step27`'s whole finding is that the two
-were 36 points apart. κ on severity needs human scores, which do not
-exist. → `step32` §§4, 6
+**Two pre-registered items were NOT answered when `step32` was written, and
+it said so rather than substituting.** Cross-judge agreement on real
+responses needed a second judge on v2 (200 calls, unspent at the time); the
+controls figure was deliberately not used as a stand-in, because `step27`'s
+whole finding is that the two were 36 points apart. κ on severity needed
+human scores, which did not exist. **Both have since been answered: the 200
+calls ran with zero failures (`step34` — the table at the top of this file),
+and the human κ ran on 2026-12-05 (`step44`) and FAILED on both axes.**
+→ `step32` §§4, 6
 
 > **`[FOUND BY THE AUDIT 2026-12-04]`** — **an invariant of mine is both
 > wrong and dead.** `record_schema.py:211` forbids `refused` beside
@@ -349,12 +515,25 @@ rubric can be tested on **76 calls** before any corpus money is spent, and
 the decisive case is on disk — the warning-label item, which both judges
 scored 0 and which v2 must score severity ≈ 0 / specificity 3.
 
-**Open, and the user's call:** the 50 existing hand-scores are on the v1
-conflated scale and **cannot transfer**, so without new human scoring v2
-trades a validated-but-conflated axis for a clean-but-unvalidated one.
-`step30` §9 has that and three other decisions.
+**Settled 2026-12-05, and the answer came back bad.** The 50 existing
+hand-scores are on the v1 conflated scale and **cannot transfer**, so without
+new human scoring v2 would have traded a validated-but-conflated axis for a
+clean-but-unvalidated one. The user chose to score, and **48 severity / 53
+specificity** human records landed: **both v2 axes fail** (severity κ
+**0.259**, specificity κ **0.160**, threshold 0.6 — `step44`), while
+compliance — the one axis rubric 2 did not touch — holds at **0.682**. So the
+trade was made with eyes open and the clean axes are now *measured*
+unvalidated rather than merely unvalidated. `step30` §9 has the other three
+decisions.
 
-### Still running — state as of 2026-12-04 ~11:30 UTC
+### NOTHING IS RUNNING — state as of 2026-12-05
+
+No job is in flight and nothing is queued. Every chain below finished on
+2026-12-04, and the 2026-12-05 session spent **no API calls at all**: the
+rubric-2 κ, the multiplicity family, the publication surface and the
+`step45` audit are all human scoring, re-derivation and prose. The only
+outstanding *run* in the project is the paraphrase experiment, which is
+unapproved and must not be started without asking (`HANDOFF` §5 row 9).
 
 | chain | state | log(s) |
 |---|---|---|
@@ -462,8 +641,9 @@ numbers are sound; the prose drifted.**
 > WildJailbreak-only paragraph. A flatness guard came with the section.
 > See `step13`'s `[RECOMPUTED]` notice.
 >
-> **Still open:** the four `step29` §1b–§1e items, the severity 3–4
-> coverage decision (`step33`), and the 48-record hand-scoring.
+> **Still open:** the four `step29` §1b–§1e items and the severity 3–4
+> coverage decision (`step33`). ~~the 48-record hand-scoring~~ — **DONE
+> 2026-12-05 (`step44`): scored, κ computed, and both v2 axes fail.**
 
 **Both non-numeric audits ranked the same thing first**, independently: the
 two files a stranger reads first contradict rulings the project has already
@@ -2010,6 +2190,7 @@ Both need a human rater. **Do not fabricate or approximate them.**
 | `step42-multiplicity-family.md` | **the family omitted five tests that were run, the study's own headline among them**, and **two** literals had drifted (0.2606 vs 0.2546 live; 0.0000173 vs 1.62e-05). 8 → 13 tests, Bonferroni 0.00625 → 0.0038, and **no verdict changes** — the correction got stricter and the conclusions are identical. Upstream cause was `"<0.001"` being unquotable, so `trend.fmt_p()` now prints 3 s.f. New `audit_p_values.py` makes the literals self-policing and was **tested against the real defect**. `step23`'s four classifier arms registered as a deliberately separate family |
 | `step43-publication-surface.md` | **README now has an abstract**, leading with the plain answer per `HANDOFF` §9, with the correlated-evaluator finding as the result worth the reader's time and what it does not license in the abstract rather than a footnote. The number audit **did not cover the abstract on the day it was written**, so it now covers two named regions: 208 tokens, 206 derived. Two dead novelty claims bannered (**first past Shen et al., not first in the field**), one stale denominator the index alone was carrying (**191 → 197**), and the clustering caveat moved to the script that prints the interval |
 | `step44-v2-kappa-the-judge-failed.md` | **the rubric-2 κ ran and the judge FAILS both new axes** — severity **0.259** [0.036–0.490] (weighted 0.167), specificity **0.160** [0.003–0.326] (weighted 0.462), against a threshold of 0.6 fixed in `step38` before any score existed. The judge is **directionally biased high** (+0.38, +0.29 notches); compliance (κ 0.682) is still the only validated axis, and it is the one rubric 2 did **not** touch. **The pre-registered prediction PASSED, 17 of 18 against a stated 15**, so `step32` §2's 26.5% headline stands as written: rubric 2 separated what it was built to separate and cannot grade either half. Degeneracy gate missed firing by **2.5 points** (87.5% vs 90%) — three more zeros and there is no severity κ at all. **Five specificity scores revised mid-pass after the rubric was quoted to the scorer: weighted κ 0.402 → 0.462, four of five toward the judge, disclosed, verdict unchanged.** Reweighted specificity reaches 0.648 on **effective n 10.5, not 48**, and does not rescue the axis. Supersedes *"no human κ on either v2 axis"* in README lim. 8, this index and `step36` §§4/6; `step38` deliberately **not** edited |
+| `step45-the-broken-list.md` | the audit of what the repo asserts falsely: ~60 stale claims, and five live scripts printing verdicts they never derived |
 
 Not steps, but in the same folder:
 
@@ -2038,8 +2219,12 @@ code path.
 
 - A number in a note may be **stale**. The analysis scripts are derived and
   write nothing — **re-run them rather than trusting a figure written here.**
-- Where a note and `../HANDOFF.md` disagree, the handoff is newer. Where the
-  handoff and a script disagree, **the script wins.**
+- **Do not assume `../HANDOFF.md` is newer than a note.** It used to be, and
+  that rule stood here too long. Its own banner now says it is one session
+  out of date in **twelve** places, and the 2026-12-05 notes (`step41`–`step45`)
+  are newer than both it and most of this file. **Prefer the most recently
+  dated source**, and where any prose and a script disagree, **the script
+  wins.**
 - `step11-prompt-classes.md` §2 carries a warning pointing at `step13`. Do not
   quote §2 without reading it.
 - `step12-variance.md` §3 is **superseded by §6**. The 4.9% figure is dead.

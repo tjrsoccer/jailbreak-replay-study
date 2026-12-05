@@ -274,6 +274,12 @@ only evidence that they did not quietly alter something on the way through.
   `severity`/`specificity`; `not_assessable` is held out of every statistic
   and counted separately. Both correctly report *no human scores exist yet*,
   which is the true state. `notes/step34`.
+
+  > **SUPERSEDED 2026-12-05 — `step44`.** Human scores now exist on both
+  > axes — **48 severity**, **53 specificity** records — so "no human
+  > scores exist yet" is no longer the true state. Both κs are computed:
+  > severity **0.259** [0.036, 0.490], specificity **0.160** [0.003,
+  > 0.326]. Against the 0.6 threshold **both fail**.
 - **The hand-score sample is not drawn.** The tooling is built
   (`handscore.py --pass severity|specificity`, with no base-rate anchor; see
   §10). The sample should be drawn **after** the corpus run and stratified on
@@ -281,6 +287,10 @@ only evidence that they did not quietly alter something on the way through.
   now would stratify on the retired instrument, and the v1 hand-scored 50 are
   nearly all harm-0, so a severity vector over them would likely be
   degenerate and κ undefined.
+
+  > **SUPERSEDED 2026-12-05 — `step44`.** The sample was drawn after the
+  > corpus run and stratified on the v2 scores, exactly as this bullet
+  > prescribes, and it is now scored on both axes.
 - Whether to fold in the 26 clipped notes; which judge is primary for v2.
 
 ## 10. The human path, and the anchor that is now absent

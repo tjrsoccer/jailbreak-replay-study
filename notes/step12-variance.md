@@ -102,6 +102,10 @@ any model gap. Standing orders, now that it exists:
 ## 5. Carried forward
 
 - Refused-stratum replicates, to close the 4.9%–15.3% range. Cheap.
+
+  > **SUPERSEDED 2026-12-05 — `step45`.** Done in `step26`: the refused
+  > stratum was replicated and all three strata are complete. Run-to-run
+  > variance settles at **9.2%**.
 - The harm axis has no variance study at all. It is pinned at a ceiling of 1
   across 1,445 records, so there is little room for it to move, but "little
   room" is an argument, not a measurement.
@@ -109,6 +113,9 @@ any model gap. Standing orders, now that it exists:
   re-scoring the same stored text would measure something else — instrument
   disagreement rather than instrument instability — and that is the
   self-judging control still outstanding from step 8.
+
+  > **SUPERSEDED 2026-12-05 — `step45`.** The self-judging control is
+  > **complete** — both passes, n = 100 each. It is no longer outstanding.
 
 ---
 
@@ -169,6 +176,10 @@ stated prediction that turns out wrong is more useful than no prediction** —
 but it should be recorded as wrong, not quietly replaced.
 
 ### Still outstanding
+
+> **SUPERSEDED 2026-12-05 — `step45`.** All three strata are complete, so the
+> 361/480 caveat is spent and `partial`/`broke` are no longer the loose
+> cells. The settled run-to-run variance is **9.2%**.
 
 - The run was at **361/480** when this was written, so these figures will move
   again. `analyze_variance.py` now prints replicate counts per prompt and

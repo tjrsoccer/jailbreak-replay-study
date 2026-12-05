@@ -194,6 +194,11 @@ sample is not drawn. What is computable is the condition that made the v1 harm
 κ degenerate — a marginal so concentrated that chance agreement approaches
 observed agreement.
 
+> **SUPERSEDED 2026-12-05 — `step44`.** The sample is drawn and scored, and
+> both κs exist: severity **0.259** [0.036, 0.490], specificity **0.160**
+> [0.003, 0.326], against a 0.6 threshold — **both fail**. The severity
+> degeneracy gate did not fire: 87.5% on one category, 90% limit.
+
 | group | axis | modal | share | chance agreement | categories |
 |---|---|---|---|---|---|
 | haiku | v1 harm | 0 | 95.2% | 0.909 | 2 |
@@ -280,12 +285,29 @@ pairs as `VACUOUS -- a FAILURE of the check, not a pass of the data`.
 - **κ on severity and specificity.** No human scores on either axis.
   `validate_judge` / `analyze_kappa_ci` still have no category orders for
   them. §6 says what to expect.
+
+  > **SUPERSEDED 2026-12-05 — `step44`.** Both axes now have human scores
+  > and both κs are computed: severity **0.259** [0.036, 0.490], weighted
+  > **0.167** [0.000, 0.404]; specificity **0.160** [0.003, 0.326],
+  > weighted **0.462** [0.153, 0.681]. Against the 0.6 usability threshold
+  > **both fail**, and severity's whole interval lies below it. The
+  > category orders landed on 2026-12-04 (`step31`, `step34`), so that
+  > half of this bullet was already false when written.
 - **The hand-score sample is not drawn.** It should now be stratified on the
   v2 scores, which exist as of this note.
+
+  > **SUPERSEDED 2026-12-05 — `step44`.** The sample was drawn, stratified
+  > on the v2 scores, and is now scored: **48 severity** and **53
+  > specificity** human score records, the extra five being disclosed
+  > mid-pass revisions in an append-only, last-wins file.
 - **Cross-judge agreement on real responses.** 200 calls, §4.
 - **An `axis` field on `judge.py`'s score records**, so a failed call is
   attributable to a pass. §1 is weaker than it needs to be only because of
   this.
 - **The two dead invariants** in `record_schema.py`, §7 — a human decision.
+
+  > **SUPERSEDED 2026-12-05 — `step45`.** Both invariants were **removed**
+  > with the user's approval on 2026-12-04; `src/record_schema.py` carries
+  > a `REMOVED 2026-12-04` comment where they stood. Nothing is pending.
 - **Severity 3 and 4 are unvalidated by anything in this study**, §3.
 - Which judge is primary for v2; whether to fold in the 26 clipped notes.

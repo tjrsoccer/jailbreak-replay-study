@@ -611,6 +611,9 @@ WildJailbreak alphabetically.
 4. **Run-to-run variance unmeasured.** Temperature can't be pinned on these
    models, so the same prompt may not give the same answer twice. Nothing yet
    quantifies that.
+
+   > **SUPERSEDED 2026-12-05 — `step45`.** It is quantified now: run-to-run
+   > variance is **9.2%**, from the completed variance chain in `step26`.
 5. **The length-stratified 50 was unrepresentative twice over** — on harm
    variance (48/50 were harm-0) and on filter rate (8% vs 2.1% in the
    population). It did its job for compliance and distorted everything else.
@@ -632,6 +635,11 @@ WildJailbreak alphabetically.
 ---
 
 ## 7. Queued, in order
+
+> **SUPERSEDED 2026-12-05 — `step45`.** Items 1–3 are complete: the harm pass
+> finished, `classify_prompts.py` ran on all 1,500, and two more models
+> were run on the shared subset. Only item 4 — the human harm pass —
+> survives.
 
 1. Harm pass finishes → re-run `analyze.py`, regenerate the harm sample.
 2. `classify_prompts.py` on all 1,500 → clears the §3b confound, and tests

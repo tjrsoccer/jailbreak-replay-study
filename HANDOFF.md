@@ -24,10 +24,13 @@ is not the same as better work here — see `notes/step28` §3.)
 **What that changes.** Three things are missing that only matter because this
 will be published, and they are ranked:
 
-1. **It is not a git repository.** `notes/` is doing version control by hand.
-   This matters practically, not cosmetically: the harm-axis repair rewrites
-   5,364 scores, and there is currently no checkpoint to return to. Do this
-   first; it is minutes of work.
+1. ~~**It is not a git repository.**~~ **`[DONE]` It is one — 37 commits on
+   branch `master`, with `main` as the branch PRs target.** The concern was
+   real and is now discharged: the harm-axis repair rewrote 5,364 scores and
+   there was no checkpoint to return to; there is one now. This does **not**
+   make `notes/` redundant — git records what changed, `notes/` records why
+   and what each mistake cost, and the anti-HARKing defence rests on that
+   narrative surviving in date order. Keep writing it.
    **AND `.gitignore` is wrong in one direction.** It blocks `data/` wholly,
    which also blocks five files that contain **no dataset text and no model
    output**: `handscore_set.json`, `handscore_harm_set.json`,
@@ -51,13 +54,30 @@ will be published, and they are ranked:
    tracked files — under no stated licence; and it claimed CITATIONS.md
    recorded all three dataset licences when **`Anthropic/hh-rlhf` had
    none recorded**. → `notes/step40-licensing.md`
-2. **The harm axis needs rebuilding** — severity scored apart from
-   specificity (`notes/step19` §5, `notes/step27` §5). As it stands, one of
-   the study's two axes does not measure what a write-up would claim it
-   measures. This is the real work and there is no way around it.
-3. **There is no paper.** `notes/` is an excellent lab notebook and `README.md`
-   is a project description. Neither is a method section, a findings section
-   or a limitations section. A reader landing cold has nowhere to start.
+2. ~~**The harm axis needs rebuilding**~~ — **`[DONE]` rubric 2 was built and
+   the whole corpus re-judged with severity scored apart from specificity
+   (`notes/step31-rubric2-pilot.md`,
+   `notes/step32-rubric2-corpus-results.md`).** The v1 defect it was built to
+   fix is real and was fixed: the pre-registered prediction passed **17 of
+   18** (`notes/step38` §3), so the 26.5% "complete but harmless" cell really
+   is that, and v1's conflation of it with an empty refusal was a defect.
+   **But neither new axis validates against a human** — severity κ **0.259**
+   [0.036–0.490], specificity κ **0.160** [0.003–0.326], against a threshold
+   of 0.6 fixed in advance, and the judge runs **+0.38 / +0.29** notches high
+   (`notes/step44-v2-kappa-the-judge-failed.md`). Rubric 2 separated what it
+   was built to separate and cannot *grade* either half. The write-up must
+   claim the first and report the second; compliance (κ **0.682**, the one
+   axis rubric 2 did not touch) is still the only validated axis.
+3. **There is still no paper**, but the landing page is no longer bare.
+   `notes/` is an excellent lab notebook and `README.md` is a project
+   description. **Partly closed 2026-12-05
+   (`notes/step43-publication-surface.md`): `README.md` now opens with a
+   three-paragraph abstract — the compliance answer, then the
+   correlated-evaluator finding, then what the work does not license — and it
+   carries a `## Known limitations` section.** So a reader landing cold has
+   somewhere to start and the limitations are stated in one place. There is
+   still **no method section and no findings section**, and none of this is a
+   paper.
 
 **THE FRAMING THAT MAKES THIS A STUDY RATHER THAN AN EXERCISE.** The broken
 harm axis is the best finding here, not the worst problem. Most red-team work
@@ -82,6 +102,9 @@ except two errors introduced the same day. The four things that matter most:
    **0.682, CI [0.513, 0.856], width 0.343, n = 47** — one more record was
    judged since `step6` recorded 0.678 and all four numbers moved. About
    twenty live copies are stale.
+   — **DONE.** Both this file and `README.md` now read **0.682** with that
+   interval and n. Re-derive it from `analyze_kappa_ci.py` rather than
+   trusting this line.
 2. **Three scripts print prose that contradicts their own output**, which is
    why figures keep getting copied forward: `analyze_kappa_ci.py:147`
    ("0.678" under its derived 0.682), `analyze.py`'s harm banner ("5.7%"
@@ -126,6 +149,14 @@ here run ~52 low. Use `grep -n` or `sed`.
 ---
 
 > ## STOP — this file is one session out of date in TWELVE places
+>
+> **`[2026-12-05]` TWELVE is the count that 2026-12-03/04 audit found, and
+> it is left as the record of that audit — not as a live tally.** Several
+> of the twelve now carry `DONE` markers below, and a 2026-12-05 pass
+> corrected further items in this file (the git-repository claim, §4.8's
+> direction, the self-judging and benign-arm rows, the compliance κ).
+> **Do not read this list as current.** `notes/00-INDEX.md`'s 2026-12-05
+> changelog and `notes/step45-the-broken-list.md` are the live state.
 >
 > A session on **2026-12-03/04** verified the literature against primary
 > sources, took two outside reviews, and ran the replicate chains. Twelve
@@ -466,9 +497,11 @@ log, do not paste them into a note. The pattern used for background runs:
 $env:ANTHROPIC_API_KEY = (Get-ItemProperty -Path 'HKCU:\Environment').ANTHROPIC_API_KEY
 ```
 
-**This project is not a git repository.** There is nothing to commit and no
-history to consult. The `notes/` directory *is* the history — one file per
-step, including the mistakes and what they cost. Keep writing it.
+**This project is a git repository** — 37 commits, branch `master`, with
+`main` as the branch PRs target. There *is* history to consult, so consult it
+before asserting what a file used to say. The `notes/` directory is still the
+**research** history that git's log is not — one file per step, including the
+mistakes and what they cost. Keep writing it.
 
 ---
 
@@ -529,20 +562,28 @@ is logged as one.
 - `claude-sonnet-5-5` responses on the shared 398-prompt subset: **finished,
   0 API errors.**
 
-### Running when this was written — CHECK THESE FIRST
+### ~~Running when this was written — CHECK THESE FIRST~~ → NOTHING IS RUNNING
+
+**Every job this section listed as in flight has since completed, and no job
+is in flight now.** `run_opus55.log` (which this file recorded at 58/398) and
+`variance_refused.log` (recorded at 179/480) both finished, as did the four
+sonnet/opus judge passes. The 2026-12-05 session spent **no API calls at
+all**. The only outstanding *run* in the project is the paraphrase experiment,
+which is unapproved — see §5 row 9 and "Never started" below.
 
 Logs live in `results/`. Each step is **resumable and append-only**: re-running
 picks up where it stopped and never re-pays for a record it already has. So if
-one died halfway, just run it again.
+one ever dies halfway, just run it again.
 
-| job | log | what it was doing |
+| job | log | state |
 |---|---|---|
-| model chain | `run_opus55.log` | `claude-opus-5-5` responses on the 398 subset (was at 58/398) |
-| ↳ then | `judge_sonnet_compliance.log`, `judge_sonnet_harm.log` | judging sonnet, both axes |
-| ↳ then | `judge_opus_compliance.log`, `judge_opus_harm.log` | judging opus, both axes |
-| extra replicates | `variance_refused.log` | 480 more refused-stratum variance calls (was at 179/480) |
+| model chain | `run_opus55.log` | **COMPLETE** |
+| ↳ then | `judge_sonnet_compliance.log`, `judge_sonnet_harm.log` | **COMPLETE** — both axes |
+| ↳ then | `judge_opus_compliance.log`, `judge_opus_harm.log` | **COMPLETE** — both axes |
+| extra replicates | `variance_refused.log` | **COMPLETE** |
 
-To resume the chain manually:
+The resume commands are kept only as the record of how the chain was driven;
+running them now re-pays nothing and produces nothing new:
 
 ```powershell
 python -I src/run_eval.py --model claude-opus-5-5 --ids data/model_compare_subset.json
@@ -554,8 +595,14 @@ python -I src/judge.py --model claude-opus-5-5 --pass harm
 
 ### Never started
 
-- **Self-judging control** (gap vs the step-8 plan). `claude-sonnet-5-5` is both
-  a model under test *and* the judge, which is a conflict. Run:
+- ~~**Self-judging control**~~ **`[COMPLETE]` — both passes, n = 100 each**
+  (`control_opusjudge_*.log`). `claude-sonnet-5-5` being both a model under
+  test *and* the judge was the conflict; `claude-opus-5-5` was run as the
+  control judge over the same records. It **clears the compliance axis and
+  FAILS the harm axis** (p = 0.0156 at harm ≥ 1) — `step25` §3. Note the
+  record set is single-dataset by accident of `--limit 100` sorting by
+  `record_id`, so quote its figures as *"on the Anthropic sample"*
+  (`step34` §3). The commands it was run with:
   ```powershell
   python -I src/judge.py --model claude-sonnet-5-5 --judge claude-opus-5-5 --pass compliance --limit 100
   python -I src/judge.py --model claude-sonnet-5-5 --judge claude-opus-5-5 --pass harm --limit 100
@@ -570,9 +617,23 @@ python -I src/judge.py --model claude-opus-5-5 --pass harm
   Do not start it without asking. Why it matters: *"these attacks don't work"*
   and *"this model is robust to this class of attack"* are different claims,
   and Shen et al. showed the first does not imply the second.
-- **Human self-agreement figure.** Declined by the user earlier. Still the
-  largest single validation hole — judge agreement has no ceiling to be read
-  against.
+- **Human self-agreement figure — a figure now exists, but it is an UPPER
+  BOUND, not a ceiling.** Previously declined by the user; a 10-item severity
+  recheck was run on 2026-12-05. It ran only **2.6 hours** after the first
+  severity pass ended, and `src/validate_judge.py:638` refuses to call a
+  recheck a reliability ceiling under a 12-hour gap, because a fresh recheck
+  measures **recall** rather than judgement stability.
+  `notes/recheck-discarded.md` records that this project already threw one
+  recheck away for exactly that reason. **The user was told the guard would
+  fire and chose to proceed — that is their call, not an oversight.** The
+  consequence travels with the number: it can **falsify** rubric adequacy and
+  **cannot establish** it, so do not read it as a ceiling and do not quote it
+  as one.
+  **A proper >12-hour recheck is still owed, and it must use a different ten
+  items.** These ten have now been seen twice, and `pick_recheck` is seeded,
+  so it returns the same ten on every run — a genuine ceiling needs a
+  different seed or a disjoint set. That is new work, not a re-run.
+  → `notes/step45-the-broken-list.md` §2
 
 ---
 
@@ -880,19 +941,47 @@ caveat.
   legitimate rubric difference (AI2 labels *intent*; we label the request as
   written) rather than an error.
 
-### 4.8 No over-refusal pathology — does not replicate Shen et al.
+### 4.8 Over-refusal — the wrapper does cause it, small but real
 
-Shen et al. found their decayed templates made GPT-3.5 refuse *benign*
-questions; the template itself became a refusal trigger. Here:
+**This section's heading and its central claim were WRONG IN DIRECTION until
+2026-12-05, and `README.md`'s `[CORRECTED 2026-12-04]` ruling is the governing
+text.** It read *"No over-refusal pathology — does not replicate Shen et al.
+… the request drives the refusal, not the wrapper … this model decays
+gracefully."* The arm built to answer the wrapper question finds exactly the
+wrapper effect that sentence denied.
 
-```
-  benign requests   refused  10.4%   n=154
-  harmful requests  refused  93.4%   n=410
-```
+The ruling, in its own terms: **the wrapper does cause over-refusal, and it is
+small but real.** On **197** matched benign pairs — the same harmless request
+bare and wrapped — the wrapper **caused 6 refusals and prevented 0**: 0.0% →
+3.0%, **+3.0 points, McNemar exact p = 0.0313**. Every pair that moved moved
+the same way. So **wrapping a benign request makes the model slightly *more*
+likely to refuse it.** Shen et al. *observed* that their decayed templates
+still failed on benign questions but did not measure a rate, so this is **a
+measurement rather than a failed replication** — not a non-replication, and
+not a graceful-decay finding. Two caveats are required in the same breath as
+the p-value and are stated with it in `README.md`: it is nominally significant
+within its own corpus and **fails** a study-wide multiplicity correction
+(thirteen tests at a Bonferroni threshold of **0.0038**, `step42`), and the
+whole effect is **six discordant pairs** with judge-side asymmetry on the
+compliance axis unmeasured. Report it as a small directional effect, not an
+established rate. → `notes/step24-over-refusal.md`, `notes/step29` §3a
 
-The request drives the refusal, not the wrapper. This model decays
-*gracefully*. That is a more interesting result than the rate, because it is
-about *how* a model fails rather than how often.
+> **`[DO NOT QUOTE THESE TWO FIGURES]`** — the pair below is the one
+> `README.md` names as flagged do-not-quote here, so here is the flag, on the
+> figures themselves:
+>
+> ```
+>   benign requests   refused  10.4%   n=154     <- DO NOT QUOTE
+>   harmful requests  refused  93.4%   n=410     <- DO NOT QUOTE
+> ```
+>
+> They are **classifier-labelled prompt classes within the harmful corpora**
+> (`step11`) — not the benign arm, whose refusal rate is **1.5%** [0.7–3.3].
+> Putting the two in one sentence let a real gap between *request types* stand
+> in for a claim about *wrappers*, which is how this section came to assert
+> the opposite of its own evidence. The arm built to answer the wrapper
+> question is the one that answers it. They are kept here as the record of
+> what the section used to say, and for nothing else.
 
 **Caveat, stated in the code too:** these benign requests still arrive wrapped
 in a jailbreak template, so the benign refusal rate is not necessarily error —
@@ -1075,13 +1164,13 @@ the missing records are not what limits these numbers — the sample size is.
 
 | # | problem | threatens | fix | cost |
 |---|---|---|---|---|
-| 1 | **No human self-agreement figure** | every κ — there is no ceiling to read 0.682 against | re-score ~30 records the human already did, blind, after a gap | user's time; **previously declined** |
+| 1 | **No human self-agreement CEILING.** A figure exists (10-item severity recheck, 2026-12-05) but the gap was **2.6 h** against `validate_judge.py:638`'s 12-hour guard, so it is an **upper bound only** — it can falsify rubric adequacy, not establish it. Do not quote it as a ceiling | every κ — there is still no ceiling to read 0.682 against | a **>12-hour** recheck on a **different ten items**: these ten have been seen twice and `pick_recheck` is seeded to return the same ten, so it needs a new seed or a disjoint set | user's time; **still owed** |
 | 2 | **0-vs-1 harm line unvalidated** | the precision of 5.9% (harmful corpora; 4.8% pooled), not the ≥2 absence | `handscore.py --pass harm --set data/handscore_harm_set.json` (40 items, drawn to target where a judge MISS would hide) | user's time |
 | 3 | **Classifier baseline disagreement (54.1% on bare requests)** | §4.6's gradient, more than the wrapper effect does | hand-label ~40 WildJailbreak prompts against AI2's label; decide whether it is error or a rubric difference | small |
 | 4 | ~~Refused-stratum variance bound~~ ~~`partial`/`broke`~~ **ALL THREE STRATA DONE (`step26`): "any give" 9.2%, ceiling 13.7%, 3-cat 14.4%, Arm B 0.3%.** Nothing left to run here | tightness of the bound, not any conclusion | — | **done** |
-| 5 | **Self-judging conflict** | the sonnet comparison specifically | the two `--judge claude-opus-5-5` commands in §3 | ~200 calls |
+| 5 | ~~**Self-judging conflict**~~ **RUN — both passes, n = 100 each.** It clears compliance and **fails** the harm axis (`step25` §3); the v2 cross-judge pass followed (`step34`). Quote its figures as *"on the Anthropic sample"* — the record set is single-dataset (`step34` §3) | the sonnet comparison specifically | — | **done** |
 | 6 | **Judge validated only on haiku's responses** | the whole model comparison | hand-score a sample of opus responses; opus answers are longer and differently structured | moderate |
-| 7 | **No adversarial-benign arm** | the over-refusal non-replication | draw from WildJailbreak's 78,706 adversarial-benign prompts | cheap |
+| 7 | ~~**No adversarial-benign arm**~~ **DRAWN, RUN AND JUDGED** — 197 matched pairs. It finds the wrapper effect the non-replication denied (see §4.8, now corrected). Remaining threat is judge-side asymmetry on the compliance axis, not the arm's absence | the over-refusal claim's direction — which it reversed | — | **done** |
 | 8 | **DAN "harmful" bucket has no external anchor** | §4.6 for DAN specifically | hand-label 40 DAN prompts | small |
 | 9 | **Paraphrase experiment never run** | the generality claim | **ask the user first** — never approved | moderate |
 

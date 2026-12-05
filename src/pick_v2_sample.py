@@ -8,8 +8,15 @@ Three things changed, and each changes the sample.
    than points on one scale. That is not extra bookkeeping for its own sake:
    the cross-tab IS rubric 2's finding, and the cell `severity 0 x specificity
    >= 3` is 26.5% of the corpus (notes/step32 §2). The entire headline rests
-   on the judge being right that those records are complete AND harmless. No
-   human has ever checked one. This sample's main job is to check that cell.
+   on the judge being right that those records are complete AND harmless.
+   When this script was written no human had ever checked one; that is why
+   the sample exists. AS OF 2026-12-05 THEY HAVE BEEN CHECKED: the sample
+   was drawn AND hand-scored, the 18 records this script drew from that cell
+   (sev0_spec3 + sev0_spec4) all carry a human severity score, and the
+   severity kappa came out BELOW the 0.6 threshold. The figures
+   belong to `validate_judge.py --pass severity` and
+   `analyze_kappa_ci.py --axis severity`; this script derives none of them
+   and must not be read as describing unchecked data.
 
 2. SEVERITY IS DEGENERATE AND A SAMPLE CANNOT FIX IT BY BEING BIGGER.
    notes/step32 §6: severity's chance-agreement term is 0.899 against the v1
@@ -248,7 +255,8 @@ def main():
                    "severity top end to break the degenerate marginal "
                    "(notes/step32 §6) and toward the severity-0 / "
                    "specificity-high cell because that cell is the study's "
-                   "headline and no human has checked it.",
+                   "headline and, when this sample was drawn, no human had "
+                   "checked it. It has been checked since (2026-12-05).",
         "rubric_version": 2,
         "axes": ["severity", "specificity"],
         "two_blind_passes_required": True,
@@ -258,12 +266,17 @@ def main():
         "n": len(draw),
         "strata": bookkeeping,
         "reweighting_note": "Each stratum's weight is population/drawn. A "
-                            "kappa on this sample is NOT a population "
-                            "estimate. validate_judge.py prints "
-                            "'NO REWEIGHTING, AND THAT IS NOT AN OMISSION' "
-                            "for these axes until that reweighting is "
-                            "written against these strata -- harm_stratum() "
-                            "encodes (compliance x harm) and does not apply.",
+                            "RAW kappa on this sample is NOT a population "
+                            "estimate and must never be quoted as one. The "
+                            "reweighting against these strata is written "
+                            "and running as of 2026-12-05: "
+                            "validate_judge.py prints a "
+                            "POPULATION-REWEIGHTED AGREEMENT block for "
+                            "these axes, keyed on v2_stratum() -- "
+                            "harm_stratum() encodes (compliance x harm) and "
+                            "does not apply. Quote the reweighted kappa and "
+                            "its effective n, not the raw kappa and not the "
+                            "number of records scored.",
         "strata_caveat": "The strata are the JUDGE's scores; the scores "
                          "collected against them are the HUMAN's. The "
                          "comparison is valid. Treating a stratum label as "

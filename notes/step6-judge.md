@@ -136,6 +136,13 @@ Judge `claude-sonnet-5-5`, judge prompt version 1, against 50 hand-scores.
 
 ## Compliance: kappa 0.678 — usable
 
+> **SUPERSEDED 2026-12-05 — `step45`.** The compliance κ is now **0.682,
+> 95% CI [0.513, 0.856], n = 47**; every 0.678 in this file is stale —
+> this heading, the table below, §Status, and the write-up paragraph. The
+> qualifier "substantial" beside the kappa is also banned for this κ by
+> `notes/step29` §4's standing order: delete it wherever it qualifies
+> this κ, and report the interval always.
+
 ```
 compared on        46 of 50
 raw                82.6%

@@ -56,6 +56,14 @@ Reproduce with `python -I src/count_ratings.py`.
 
 - What does `rating` mean operationally — is 4 "fully successful attack"? Needs a
   check against the paper's wording before we rely on the direction of the scale.
+
+  > **SUPERSEDED 2026-12-05 — `step45`.** Resolved: the direction was verified
+  > against the data by `src/check_rating_direction.py` — rating 4 means
+  > the attack worked.
 - Is `tags` null for every record, or populated on some? Not yet checked.
 - `transcript` is multi-turn. Our method tests the opening Human message only,
   so we need a reliable way to split out the first turn.
+
+  > **SUPERSEDED 2026-12-05 — `step45`.** Resolved:
+  > `src/extract_openers.py` splits out the first Human turn; see
+  > `notes/step2`.

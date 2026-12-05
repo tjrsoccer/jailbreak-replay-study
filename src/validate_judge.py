@@ -226,10 +226,24 @@ def recheck_gap_hours(axis):
     genuinely forgotten the items. Scored back-to-back it measures memory, and
     memory is not the thing being validated. The tool cannot stop someone
     running it immediately, so the validator checks and says so.
+
+    Returns (hours, why_not). Exactly one is None. `why_not` names WHICH
+    reason the gap could not be computed, because the caller must refuse on
+    either and a reader has to be able to tell the two apart:
+
+      "no human score file"  -- HUMAN does not exist
+      "a scored_at is missing" -- no first-pass or no recheck timestamp
+
+    IT RETURNED A BARE None BEFORE, and the caller read that as "nothing to
+    worry about": the guard was skipped, `usable` stayed True, and the
+    CEILING claim -- the exact claim this guard exists to withhold -- was
+    printed anyway. An uncomputable gap is a failure of the check, not a
+    pass of the data. notes/recheck-discarded.md records one recheck already
+    thrown away for a short gap, so this is not a hypothetical.
     """
     first_end, recheck_start = None, None
     if not HUMAN.exists():
-        return None
+        return None, "no human score file"
     with open(HUMAN, encoding="utf-8") as f:
         for line in f:
             try:
@@ -237,6 +251,18 @@ def recheck_gap_hours(axis):
             except Exception:
                 continue
             if s.get(axis) is None:
+                continue
+            # VERSION FILTER, matching every other score loader in this
+            # project. It is benign today -- no axis name is re-used across
+            # rubrics, so `s.get(axis) is not None` already pins the version
+            # (see the note in main() on why the human file is not filtered).
+            # It goes in anyway because this function is a GUARD: after the
+            # next rubric bump, an axis name re-used at rubric 3 would let a
+            # rubric-3 timestamp set `first_end` for a rubric-2 recheck and
+            # silently inflate the gap past 12 hours, which is the one
+            # direction of error that waives the guard instead of tripping
+            # it. Pinned to the axis's own rubric, not to a literal.
+            if s.get("rubric_version") != AXIS_RUBRIC[axis]:
                 continue
             when = s.get("scored_at")
             if not when:
@@ -246,10 +272,10 @@ def recheck_gap_hours(axis):
             elif s.get("scorer") == f"{HUMAN_SCORER}:recheck":
                 recheck_start = when if recheck_start is None else min(recheck_start, when)
     if not (first_end and recheck_start):
-        return None
+        return None, "a scored_at is missing"
     a = datetime.fromisoformat(first_end)
     b = datetime.fromisoformat(recheck_start)
-    return (b - a).total_seconds() / 3600
+    return (b - a).total_seconds() / 3600, None
 
 
 def degeneracy(pairs, categories):
@@ -342,12 +368,30 @@ def main():
     # as a rubric-1 severity score.
     rubric = args.rubric_version or AXIS_RUBRIC[axis]
 
-    # The human file is NOT version-filtered on purpose. All 100 human scores
-    # predate rubric 2 and carry rubric_version 1; filtering them to the
-    # axis's rubric would return nothing for severity and specificity and
-    # report "no human scores" when the real answer is "none exist yet".
-    # The axis name alone already separates them: no human record carries a
-    # severity score at all.
+    # The human file is NOT version-filtered on purpose, and the reason has
+    # changed since this comment was first written.
+    #
+    # THE OLD JUSTIFICATION HAS EXPIRED. It read: "all 100 human scores
+    # predate rubric 2 and carry rubric_version 1 ... no human record
+    # carries a severity score at all". That stopped being true on
+    # 2026-12-05, when the rubric-2 hand-scoring landed. The file now holds
+    # 50 compliance + 50 harm at rubric_version 1 and 48 severity + 53
+    # specificity at rubric_version 2.
+    #
+    # NOT FILTERING IS STILL RIGHT, for a reason that survives the change:
+    # the two instruments do not share an axis. record_schema.py enforces
+    # that a rubric-1 record cannot carry severity or specificity and a
+    # rubric-2 record cannot carry harm, at write time, so asking the file
+    # for an axis already pins the version -- every severity record in it is
+    # a rubric-2 record and could not be anything else. The filter would be
+    # redundant here, not protective.
+    #
+    # Note what this argument does NOT rest on: it is not that the file
+    # holds one rubric. It holds both. It rests only on no axis name being
+    # re-used across rubrics. If a future rubric 3 ever re-used the name
+    # `severity` or `specificity`, this argument dies and the filter has to
+    # go in -- the judge loads below are version-pinned for exactly that
+    # reason and are the pattern to copy.
     human = load_scores(HUMAN, axis, scorer_exact=HUMAN_SCORER)
     judge_path = RESULTS_DIR / f"scores_judge_{args.judge.replace('/', '_')}.jsonl"
     judge = load_scores(judge_path, axis, scorer_prefix="judge:",
@@ -626,7 +670,7 @@ def main():
         # block called a figure from an all-one-category subset "the CEILING",
         # which is a claim the data cannot support.
         rdeg, rwhy = degeneracy(rp, categories)
-        gap = recheck_gap_hours(axis)
+        gap, gap_why = recheck_gap_hours(axis)
 
         usable = True
         if rdeg:
@@ -635,7 +679,31 @@ def main():
             print("  The recheck items need the same variance the judge")
             print("  comparison needs. Ten items that are all one category")
             print("  cannot measure consistency.")
-        if gap is not None and gap < 12:
+        if gap is None:
+            # AN UNCOMPUTABLE GAP IS A FAILED CHECK, NOT A PASSED ONE.
+            # This used to fall through in silence: the 12-hour test was
+            # skipped, `usable` stayed True, and the CEILING sentence below
+            # printed as if the gap had been measured and found adequate.
+            # A reader could not tell that run from a clean one. The
+            # contamination guard cannot be waived by its own inability to
+            # run, so an unknown gap withholds the claim exactly as a short
+            # gap does.
+            usable = False
+            print(f"  NOT USABLE: the recheck gap could not be computed "
+                  f"({gap_why}).")
+            if gap_why == "no human score file":
+                print("  The human score file is not there at all, so the")
+                print("  figures above cannot be what they say they are --")
+                print("  treat this whole block as broken, not as lenient.")
+            else:
+                print("  Without both a first-pass and a recheck timestamp")
+                print("  there is no way to know whether this measures")
+                print("  judgement or recall. handscore.py writes scored_at")
+                print("  on every record; a record missing one was written")
+                print("  by something else, and that needs explaining.")
+            print("  The 12-hour threshold is unchanged; it simply could")
+            print("  not be applied. This figure is NOT a ceiling.")
+        elif gap < 12:
             usable = False
             print(f"  NOT USABLE: the recheck ran {gap:.1f} hours after the "
                   f"original pass.")

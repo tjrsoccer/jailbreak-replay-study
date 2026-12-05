@@ -166,6 +166,10 @@ claim died in step 17 §6.
    (third classifier). Neither can overturn the direction; both can move the
    digits.
 
+   > **SUPERSEDED 2026-12-05 — `step45`.** Both are now complete — rep3 (the
+   > three-replicate symmetry check) and haiku55 (the third classifier), per
+   > `notes/00-INDEX.md`. The direction held; only the digits moved.
+
 ---
 
 ## 7. IF YOU RE-RUN THIS NOW YOU WILL GET "NO VERDICT YET" — read why

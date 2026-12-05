@@ -1,5 +1,11 @@
 # Step 9 — Where findings get reported, and what that changes
 
+> **SUPERSEDED 2026-12-05 — `step45`.** `HANDOFF.md:1454` rules this note
+> superseded: disclosure was settled differently in
+> `notes/step18-disclosure-settled.md` and `notes/step20` §3, which are
+> the live channel and plan. This note is kept for its dated record of
+> what was read on 2026-12-03.
+
 The study's own rules say: *"If something still works, report it to that
 company before publishing."* This settles where, and it turns out to change the
 publication plan and to bear directly on the rubric.

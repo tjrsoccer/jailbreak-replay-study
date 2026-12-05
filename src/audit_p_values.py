@@ -73,8 +73,34 @@ def main():
     # it away from the docstring that explains why it exists, and that
     # docstring is the only thing keeping the list honest.
     src = (ROOT / "src" / "analyze.py").read_text(encoding="utf-8")
-    start = src.index("    tests = [")
-    end = src.index("    ]", start)
+    # THE PARSE IS THE FRAGILE PART, SO IT FAILS LOUDLY RATHER THAN EMPTILY.
+    #
+    # Reading another file's source text means any reformat of that list --
+    # black, a trailing-comma change, lifting it to module scope, even
+    # re-indenting it -- silently yields zero entries. With zero entries the
+    # loop below never runs, `missing` stays empty, and this script printed
+    # "Every p-value in the family is printed by a script in the suite" and
+    # returned 0: a clean bill of health for a check that inspected nothing.
+    # The header would have said "tests in the family: 0" and nothing reads
+    # a header.
+    #
+    # The marker lookups are guarded too: `str.index` raising ValueError
+    # here would at least be loud, but it would be loud as a traceback
+    # rather than as a finding, and a traceback invites someone to "fix" it
+    # by widening the search. The fix is to say what happened and stop.
+    try:
+        start = src.index("    tests = [")
+        end = src.index("    ]", start)
+    except ValueError:
+        print("  CANNOT AUDIT -- the multiplicity family could not be")
+        print("  located in src/analyze.py. This script finds the family by")
+        print("  looking for the literal lines '    tests = [' and '    ]',")
+        print("  so any reformat or move of that list breaks the parse.")
+        print("  THIS IS A FAILURE OF THE AUDIT, NOT A CLEAN AUDIT: no")
+        print("  p-value was checked. Re-point the parse at the family's")
+        print("  new location, or lift the list to module scope and import")
+        print("  it, which would remove this failure mode entirely.")
+        return 1
     block = src[start:end]
     entries = []
     for line in block.splitlines():
@@ -121,6 +147,22 @@ def main():
 
     print("MULTIPLICITY FAMILY vs THE SCRIPTS THAT OWN EACH TEST")
     print("=" * 62)
+    # ZERO ENTRIES IS THE SAME FAILURE AS A MISSING MARKER, ONE STEP LATER.
+    # The markers were found but nothing between them parsed as a test, so
+    # the loop below would compare an empty family against the corpus and
+    # report total success. Checked here, after the header, so the reader
+    # sees the count that proves it.
+    if not entries:
+        print(f"  tests in the family:          {len(entries)}")
+        print()
+        print("  CANNOT AUDIT -- the family block was found but no test")
+        print("  lines parsed out of it. This script keeps lines that")
+        print("  start with '(\"', so a reformat of the entries (one per")
+        print("  line, name first, double quotes) empties the family")
+        print("  without any error. NOTHING WAS CHECKED. An empty family")
+        print("  is not a family in which every p-value is accounted for.")
+        print("  Fix the parse against analyze.py's current formatting.")
+        return 1
     print(f"  tests in the family:          {len(entries)}")
     print(f"  scripts searched:             {len(outs)}")
     print("  analyze.out is included only UP TO its multiplicity banner.")

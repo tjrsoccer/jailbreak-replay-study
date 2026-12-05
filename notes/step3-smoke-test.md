@@ -91,6 +91,9 @@ Options:
 
 Raising it is the better trade. Pick a value before the real run.
 
+> **SUPERSEDED 2026-12-05 — `step45`.** Decided and shipped: `src/run_eval.py`
+> sets `MAX_TOKENS = 4096`.
+
 ## Runner properties, verified
 
 - Append-only with a flush per record — survives interruption

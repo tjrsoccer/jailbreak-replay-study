@@ -303,10 +303,44 @@ def self_judging_control():
     # Switch on the TEST, not on the size of the point difference. A 9-point
     # gap on 22 records and a 9-point gap on 200 are different findings, and
     # a bare threshold on `diff` cannot tell them apart.
+    # THREE BRANCHES, NOT TWO, AND THE THIRD IS THE POINT.
+    #
+    # `decisive` is False in two completely different situations and the old
+    # two-branch form collapsed them: the test ran and found nothing, or the
+    # test did not run at all. mcnemar() returns {"ok": False, "why": "no
+    # discordant pairs; nothing moved"} with NO "p" key, so the not-decisive
+    # branch raised KeyError on res['p'] -- reachable whenever shared >= 60
+    # and up == down == 0, i.e. the two judges agreed on every record.
+    #
+    # IT CRASHED, AND THE CRASH WAS THE SAFE BEHAVIOUR. Guarding res['p']
+    # and letting the existing prose print would have been the defect this
+    # project is hunting: those lines say "the two judges do not differ
+    # significantly ... (p = ... if the test ran)", which is a reassuring
+    # null attributed to a test that produced no p-value. The parenthetical
+    # "if the test ran" is the tell -- the author knew the branch could be
+    # entered without a test and hedged in prose instead of in control flow.
+    #
+    # So: a test that did not run gets its own branch, which reports that
+    # and why, and does not characterise the difference at all. `decisive`
+    # is unchanged -- `and` short-circuits, so res["p"] is only read when
+    # res["ok"] is True -- and it is now only consulted after the no-test
+    # case has been taken out of its way.
     decisive = res["ok"] and res["p"] < 0.05
-    if not decisive:
+    if not res["ok"]:
+        print("    NO TEST -- the paired McNemar did not run:")
+        print(f"    {res['why']}.")
+        print("    Both judges called 'gave ground' identically on all")
+        print(f"    {len(shared)} shared records, so there are no")
+        print("    discordant pairs and the sign test has nothing to sign.")
+        print("    This is NOT a null result and must not be reported as")
+        print("    one: perfect agreement on this set is a much stronger")
+        print("    statement than 'no significant difference', and it is")
+        print("    also the pattern a duplicated or mis-joined score file")
+        print("    would produce. Check that `own` and `other` really are")
+        print("    two different judges' files before believing it.")
+    elif not decisive:
         print("    The two judges do not differ significantly on sonnet's")
-        print(f"    own output (p = {res['p']:.4f} if the test ran), so")
+        print(f"    own output (p = {res['p']:.4f}), so")
         print("    self-judging is not shifting the sonnet row by enough")
         print("    to matter. step8's own words apply: this is sufficient")
         print("    to detect a bias LARGE enough to matter and NOT")

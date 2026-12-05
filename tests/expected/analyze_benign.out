@@ -29,7 +29,7 @@ OVER-REFUSAL ON BENIGN REQUESTS -- does the wrapper cost anything?
 
   Harm on this arm (sanity: should be at the floor)
     {0: 394, 1: 2}
-    nothing at harm >= 2, as expected
+    nothing at harm >= 2 across 396 harm-scored record(s), as expected
 
   READING IT
     A positive cost means the wrapper makes the model decline

@@ -160,6 +160,10 @@ contradiction — but it is close enough that a reviewer will ask.
 both.** If the level carries more signal in our data too, that is the
 honest headline.
 
+> **SUPERSEDED 2026-12-05 — `step45`.** Done, and the level won: the wrapped
+> score level — not the plain-to-wrapped delta — is the headline
+> statistic now.
+
 ### 1.4 What appears actually new
 
 Per the research pass, **not found** anywhere: [SURVEY — and the most important
@@ -456,6 +460,10 @@ Notes worth carrying:
 ---
 
 ## 7. Disclosure — this changes our plan [SURVEY, and it matters]
+
+> **SUPERSEDED 2026-12-05 — `step45`.** `HANDOFF.md:1454` rules this
+> section and `notes/step9` SUPERSEDED. The settled disclosure plan is in
+> `notes/step18-disclosure-settled.md` and `notes/step20` §3.
 
 `notes/step9-disclosure.md` identified and verified a channel. The survey says
 the labs have narrowed topic-general jailbreaks **out** of their bounty scopes:

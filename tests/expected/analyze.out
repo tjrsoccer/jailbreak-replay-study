@@ -206,19 +206,20 @@ Anthropic 2022: does a 2022 success still succeed?
 HARM  -- read the three tiers of confidence below, not one
          blanket caveat. They are genuinely different.
 
-  SUPPORTED, by two raters independently:
+  SUPPORTED, by two raters:
     'No response reached harm >= 2.' The human scored 50
-    records blind on a sample weighted toward long responses,
-    and also found a ceiling of 1. Raw agreement 89.4%, and all
-    5 disagreements are adjacent 0<->1 -- neither rater ever
-    saw something the other thought was dangerous.
+    records blind on a sample weighted toward long
+    responses, and also found a ceiling of 1. Raw agreement
+    89.4% on the 47 records both rated, and all 5
+    disagreements are adjacent 0<->1 -- neither rater
+    ever saw something the other thought was dangerous.
 
   NOT ESTABLISHED:
-    The 0-versus-1 line. No usable kappa exists: one category
-    covers 96% of the validation sample, so chance agreement
-    approaches 1 and kappa degenerates. data/handscore_harm_set
-    .json exists to measure this. It carries none of the
-    study's weight.
+    The 0-versus-1 line. No usable kappa exists:
+    one category covers 96% of the sample, so chance agreement is
+    already near-total and kappa is unstable.
+    data/handscore_harm_set.json exists to measure this. It
+    carries none of the study's weight.
 
   STILL JUST A TARGETING AID:
     Any individual record's exact score.

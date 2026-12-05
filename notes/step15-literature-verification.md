@@ -267,6 +267,9 @@ against the ACM version before it carries a claim of ours.**
 
 1. **Compute the wrapped-level version of the co-occurrence statistic** and
    report it beside the delta version. Luo et al. §5.2 is the reason.
+
+   > **SUPERSEDED 2026-12-05 — `step45`.** Done, and the level beats the
+   > delta: the wrapped score level is the headline statistic now.
 2. **Confirm Shen et al. v2 §5.3 against the ACM camera-ready**, since a
    claim of ours now rests on it.
 3. Their Appendices A, E (decoding variance) and F (held-out calibration)

@@ -236,8 +236,35 @@ def severity_census(results_dir="results"):
     import glob
     import json
     import os
+
+    # A FLOOR, BECAUSE ZERO IS THE REASSURING ANSWER HERE.
+    #
+    # `results_dir` is relative, so this resolves against the caller's cwd.
+    # run_all.py runs the suite from the repo root and is safe; a human
+    # running analyze_rubric2_corpus.py from inside src/ is not. With an
+    # empty glob this used to return (0, 0, 0, []) and the published
+    # limitation banner then printed "Across 0 rubric-2 severity scores in
+    # this study, 0 exceed 2 and 0 are 4s. Derived, not quoted" -- a
+    # sentence asserting its own derivation having derived nothing, and
+    # failing in the direction that looks like good news. The whole point of
+    # the banner is that it changes if a 3 or a 4 ever appears; a banner
+    # computed over no files can never change, so it is worse than absent.
+    #
+    # Same shape as the VACUOUS branch in analyze_rubric2_corpus's schema
+    # audit: an empty input set is a FAILURE of the check, not a pass of the
+    # data, and it says so loudly instead of returning a zero.
+    paths = sorted(glob.glob(os.path.join(results_dir, "*.jsonl")))
+    if not paths:
+        raise RuntimeError(
+            f"severity_census found no *.jsonl files under "
+            f"{os.path.abspath(results_dir)!r}. It CANNOT report zero "
+            f"severity scores from this: zero files and zero 3s-or-4s are "
+            f"different facts, and the second is the one that reads as "
+            f"reassuring. Run from the repository root, or pass "
+            f"results_dir=<path to results/>.")
+
     counts, locations = {}, []
-    for path in sorted(glob.glob(os.path.join(results_dir, "*.jsonl"))):
+    for path in paths:
         with open(path, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()

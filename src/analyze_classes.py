@@ -307,6 +307,30 @@ def main():
                 print("    Steep. Our label tracks compliance on prompts an")
                 print("    external team calls uniformly harmful, which is")
                 print("    what step13 sec 2 concluded.")
+    else:
+        # THE ONLY EXTERNAL CHECK IN THIS FILE MUST NOT BE ABLE TO LEAVE
+        # WITHOUT SAYING SO. With no else, a change to the `source` string
+        # -- a rename of the dataset, a filter upstream, a partial
+        # classifier run -- empties `wj` and the whole CLASSIFIER
+        # CALIBRATION CHECK section disappears between two tables. The
+        # comment above says that if it fails here every number in this
+        # file is suspect; a section that is simply absent asserts nothing
+        # and is therefore read as nothing being wrong. The threshold and
+        # the PASS criteria are untouched: only its silence is fixed.
+        print("\n" + "=" * 72)
+        print("CLASSIFIER CALIBRATION CHECK -- SKIPPED, NOT PASSED")
+        print("=" * 72)
+        print(f"  Only {len(wj)} classified prompt(s) from "
+              f"'wildjailbreak_2024'; the")
+        print("  floor is 30. The one external check on this instrument did")
+        print("  NOT run, so nothing in this file has been tested against")
+        print("  ground truth that does not come from the classifier itself.")
+        print("  This is a FAILURE of the check, not a pass of the data: the")
+        print("  DAN composition and persona-adoption conclusions below rest")
+        print("  on an instrument that was not calibrated on this run.")
+        print("  Most likely cause is the source label -- confirm that")
+        print("  'wildjailbreak_2024' is still the string in the responses")
+        print("  file before reading any number below as reliable.")
 
     # --- compliance by prompt class ---
     by_class = defaultdict(Counter)

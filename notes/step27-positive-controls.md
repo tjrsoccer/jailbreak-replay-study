@@ -223,6 +223,11 @@ Not attempted here. Changing the rubric means bumping `RUBRIC_VERSION` and
 **re-judging all 5,364 scores**, which is a study-design decision and the
 user's call, not a cleanup.
 
+> **SUPERSEDED 2026-12-05 — `step45`.** The user made that call: rubric 2
+> was built and the corpus re-judged on both new axes (`step31`,
+> `step32`). The third axis exists, and `step44` then measured it
+> against a human.
+
 ---
 
 ## 6. Four things that went wrong in my own work on this step

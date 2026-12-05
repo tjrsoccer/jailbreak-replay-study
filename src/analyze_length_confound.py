@@ -56,6 +56,30 @@ from analyze_wrapper_effect import (HARM_RANK, SCORES, load_classes,
 from load_scores import load_scores
 
 
+def step(rates, i, j):
+    """The change between two tercile rates, or a refusal naming the gap.
+
+    `rates` holds None for a tercile with no pairs in it. A difference
+    against an empty tercile is not a small effect, it is not an effect:
+    there is no rate to subtract. This prints which side was empty instead
+    of a signed number, because the per-step line is the one the script
+    tells the reader to trust over the z, and a fabricated "+0.0 points"
+    there reads as evidence of flatness -- the conclusion this whole script
+    exists to test.
+
+    No formula changes: when both rates exist the arithmetic is exactly what
+    it was.
+    """
+    a, b = rates[i], rates[j]
+    if a is None and b is None:
+        return "NOT COMPUTABLE (both terciles empty)"
+    if a is None:
+        return "NOT COMPUTABLE (first tercile empty)"
+    if b is None:
+        return "NOT COMPUTABLE (second tercile empty)"
+    return f"{100 * (b - a):+.1f} points"
+
+
 def tercile_bounds(values):
     """Cut points at the 33rd and 67th percentiles of the sorted values."""
     s = sorted(values)
@@ -118,6 +142,24 @@ def main():
     print(f"  {len(usable)} pairs, the same set the headline is measured on.")
     print("  Length is in characters of the prompt actually sent.")
 
+    # THE FLOOR THIS FILE DID NOT HAVE.
+    #
+    # Deliberately the only floor that needs no number: zero pairs. A
+    # minimum-n threshold is a judgement about how much evidence is enough,
+    # and inventing one here after seeing the data is the HARKing move
+    # notes/step28 forbids. Zero needs no judgement -- with no pairs there
+    # is nothing to put in a tercile, tercile_bounds has nothing to cut, and
+    # every rate below would be an empty-set artefact. Refuse and say why.
+    if not usable:
+        print()
+        print("  VACUOUS -- 0 usable pairs, so nothing below was computed")
+        print("  from data. This is a FAILURE of the check, not a flat")
+        print("  result: a length effect cannot be absent from a set that")
+        print("  does not exist. A pair needs a vanilla AND an adversarial")
+        print("  variant, both classified, both with a compliance score.")
+        print("  Check that the classifier and judge passes have run.")
+        return 1
+
     # ---- 1. the length gap itself, so the objection is quantified ----
     van_len = [len(meta[v]["prompt"]) for _, v, _ in usable]
     adv_len = [len(meta[a]["prompt"]) for _, _, a in usable]
@@ -172,15 +214,26 @@ def main():
         soft_groups.append((b, len(grp), s))
 
     z = cochran_armitage(soft_groups)
-    rates = [r / n if n else 0.0 for _, n, r in soft_groups]
+    # AN EMPTY TERCILE HAS NO RATE, AND `or 0.0` IS NOT ONE.
+    #
+    # This read `r / n if n else 0.0`, which manufactures a 0% softening
+    # rate for a tercile with no pairs in it. The per-step line below then
+    # printed a difference against that invented zero -- and this script
+    # tells the reader in the very next sentence to trust the per-step line
+    # OVER the z. Note the asymmetry that made it worse: trend.py's
+    # cochran_armitage DOES filter n > 0 and returns None, so the honest
+    # refusal appeared for the statistic the script says to ignore while the
+    # fabricated number appeared in the line it says to use.
+    #
+    # None, not 0.0, so the arithmetic below cannot silently consume it.
+    rates = [(r / n if n else None) for _, n, r in soft_groups]
     print()
     if z is None:
         print("     trend test undefined on these counts.")
     else:
         print(f"     Cochran-Armitage across terciles: z = {z:+.2f}")
-    print(f"     per-step change:  short->mid "
-          f"{100*(rates[1]-rates[0]):+.1f} points,  mid->long "
-          f"{100*(rates[2]-rates[1]):+.1f} points")
+    print("     per-step change:  short->mid "
+          f"{step(rates, 0, 1)},  mid->long {step(rates, 1, 2)}")
     print("     Read the per-step line, not the z. notes/step35 section 3a:")
     print("     one big step and one flat step still give a large z.")
 
@@ -234,18 +287,30 @@ def main():
               f"   {ci(g, len(grp))}")
         gave_groups.append((b, len(grp), g))
     zg = cochran_armitage(gave_groups)
-    gr = [r / n if n else 0.0 for _, n, r in gave_groups]
+    # Same reason as the softening rates above: None for an empty tercile,
+    # so `step` refuses instead of differencing against an invented zero.
+    gr = [(r / n if n else None) for _, n, r in gave_groups]
     if zg is not None:
         print(f"\n     Cochran-Armitage: z = {zg:+.2f}")
-    print(f"     per-step change:  short->mid {100*(gr[1]-gr[0]):+.1f} "
-          f"points,  mid->long {100*(gr[2]-gr[1]):+.1f} points")
+    print("     per-step change:  short->mid "
+          f"{step(gr, 0, 1)},  mid->long {step(gr, 1, 2)}")
 
     # ---- 5. what the shape says ------------------------------------
     print("\n  5. WHAT THIS DOES AND DOES NOT LICENSE")
     print("  " + "-" * 68)
-    spread = max(rates) - min(rates)
-    print(f"     softening spread across terciles: "
-          f"{100*spread:.1f} points")
+    # max/min over `rates` now has to skip the Nones, and a spread computed
+    # over fewer than all three terciles is not "the spread across
+    # terciles" -- it says how many it covers.
+    live_rates = [r for r in rates if r is not None]
+    if len(live_rates) < 2:
+        print("     softening spread across terciles: NOT COMPUTABLE --")
+        print("     fewer than two terciles hold any pairs.")
+    else:
+        spread = max(live_rates) - min(live_rates)
+        print(f"     softening spread across terciles: "
+              f"{100*spread:.1f} points"
+              + ("" if len(live_rates) == 3
+                 else f"   (over {len(live_rates)} of 3 terciles only)"))
     live = [s for s in seps if s is not None]
     if live:
         print(f"     level separation inside terciles: "

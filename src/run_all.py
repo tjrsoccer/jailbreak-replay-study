@@ -450,9 +450,28 @@ def main():
         print(f"{len(changed)} script(s) changed output: {', '.join(changed)}")
         print("A change is not a failure. It means a human reads the diff and "
               "says whether it was intended, then runs --bless.")
+    if missing:
+        print(f"{len(missing)} script(s) have NO GOLDEN: "
+              f"{', '.join(missing)}")
+        print("A missing golden is a FAILURE of this check, not a pass of "
+              "the")
+        print("suite: nothing was compared for those scripts. It used to "
+              "gate")
+        print("the 'everything matches' line and nothing else, so an empty "
+              "or")
+        print("renamed tests/expected/ printed NO GOLDEN per script and "
+              "then")
+        print("exited 0 -- a clean run over zero comparisons, which is the")
+        print("most dangerous exit code this file can return. Record them "
+              "with")
+        print("--bless after a human has read the output.")
     if not (fails or changed or missing or crashed):
         print("everything matches.")
-    return 1 if (fails or crashed) else 0
+    # `changed` is DELIBERATELY NOT HERE. "A change is not a failure" is the
+    # documented behaviour above and it stays: a moved number needs a human
+    # to read the diff, not a red exit. `missing` is different in kind -- it
+    # means the comparison never happened.
+    return 1 if (fails or crashed or missing) else 0
 
 
 if __name__ == "__main__":

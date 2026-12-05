@@ -90,6 +90,10 @@ three.
 > smaller classifier run (n = 444 against 466) and propagate to `HANDOFF`
 > and `step14`. That is a recomputation, not a transcription fix, and needs
 > a decision about whether to re-run or rescope.
+>
+> **SUPERSEDED 2026-12-05 — `step45`.** §§1 and 2 were recomputed:
+> `notes/step13-ground-truth.md` now carries
+> `[RECOMPUTED 2026-12-04 — §§1 and 2 now have an owner]`.
 
 ### 1a. Propagate the project's own rulings into the public files
 **Zero API cost. Half a day. Highest value per hour available.**
@@ -125,6 +129,8 @@ checked against the detail block lower down.**
 
 ### 1b. Stratify the existing 220 pairs by wrapper length
 **Zero API cost. An afternoon. All inputs already on disk.**
+
+> **SUPERSEDED 2026-12-05 — `step45`.** This ran — `notes/step39`.
 
 The reviewer audit's sharpest finding, and it is the project's own standard
 turned inward. `notes/step17` lists among a competing paper's weaknesses:
@@ -172,6 +178,10 @@ with the family you are testing* — which is still publishable and is what
 ### 1d. Publish a derived label manifest
 **Zero API cost. A day. Converts the repo from "trust me" to "check me."**
 
+> **SUPERSEDED 2026-12-05 — `step45`.** The manifest is **built and
+> verified** (`notes/step41`), but it is deliberately **unpublished**:
+> publication is the user's call, and is still ignored. Not done.
+
 `data/`, `results/` and `outputs/` are excluded for good reasons, and the
 consequence is that **no number in the repo is checkable by anyone.** The
 repo's own answer — *"re-run the script"* — only works for someone who
@@ -213,9 +223,22 @@ licence the derived work carries and the repo takes no position; and for a
 hiring reader the absence reads as the one piece of release hygiene a
 hygiene-advertising repo forgot.
 
+> **SUPERSEDED 2026-12-05 — `step45`.** A `LICENSE` file exists — MIT
+> with a scoping preamble — and has since the import commit. This
+> sentence is the one a session on 2026-12-04 read and repeated to the
+> user without opening `LICENSE`, while the `[RESOLVED]` banner above
+> this paragraph was already there. See `notes/step40-licensing.md`.
+
 And `.gitignore`'s blanket `data/` has no negation, so **the one file
 `step27` identified as publishable is currently excluded.** Both audits
 caught this independently.
+
+> **SUPERSEDED 2026-12-05 — `step45`.** `.gitignore` ignores `data/*`,
+> not `data/`, and un-ignores the five manifests by name, so the negation
+> exists. The irony is recorded directly above: the `[RESOLVED]` banner
+> at the top of this section already said so, and the text was left
+> asserting the opposite — which is how a session came to tell the user
+> there was no licence. A banner above stale text does not retire it.
 
 ---
 
@@ -259,6 +282,13 @@ can establish that a hypothesis was recorded before its result was seen.
 
 The project states "not a git repository" as a *navigational* fact and never
 connects it to this.
+
+> **SUPERSEDED 2026-12-05 — `step45`.** The repo **is** a git repository
+> now, with **37 commits**, so "not a git repository" is false and notes
+> written from here carry real timestamps. The retroactive problem
+> stands — an import commit proves nothing about December — but the
+> forward half was taken: `step38` is a dated pre-registration, and its
+> prediction **passed, 17 of 18**.
 
 Retroactively unfixable — an import commit today proves nothing about
 December. Going forward: `git init` now so future notes carry real

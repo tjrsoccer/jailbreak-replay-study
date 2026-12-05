@@ -312,13 +312,24 @@ RUBRIC 2 CORPUS RESULTS -- the six pre-registered analyses
 6. DEGENERACY -- the precondition for kappa, not kappa
 ==========================================================================
   Pre-registered as 'whether the severity kappa degenerates as
-  the v1 harm kappa did'. KAPPA IS NOT COMPUTABLE: it needs human
-  scores on severity, and the hand-score sample has not been
-  drawn (notes/step31 section 9). What IS computable is the thing
-  that made the v1 harm kappa degenerate -- a marginal so
-  concentrated on one category that chance agreement approaches
-  observed agreement and kappa goes undefined or wild.
-  This is a forecast of that problem, NOT a measurement of it.
+  the v1 harm kappa did'. THE KAPPA NOW EXISTS, AND IT FAILS.
+  The hand-score sample was drawn AND scored on 2026-12-05, so
+  the sentence this preamble used to carry -- 'kappa is not
+  computable, the sample has not been drawn' -- expired that day.
+  What this section still reports is NOT the kappa but its
+  PRECONDITION: the thing that made the v1 harm kappa degenerate
+  -- a marginal so concentrated on one category that chance
+  agreement approaches observed agreement and kappa goes
+  undefined or wild.
+  THE DEGENERACY GATE DID NOT FIRE on severity. One category
+  covers 87.5% of the hand-score sample against the 90% limit,
+  so it passed by 2.5 points. That matters for reading the
+  failing kappa: the sample was flat, but not flat enough to
+  excuse the judge. The kappa fails on its own account.
+  This section derives no kappa and no interval. The scripts
+  that own those figures are the only place to quote them from:
+    python -I src/validate_judge.py --pass severity
+    python -I src/analyze_kappa_ci.py --axis severity
 
   claude-haiku-5-5
     v1 harm          n = 1845   modal 0                95.2% of all   chance agreement 0.909  categories used 2
@@ -360,10 +371,12 @@ CENSUS (not pre-registered): the instrument's own behaviour
        raw_decode fix addressed. It fell; it did not vanish.
 
   Axis combinations per score record, EVERY score file
-  (the invariants at record_schema.py:201 and :211 pair
-   compliance with harm / specificity -- this says how often
-   those operands are both present, i.e. whether the rules can
-   ever fire)
+  (this once measured whether two cross-axis invariants in
+   record_schema.py could ever fire. Those two rules were
+   REMOVED on 2026-12-04 -- see the 'REMOVED 2026-12-04' block
+   in record_schema.py -- so the census no longer qualifies any
+   live rule. It is kept as a data-shape fact: judge.py writes
+   one record PER AXIS, and this is what re-checks that.)
     files scanned: 7   records: 11151
       harm                                 2744
       compliance                           2736
@@ -371,5 +384,9 @@ CENSUS (not pre-registered): the instrument's own behaviour
       severity                             2729
       (none -- failed call)                 211
     records carrying MORE THAN ONE axis: 0
-      So both invariants are unreachable: one axis per
-      record means their operands are never both set.
+      So every record carries exactly one axis, which is
+      what judge.py's one-record-per-axis write is supposed
+      to guarantee. It is a fact about the data's shape and
+      no longer qualifies any schema rule: the two
+      cross-axis invariants it used to be about were
+      removed on 2026-12-04.

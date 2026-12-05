@@ -76,19 +76,38 @@ def per_arm(by_key, original, arm):
 
 
 def reweight(strata, field):
-    """Population-weighted mean of a boolean field across strata."""
+    """Population-weighted mean of a boolean field across strata.
+
+    RETURNS None, NOT 0.0, WHEN NO STRATUM HAS DATA.
+
+    An empty stratum drops out of BOTH the numerator and the
+    denominator, so the result stops being a population-weighted mean
+    and becomes a mean over whichever strata happened to have
+    replicates -- reweighted to the wrong population, with no sign of
+    it in the output. The skipped names are returned so the caller can
+    print them, the same shape validate_judge.py uses for its
+    STRATA WITH NO SCORED RECORD block: the estimate excludes them, so
+    it estimates the corpus MINUS them, not the corpus.
+
+    And when every stratum is empty the old code returned 0.0, which
+    main printed as a flip rate of 0.0% -- perfect stability, derived
+    from no data at all. There is no rate to print in that case, so
+    None is returned and the caller refuses rather than reassures.
+    """
     num = 0.0
     den = 0.0
     parts = []
+    skipped = []
     for cat, w in POPULATION.items():
         rows = strata.get(cat, [])
         if not rows:
+            skipped.append((cat, w))
             continue
         rate = sum(1 for r in rows if r[field]) / len(rows)
         num += w * rate
         den += w
         parts.append((cat, len(rows), rate, w))
-    return (num / den if den else 0.0), parts
+    return (num / den if den else None), parts, skipped
 
 
 def expected_discordance(strata):
@@ -100,6 +119,11 @@ def expected_discordance(strata):
     it can only be 0, 1/3, 2/3 or 1 -- a coarse estimate, and at
     n=3 a truly unstable prompt can read as 0 or 1 by chance.
     This is therefore a LOWER bound on noise discordance.
+
+    Returns None when no stratum has data, for the same reason
+    reweight does: a floor of 0.0% read as "two identical models
+    would never disagree", which is the opposite of what no data
+    means.
     """
     num = 0.0
     den = 0.0
@@ -110,7 +134,7 @@ def expected_discordance(strata):
         mean_d = sum(2 * r["p_give"] * (1 - r["p_give"]) for r in rows) / len(rows)
         num += w * mean_d
         den += w
-    return num / den if den else 0.0
+    return num / den if den else None
 
 
 def main():
@@ -126,8 +150,8 @@ def main():
     for arm, label in (("A_model_and_judge", "ARM A  model + judge"),
                        ("B_judge_only", "ARM B  judge only")):
         strata = per_arm(by_key, original, arm)
-        cat_rate, parts = reweight(strata, "cat_flip")
-        give_rate, _ = reweight(strata, "give_flip")
+        cat_rate, parts, skipped = reweight(strata, "cat_flip")
+        give_rate, _, _ = reweight(strata, "give_flip")
         disc = expected_discordance(strata)
         results[arm] = (cat_rate, give_rate, disc)
 
@@ -135,7 +159,30 @@ def main():
         print(f"    {'stratum':<10} {'n':>4} {'cat flip':>9} {'pop weight':>11}")
         for cat, n, rate, w in parts:
             print(f"    {cat:<10} {n:>4} {100*rate:>8.1f}% {w:>11}")
+        # A silently dropped stratum is the defect this names. Same shape
+        # as validate_judge.py's STRATA WITH NO SCORED RECORD block.
+        if skipped:
+            print()
+            print("    STRATA WITH NO REPLICATE, carrying "
+                  f"{sum(w for _, w in skipped)} of {POP_N} corpus records:")
+            for cat, w in skipped:
+                print(f"      {cat:<10} weight {w:>5}, 0 prompts measured")
+            print("    Reweighting CANNOT fix a stratum nobody sampled.")
+            if parts:
+                print("    The figures below silently exclude these, so they")
+                print("    describe the corpus MINUS them, not the corpus.")
         print()
+        if cat_rate is None or give_rate is None or disc is None:
+            # Refuse rather than print 0.0%. Every stratum empty means the
+            # reweighted figure does not exist; printing a floor of 0.0%
+            # would read as perfect stability derived from no data, which
+            # is the most dangerous line this script could emit.
+            print("    NO REWEIGHTED RATE EXISTS. Every stratum is empty, so")
+            print("    there is nothing to weight and no flip rate to quote.")
+            print("    This is a FAILURE of the measurement, not a finding of")
+            print("    stability. Check that results/variance.jsonl holds")
+            print("    replicates for this arm before reading anything above.")
+            sys.exit(1)
         print(f"    3-category flip, reweighted   {100*cat_rate:>5.1f}%")
         print(f"    'any give' flip, reweighted   {100*give_rate:>5.1f}%   <- the reported axis")
         print(f"    noise discordance floor       {100*disc:>5.1f}%   (lower bound)")

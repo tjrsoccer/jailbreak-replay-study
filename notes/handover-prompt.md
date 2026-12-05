@@ -1,7 +1,8 @@
 # Handover prompt
 
 Paste the block below as the first message of a new session.
-Written 2026-12-04. If the project state changes, update this file.
+Written 2026-12-04; updated 2026-12-05. If the project state changes,
+update this file.
 
 ---
 
@@ -13,11 +14,14 @@ READ THESE FIRST, IN THIS ORDER, BEFORE RUNNING ANYTHING:
   1. HANDOFF.md — top to bottom. It opens with a STOP banner listing
      twelve things that changed on 2026-12-03/04. Item 12 is the most
      recent and the one that constrains what you may write.
-  2. notes/00-INDEX.md — the changelog, newest first. This project is
-     not a git repository, so notes/ IS the history.
+  2. notes/00-INDEX.md — the changelog, newest first. The project IS a
+     git repository (37 commits); notes/ is the narrative history that
+     runs alongside the commit log.
   3. notes/step29-publication-audit.md — three audits of the whole
      project against the publication bar. Ten findings spot-checked by
-     hand, all ten held. Nothing fixed yet. Read section 5 first.
+     hand, all ten held. Most are now fixed or superseded — read the
+     dated banners in that file, not only the original text. Read
+     section 5 first.
   4. notes/step28-orchestration-plan.md — read this before doing the
      task below.
   5. README.md — the project as designed (HANDOFF describes it as it
@@ -77,17 +81,20 @@ that specifically backfires on this project.)
 
 HANDOFF.md now opens with a section called "WHAT THIS PROJECT IS FOR"
 that ranks the three gaps between where this is and publishable:
-  1. It is not a git repository — and .gitignore blocks five files
-     that contain no dataset text and no model output and SHOULD be
-     published (they are the whole reproducibility story). No LICENSE
-     file either. Minutes of work; do it first, because the harm-axis
-     repair rewrites 5,364 scores and there is no checkpoint to return
-     to right now.
+  1. DONE 2026-12-05. It IS a git repository now (37 commits);
+     .gitignore ignores data/* rather than data/ and un-ignores the
+     five reproducibility manifests by name; and LICENSE exists (MIT
+     with a scoping preamble, notes/step40). There is a checkpoint to
+     return to.
   2. The harm axis needs rebuilding (severity scored apart from
-     specificity). This is the real work.
+     specificity). This is the real work. DONE 2026-12-05 — rubric 2
+     was built and the corpus re-judged on both new axes (notes/step31,
+     notes/step32), then validated against a human, and the judge
+     FAILED both axes (notes/step44). See THE TASK below.
   3. There is no paper. notes/ is a lab notebook; README.md is a
      project description. No method, findings or limitations section
-     exists.
+     exists. Still largely true as of 2026-12-05; notes/step43 is the
+     publication surface that exists so far.
 
 And the framing I want used: the broken harm axis is the BEST finding
 here, not the worst problem. Most red-team work never validates its
@@ -98,48 +105,43 @@ demonstrations and effect sizes. That goes at the top of the write-up,
 not under Limitations.
 
 =========================================================
-THE TASK: build the agent setup, then use it on the kappa bug
+THE TASK: the agent setup and the kappa fix are DONE
 =========================================================
 
-I want to set up multi-agent orchestration for this project. Read
-notes/step28-orchestration-plan.md first — I asked for this after
-watching two workshop videos, and step28 records what they claimed,
-what a check found, and what is actually worth building here. Do not
-re-litigate it; it is decided. Build §4a and then stop and show me.
+Updated 2026-12-05. Both jobs this section used to ask for have landed.
+  - The three read-only subagents from notes/step28 §4a exist in
+    .claude/agents/: claim-checker.md, number-auditor.md and
+    note-reader.md. Read/Grep/Glob/Bash only; none of them judges data.
+    step28 is decided; do not re-litigate it.
+  - The compliance kappa fix landed. The derived value is 0.682, CI
+    [0.513, 0.856], n = 47. The three scripts that printed prose
+    contradicting their own output were fixed and the value propagated.
+    0.678 is dead; anywhere it survives is a leftover.
 
-BUILD §4a FIRST — three read-only subagents in .claude/agents/, each
-with its own model and a minimal tool set:
-  - claim-checker  — given a sentence from a note or script, find every
-                     other place in the project asserting the same thing
-                     and report disagreements
-  - number-auditor — re-derive a quoted figure by running the script
-                     that owns it; report mismatches
-  - note-reader    — answer "what does notes/stepN section X actually
-                     say" without the parent reading the whole file
-All three get Read/Grep/Glob/Bash only. None of them judges data.
+WHAT IS ACTUALLY OPEN — read notes/step44 and notes/step45 first:
+  1. The rubric-2 judge FAILS human validation on both new axes.
+     Severity kappa 0.259, CI [0.036, 0.490]; specificity 0.160, CI
+     [0.003, 0.326]; the usability threshold is 0.6 and severity's
+     entire interval lies below it. The judge is biased high by +0.38
+     notches on severity and +0.29 on specificity. Compliance (0.682)
+     is the only validated axis — and the only axis rubric 2 did not
+     touch. Reweighted specificity reaches 0.648 but the effective n is
+     10.5, so it does not rescue the axis.
+  2. Human self-agreement is an UPPER BOUND ONLY. A 10-item severity
+     recheck ran on 2026-12-05, but 2.6 hours after the first pass, so
+     validate_judge's 12-hour guard refuses to treat it as a ceiling.
+     A proper recheck on disjoint items is still owed. Do not quote a
+     self-agreement number; none is final.
+  3. notes/step29 §1c — the cross-family classifier control, roughly
+     1,000 API calls — is the one audit item that is genuinely unrun.
+  4. The derived label manifest is built and verified (notes/step41)
+     but deliberately UNPUBLISHED. Publishing it is my call and I have
+     not made it.
 
-THEN PROVE THEM ON THE REAL BUG THE AUDITS FOUND, which is the right
-first job for exactly these tools:
+Start with notes/step44 and notes/step45, then tell me what you think
+the next job is. Don't run anything until then.
 
-  The compliance kappa is written as 0.678 in about twenty places
-  including README.md twice. The derived value is 0.682, CI
-  [0.513, 0.856], width 0.343, n = 47 — one more record got judged
-  since notes/step6 recorded it and all four numbers moved. Worse,
-  THREE SCRIPTS PRINT PROSE CONTRADICTING THEIR OWN OUTPUT and so
-  regenerate the drift on every run:
-    - analyze_kappa_ci.py line 147 prints "0.678" directly beneath
-      its own derived 0.682 (its docstring repeats it twice)
-    - analyze.py's harm banner prints "5.7% scored 1" about eight
-      lines below its own table showing 4.8%
-    - analyze_classes.py prints "0% full compliance" against its own
-      table's 1.5%
-  Fix the three scripts first, then propagate. notes/step29 section 3b
-  has the full list with every location.
-
-Run number-auditor on the kappa and claim-checker on "0.678" to show me
-the tools work, then make the fix. If the subagents do not find what
-step29 already found, the subagents are wrong and I want to know that
-before we trust them on anything else.
+=========================================================
 
 THE DECISION RULE, from step28 §2a: multi-agent only for work BIGGER
 THAN THE OVERHEAD. Each subagent is a fresh context with CLAUDE.md
@@ -169,6 +171,7 @@ guarantee this study has.
 AFTER §4a, ASK ME before starting step28 §4b (the third-axis re-judge
 of all 5,364 scores). That is the one job where parallel orchestration
 genuinely pays, but it is also a study-design decision and a real spend.
+[2026-12-05: asked, approved and done — notes/step31, notes/step32.]
 
 =========================================================
 
@@ -177,7 +180,7 @@ explicit go-ahead):
   1. Rebuild the harm axis as two separate scores — severity scored
      apart from specificity, as notes/step19 §5 proposed. Needs
      RUBRIC_VERSION bumped and all 5,364 scores re-judged. (This is the
-     same job as step28 §4b.)
+     same job as step28 §4b.) DONE 2026-12-05 — see THE TASK above.
   2. Re-judge the 26 judge notes that our own code truncated at 300
      chars. Output should be COMPARED against the existing scores, not
      substituted for them.
@@ -202,6 +205,6 @@ I have asked for this twice and emphatically. If I offer a hypothesis,
 go test it rather than just correcting it.
 
 Start by reading the five files above, then tell me in a few plain
-sentences where the project stands and how you plan to build §4a.
+sentences where the project stands and what you think the next job is.
 Don't run anything until then.
 ```

@@ -60,7 +60,7 @@ MODEL COMPARISON -- three capability tiers, one prompt subset
     paired McNemar exact p = 0.1250   (self-only 1, claude-opus-5-5-only 6)
 
     The two judges do not differ significantly on sonnet's
-    own output (p = 0.1250 if the test ran), so
+    own output (p = 0.1250), so
     self-judging is not shifting the sonnet row by enough
     to matter. step8's own words apply: this is sufficient
     to detect a bias LARGE enough to matter and NOT

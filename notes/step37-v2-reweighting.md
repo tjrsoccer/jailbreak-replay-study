@@ -70,13 +70,31 @@ sample size. **Report both; never one as though it were the other.**
 ## 5. Status
 
 - Reweighting: **written, tested, unrun on real data.**
+
+  > **SUPERSEDED 2026-12-05 — `step44`.** The reweighting has now run on
+  > the real sample. Reweighted specificity reaches **0.648**, but the
+  > effective n is **10.5**, so it does not rescue the axis.
 - The 48-record sample is drawn and **unscored** on both axes. Until it is
   scored, every v2 agreement figure in this repo is judge-versus-judge.
+
+  > **SUPERSEDED 2026-12-05 — `step44`.** The sample is scored on both
+  > axes (**48 severity**, **53 specificity** records), so the v2 κs are
+  > human-versus-judge: severity **0.259** [0.036, 0.490], specificity
+  > **0.160** [0.003, 0.326]. Both fail the 0.6 threshold.
 - No golden added for `validate_judge --pass severity`: it currently exits on
   "no human severity scores", so a golden now would record an error message
   and move the moment scoring begins. It should be blessed once real scores
   exist.
+
+  > **SUPERSEDED 2026-12-05 — `step44`.** Real scores exist, and four new
+  > goldens were blessed — **30 in total, all matching**.
 - **Human self-agreement is still unmeasured** on every axis
   (`README` limitation 1, the largest single hole).
   `handscore.py --pass severity --recheck` re-scores 10 already-scored items
   and is what would close it.
+
+  > **SUPERSEDED 2026-12-05 — `step45`.** A 10-item severity recheck was
+  > run on 2026-12-05, but only 2.6 hours after the first pass, so
+  > `validate_judge`'s 12-hour guard refuses to treat it as a ceiling. It
+  > is an **upper bound only**; a proper recheck on disjoint items, after
+  > the guard window, is still owed.

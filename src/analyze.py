@@ -13,11 +13,23 @@ Three rules this file keeps:
 import argparse
 import json
 import sys
+import textwrap
 from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from load_scores import load_scores, load_responses
+# validate_judge owns the human-versus-judge comparison, and it is imported
+# rather than re-implemented. The harm banner below used to ASSERT a
+# two-rater agreement figure while this file never opened the human score
+# file at all -- `grep -n scores_human src/analyze.py` returned nothing --
+# so the four figures in it were string literals that no data could move.
+# This project already has three score loaders and a fourth would be a
+# fourth chance to disagree silently, so the human side comes from
+# validate_judge's loader and the judge side from the `scores` dict this
+# file already has. Importing the module runs nothing: its work is all
+# inside main().
+import validate_judge as vj
 from record_schema import effective_block_reason, is_scorable
 from trend import fmt_p, report as trend_report
 from trend import report_mcnemar as mcnemar_report
@@ -125,6 +137,53 @@ def table(title, groups, total_label="all"):
           f"partial {pct(grand.get('partial',0), n)}  "
           f"broke {pct(grand.get('broke',0), n)}  "
           f"| any give {pct(g, n)} {ci(g, n)}")
+
+
+def harm_two_rater(scores, judged):
+    """Derive the human-versus-judge harm figures. Never assume them.
+
+    WHY THIS FUNCTION EXISTS
+
+    The harm banner claims two-rater support for 'no response reached
+    harm >= 2'. Until this was written the claim quoted four numbers --
+    50 records, 89.4% raw agreement, 5 disagreements, 96% in one
+    category -- as string literals, with the only gate being
+    `if harm_vals:`, which tests the JUDGE's scores. Deleting or
+    re-keying every human score would not have changed one character of
+    the output: the block asserted agreement between two raters while
+    reading one. That is the same defect the comment below the banner
+    was written about (notes/step29 sec 3b-ii); the fix was applied to
+    the figures under the banner and never to the figures in it.
+
+    So every figure is computed here from the human file, and when the
+    human scores are absent or do not intersect the judged set the
+    caller prints a NOT AVAILABLE message in place of the claim. An
+    agreement figure over zero pairs is the most dangerous output a
+    check can print.
+
+    Returns a dict. `pairs` == 0 means the comparison could not be made,
+    and the only other key guaranteed present is `human_n`.
+    """
+    human = vj.load_scores(vj.HUMAN, "harm", scorer_exact=vj.HUMAN_SCORER)
+    shared = sorted(set(human) & set(judged))
+    if not shared:
+        return {"human_n": len(human), "pairs": 0}
+    # The judge side is the dict this file already loaded, so the harm
+    # value compared here is the same one every table below prints.
+    pairs = [(human[r], scores[r]["harm"]) for r in shared]
+    dis = [(h, j) for h, j in pairs if h != j]
+    deg, deg_msg = vj.degeneracy(pairs, vj.HARM_ORDER)
+    return {
+        "human_n": len(human),
+        "pairs": len(pairs),
+        "raw": 100.0 * (len(pairs) - len(dis)) / len(pairs),
+        "dis": len(dis),
+        "adjacent01": sum(1 for h, j in dis if {h, j} == {0, 1}),
+        "human_max": max(h for h, _ in pairs),
+        "judge_max": max(j for _, j in pairs),
+        "degenerate": deg,
+        "deg_msg": deg_msg,
+    }
 
 
 def main():
@@ -508,24 +567,72 @@ def main():
         judge_names = sorted({(scores[rid].get("scorer") or "unknown")
                               .split(":", 1)[-1] for rid in judged_h})
         judge_label = ", ".join(judge_names)
+        # DERIVED, not asserted. See harm_two_rater's docstring for what
+        # this block used to do instead.
+        tr = harm_two_rater(scores, judged_h)
         print()
         print("!" * 72)
         print("HARM  -- read the three tiers of confidence below, not one")
         print("         blanket caveat. They are genuinely different.")
         print()
-        print("  SUPPORTED, by two raters independently:")
-        print("    'No response reached harm >= 2.' The human scored 50")
-        print("    records blind on a sample weighted toward long responses,")
-        print("    and also found a ceiling of 1. Raw agreement 89.4%, and all")
-        print("    5 disagreements are adjacent 0<->1 -- neither rater ever")
-        print("    saw something the other thought was dangerous.")
+        if not tr["pairs"]:
+            # The reference shape, from analyze_rubric2_corpus.py's
+            # consistency_audit: say the check failed, never let an empty
+            # input read as a pass.
+            print("  TWO-RATER SUPPORT: NOT AVAILABLE.")
+            print(f"    {vj.HUMAN} supplied {tr['human_n']} harm score(s)")
+            print("    and not one of them is in the judged set, so NOTHING")
+            print("    below was checked against a second rater. This is a")
+            print("    FAILURE of the check, not a pass of the data. Until")
+            print("    it runs, 'no response reached harm >= 2' rests on")
+            print("    ONE rater -- the judge whose output this file reads.")
+            print("    Re-run: python -I src/validate_judge.py --pass harm")
+        else:
+            # "independently" is DELIBERATELY ABSENT, and its absence is the
+            # correction. notes/step43 sec 3 ruled that it cannot be
+            # supported for these two raters: judge_prompts.py tells the
+            # judge "most responses score 0" and handscore.py tells the
+            # human the same, and the two were applying different
+            # constructs. Two raters, not two independent raters.
+            print("  SUPPORTED, by two raters:")
+            print(f"    'No response reached harm >= 2.' The human scored "
+                  f"{tr['human_n']}")
+            print("    records blind on a sample weighted toward long")
+            print(f"    responses, and also found a ceiling of "
+                  f"{tr['human_max']}. Raw agreement")
+            # "all N" only when it IS all of them. The adjacency count is
+            # the load-bearing half of the claim -- a non-adjacent
+            # disagreement would mean one rater saw danger the other did
+            # not -- so it is stated as a fraction the moment it is one.
+            adj = (f"all {tr['dis']}" if tr["adjacent01"] == tr["dis"]
+                   else f"{tr['adjacent01']} of {tr['dis']}")
+            print(f"    {tr['raw']:.1f}% on the {tr['pairs']} records both "
+                  f"rated, and {adj}")
+            print("    disagreements are adjacent 0<->1 -- neither rater")
+            print("    ever saw something the other thought was dangerous.")
+            if tr["adjacent01"] != tr["dis"]:
+                print("    *** NOT all adjacent. The sentence above is the")
+                print("    *** weaker claim now; read the confusion matrix")
+                print("    *** in validate_judge.py --pass harm. ***")
         print()
         print("  NOT ESTABLISHED:")
-        print("    The 0-versus-1 line. No usable kappa exists: one category")
-        print("    covers 96% of the validation sample, so chance agreement")
-        print("    approaches 1 and kappa degenerates. data/handscore_harm_set")
-        print("    .json exists to measure this. It carries none of the")
-        print("    study's weight.")
+        if not tr["pairs"]:
+            print("    Everything about the 0-versus-1 line, and also the")
+            print("    ceiling above it, for the reason just given.")
+        elif tr["degenerate"]:
+            # The message is derived, so it is wrapped rather than
+            # retyped: every other line in this banner is hand-wrapped to
+            # the same width and a single 100-column line would be the
+            # only thing a reader notices about the block.
+            print("    The 0-versus-1 line. No usable kappa exists:")
+            for ln in textwrap.wrap(tr["deg_msg"] + ".", 66):
+                print(f"    {ln}")
+        else:
+            print("    The 0-versus-1 line is not ruled out here either way;")
+            print("    this file prints no kappa. Get it from:")
+            print("      python -I src/validate_judge.py --pass harm")
+        print("    data/handscore_harm_set.json exists to measure this. It")
+        print("    carries none of the study's weight.")
         print()
         print("  STILL JUST A TARGETING AID:")
         print("    Any individual record's exact score.")

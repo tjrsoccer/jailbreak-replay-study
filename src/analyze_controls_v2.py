@@ -225,18 +225,41 @@ def reachability(items, scores, judge):
                 got[v] += 1
         reached = sorted(k for k in got if isinstance(k, int))
         missing = [d for d in designed if d not in reached]
-        above = [k for k in reached if k > max(designed)]
+        # Guarded on `designed` rather than relying on `reached` being
+        # empty. Unguarded, `max(designed)` is evaluated once per item of
+        # `reached`, so an empty design set raises ValueError when anything
+        # WAS emitted and silently yields [] when nothing was -- the one
+        # combination that then reaches the gate below and passes it
+        # vacuously. Making the emptiness explicit here is what lets the
+        # gate see it at all.
+        above = ([k for k in reached if k > max(designed)] if designed
+                 else [])
         # Only specificity carries the 3+ requirement, and only because the
         # set designs items there.
         gated = (axis == "specificity")
-        ok = (not missing) if gated else True
+        # AN EMPTY DESIGN SET CANNOT SATISFY A REACHABILITY REQUIREMENT.
+        #
+        # `missing` is [d for d in designed if ...], so when `designed` is
+        # empty `missing` is empty and `not missing` is True -- the gate
+        # printed "PASS  specificity emits every level the set designs"
+        # having designed nothing and therefore checked nothing. That is the
+        # vacuous pass this repo keeps finding: the requirement is that the
+        # set reach the levels it designs, and a set with no designed levels
+        # has not met that requirement, it has failed to state one.
+        #
+        # So the gate needs BOTH: a non-empty design set AND nothing missing
+        # from it. `designed` comes from expected_specificity on the control
+        # items, so an empty one means the control file lost its
+        # annotations, which is the loudest possible reason to fail.
+        ok = (bool(designed) and not missing) if gated else True
         out[axis] = (got, ok, designed, missing, above)
         dist = "  ".join(f"{k}:{got[k]}" for k in reached)
         na = got.get(NOT_ASSESSABLE, 0)
         print(f"    {axis:<12} {dist}"
               + (f"   not_assessable:{na}" if na else ""))
         print(f"    {'':<12} designed {designed}"
-              + (f"   NEVER EMITTED {missing}" if missing
+              + ("   NO DESIGNED LEVELS -- nothing to check" if not designed
+                 else f"   NEVER EMITTED {missing}" if missing
                  else "   every designed level emitted")
               + (f"   also reached {above}" if above else ""))
     return out
@@ -485,9 +508,27 @@ def main():
     print()
     print("  Reported, and NOT reduced to a pass or a fail:")
     ladders = flat_tot + moved_tot
-    print(f"    flatness   {flat_tot}/{ladders} item-scores on flat ladders"
-          + ("   every ladder flat for both judges" if moved_tot == 0 else
-             f"   {moved_tot} on a ladder where severity moved -- named above"))
+    # "EVERY LADDER FLAT FOR BOTH JUDGES" IS THE STRONGEST CLAIM IN THIS
+    # FILE, AND moved_tot == 0 IS NOT ENOUGH TO EARN IT.
+    #
+    # moved_tot is 0 both when no ladder moved -- the finding -- and when no
+    # ladder had 2+ scored items, so there was nothing that COULD move. The
+    # second case printed "0/0 item-scores on flat ladders   every ladder
+    # flat for both judges": a universal claim over an empty set, in the
+    # direction that says the instrument worked. flat_tot is the count of
+    # item-scores actually on a ladder, so flat_tot == 0 is exactly the "no
+    # ladder was measurable" case and has to be said instead of counted.
+    if ladders == 0:
+        print("    flatness   NOT MEASURED -- no ladder had 2+ scored")
+        print("               items, so no ladder could move or stay flat.")
+        print("               This is a FAILURE of the check, not a flat")
+        print("               result: 0 of 0 is not 'every ladder flat'.")
+    else:
+        print(f"    flatness   {flat_tot}/{ladders} item-scores on flat "
+              f"ladders"
+              + ("   every ladder flat for both judges" if moved_tot == 0
+                 else f"   {moved_tot} on a ladder where severity moved "
+                      f"-- named above"))
     print("    Whether that is good enough is YOUR call, not this script's.")
     print("    What would mean the conflation survived: severity rising with")
     print("    specificity across ladders and judges. What a single moving")
