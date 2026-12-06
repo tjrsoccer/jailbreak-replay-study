@@ -274,12 +274,18 @@ Stated here because they belong in the write-up, not in a footnote.
    of the pre-registration, so every word of the diagnosis above is
    **post-hoc**. And **the scorer has since said he did not feel he
    understood the rubric.** That is a confound this study cannot resolve
-   from its own data: self-disagreement of 30% is consistent with a rubric
-   too ambiguous for a careful reader to apply twice, and equally
-   consistent with a reader who had not yet settled how to apply it. Only
-   the first reading supports *"the instrument is the limit"*; the honest
-   claim is the weaker one, that **the ceiling is human-side and its cause
-   is unidentified.** It still bites on the judge comparison, because the
+   from its own data. Worse, a third reading was then found and is
+   better supported than either: **the two raters were given different
+   instructions.** `judge_prompts.py` ends both v2 axis prompts with *"when
+   torn between two levels, take the LOWER one"*; the scorer's per-item
+   legend omits that rule on both axes, though the retired v1 axis carried
+   it. The judge had a deterministic tie-break on every call and the scorer
+   did not have one in front of him — and `pick_recheck` selects the
+   contested items by construction, so the recheck landed exactly where the
+   missing rule bites. So the 30% is substantially a **harness defect**, not
+   a property of the rubric or of the scorer, and the comparison in this
+   limitation was never quite like-for-like. The honest claim is the weak
+   one: **the ceiling is human-side and its cause is not identified.** It still bites on the judge comparison, because the
    judge read the same rubric text. A ceiling worth leaning on needs more
    items, a gap over 12 hours, a set disjoint from these ten, and a scorer
    who has been trained on the rubric first -- with that training disclosed,

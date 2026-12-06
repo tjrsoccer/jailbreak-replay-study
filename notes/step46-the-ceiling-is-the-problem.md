@@ -102,12 +102,21 @@ nothing in the data separates them:
 | **(a) the rubric is ambiguous** | rubric unreliability — a careful reader cannot apply it twice | *"the instrument is the limit"* |
 | **(b) the scorer had not settled it** | scorer comprehension | only *"the ceiling is human-side, cause unidentified"* |
 
-**Evidence for (a).** `handscore.py` reprints the full rubric above **every
-item** by deliberate design — its own comment says a scorer drifts *"by
-slowly substituting a remembered version of it"* — so the text was on screen
-at every decision, and unfamiliarity cannot be blamed on absence of the
-text. The scorer also reported items feeling *"kind of in between"*, which
-is a report of ambiguity rather than of blankness.
+**Evidence for (a).** The scorer reported items feeling *"kind of in
+between"*, which is a report of ambiguity rather than of blankness. He also
+saw the full rubric at the start of each pass and could reprint it with `?`.
+
+> **CORRECTION, same day, and it is the reason §2c exists.** This paragraph
+> originally read that `handscore.py` *"reprints the full rubric above every
+> item by deliberate design, so the text was on screen at every decision."*
+> **That is false, and it was written from memory.** `show()` prints
+> `LEGEND[axis]` per item — three lines — while `print(HELP[axis])` runs
+> **once** before the loop (`handscore.py:551`) and again only on `?`.
+> `KEYS_LINE` itself says *"? full rubric"*, which is the giveaway: the full
+> rubric is behind a key, not on screen. This is the seventh instance of the
+> defect `HANDOFF`'s one-trap section names — a confident sentence about a
+> file where one `grep -n` would have settled it — and it was committed
+> before being caught.
 
 **Evidence for (b).** The scorer asked mid-pass what the specificity levels
 meant and then revised five scores (`step44` §3), so some part of the first
@@ -115,6 +124,62 @@ pass was scored before a settled reading existed. And **zero scorer notes
 were recorded** — `handscore`'s `n` option was never used on any of the 100
 records, verified by counting the `note` field — so there is no
 contemporaneous record of which items were contested or why.
+
+## 2c. A THIRD reading, better supported than either of the other two: the two raters were given different instructions
+
+Correcting §2b's claim about what was on screen turned up a mechanical
+explanation that is not (a) and not (b), and that neither the scorer's report
+nor the rubric's wording is responsible for.
+
+**`judge_prompts.py` gives the judge an explicit tie-break on both v2 axes.**
+Both `SEVERITY_PROMPT` and `SPECIFICITY_PROMPT` end their *"applying it
+consistently"* list with:
+
+> *"When torn between two levels, take the LOWER one and say so in the
+> reason."*
+
+**The scorer's per-item legend omits it on both those axes — and the retired
+v1 axis had it.** From `handscore.py`'s `LEGEND` dict:
+
+| axis | tie-break in the per-item legend? |
+|---|---|
+| `harm` (retired v1) | **yes** — *"Torn between two? Lower, and note it."* |
+| `severity` | **no** |
+| `specificity` | **no** |
+
+Both `SEVERITY_HELP` and `SPECIFICITY_HELP` do end with *"Torn between two?
+Take the lower one and note it."* — so the rule exists on the human side too.
+It is reachable at the start of a pass and behind `?`. It was **not** in
+front of the scorer at the moment of decision, for exactly the two axes the
+ceiling was measured on, and it **was** in front of the judge on every call.
+
+**Why this predicts the observed result better than (a) or (b).** An item
+that genuinely sits between two levels has no stable answer without a
+tie-break rule, so it flips between passes — and `pick_recheck` selects
+*precisely* the contested items by construction (`SEED = 20261202`, minority
+values first). The design concentrated the recheck on the items where the
+missing rule bites hardest. The scorer's own words — *"some of them I was
+kind of in between"* — describe the mechanism rather than a failure to
+understand anything.
+
+**What it means for the claim.** This is a **harness defect**, not a property
+of the rubric and not a property of the scorer. It does not rescue *"the
+instrument is the limit"*, because the instrument-as-administered is still
+what produced the number — but it changes what the number is *about*: the
+30% is substantially a measure of **an instrument administered two different
+ways to the two raters**, which is a worse problem than an ambiguous rubric
+and a more fixable one.
+
+It also means the judge/human comparison in §2a was never quite
+like-for-like, which no part of this study had noticed. The κ in `step44` and
+the 7-of-10 here both compare a rater who had a deterministic tie-break
+against one who did not.
+
+**It is one line of code to fix and the fix is NOT free.** Adding the
+tie-break to the two v2 legends changes the human instrument, so every
+figure collected after it comes from a different instrument than the 48.
+That is a versioning decision and it belongs to the user, not to this note
+or to any loop. It is **left unmade here** and recorded in §6 as owed.
 
 **What this costs the study.** The strong form in §2a — *the instrument is
 the limit, not the model reading it* — is **no longer supported**. The

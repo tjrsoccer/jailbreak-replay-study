@@ -102,6 +102,7 @@ COMMANDS = [
     # written deliberately, not as a side effect of running tests.
     ("pick_severity_ladder", ["pick_severity_ladder.py", "--dry-run"]),
     ("build_label_manifest", ["build_label_manifest.py", "--dry-run"]),
+    ("pick_ceiling_set", ["pick_ceiling_set.py", "--dry-run"]),
     ("validate_judge_compliance", ["validate_judge.py", "--pass", "compliance"]),
     ("validate_judge_harm", ["validate_judge.py", "--pass", "harm"]),
     # The two v2 axes. Both verdicts are FAILING verdicts; the golden

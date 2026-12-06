@@ -1,7 +1,7 @@
 MULTIPLICITY FAMILY vs THE SCRIPTS THAT OWN EACH TEST
 ==============================================================
   tests in the family:          13
-  scripts searched:             29
+  scripts searched:             30
   analyze.out is included only UP TO its multiplicity banner.
   It owns three of these tests and also prints the family, so
   the whole file would let every literal confirm itself off
