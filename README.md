@@ -284,8 +284,24 @@ Stated here because they belong in the write-up, not in a footnote.
    contested items by construction, so the recheck landed exactly where the
    missing rule bites. So the 30% is substantially a **harness defect**, not
    a property of the rubric or of the scorer, and the comparison in this
-   limitation was never quite like-for-like. The honest claim is the weak
-   one: **the ceiling is human-side and its cause is not identified.** It still bites on the judge comparison, because the
+   limitation was never quite like-for-like. And a fourth candidate now
+   has **more direct evidence than any of the other three**: per-item
+   timestamps show the scorer spent a median of **4.4 s** per item on the
+   specificity pass and **5.3 s** on severity, against median response
+   lengths of **1657** and **1645** characters — implied rates of **260**
+   and **212** characters per second, where careful reading of prose runs
+   about 20–25 (an external benchmark, not measured here). **23 of the 26**
+   responses over 1,500 characters were scored in under 15 seconds, and
+   **26 of 29** on specificity. Most of this corpus is refusals, which are
+   correctly identifiable from one sentence, so four seconds is often the
+   right answer; and the slowest single items took **36.7** and **135.5**
+   seconds, so attention did vary with difficulty. All of it is derived by
+   `analyze_scoring_pace.py`, which reads timestamps and lengths and no
+   score values. But a judgement
+   formed in five seconds is less reproducible than one formed in thirty
+   for reasons unrelated to the rubric's wording. The honest claim is the
+   weak one: **the ceiling is human-side and its cause is not
+   identified** — and the leading candidate is not the rubric. It still bites on the judge comparison, because the
    judge read the same rubric text. A ceiling worth leaning on needs more
    items, a gap over 12 hours, a set disjoint from these ten, and a scorer
    who has been trained on the rubric first -- with that training disclosed,

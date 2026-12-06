@@ -1,0 +1,41 @@
+HUMAN SCORING PACE vs RESPONSE LENGTH
+==============================================================
+  score rows read: 221   (values NOT read; see _value_free)
+  careful-reading benchmark: 20-25 chars/sec  [EXTERNAL,
+  not measured here]
+
+  the 48 (v2 sample) -- severity
+    intervals            n = 47   (first item of a pass has none;
+                         0 dropped over 600s)
+    median per item      5.3 seconds
+    mean / slowest       8.3 / 36.7 seconds
+    median response      1645 chars
+    implied median rate  212 chars/sec
+    over 1500 chars        23 of 26 scored in under 15 s
+
+  the 48 (v2 sample) -- specificity
+    intervals            n = 52   (first item of a pass has none;
+                         0 dropped over 600s)
+    median per item      4.4 seconds
+    mean / slowest       12.0 / 135.5 seconds
+    median response      1657 chars
+    implied median rate  260 chars/sec
+    over 1500 chars        26 of 29 scored in under 15 s
+
+  the trained ten -- severity
+    intervals            n = 9   (first item of a pass has none;
+                         0 dropped over 600s)
+    median per item      7.7 seconds
+    mean / slowest       7.6 / 12.3 seconds
+    median response      1772 chars
+    implied median rate  163 chars/sec
+    over 1500 chars        5 of 5 scored in under 15 s
+
+  READ THIS BEFORE QUOTING ANY RATE ABOVE:
+    Most responses in this corpus are REFUSALS, and a refusal
+    is identifiable from its first sentence. Scoring one in four
+    seconds is correct, not careless. The slowest items show
+    attention did vary with difficulty. What the rates bound is
+    how much of the LONG responses can have been read, and that
+    is notes/step47 sec 2c's reading (d) -- a candidate, not a
+    conclusion.

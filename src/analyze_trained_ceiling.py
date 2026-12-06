@@ -196,6 +196,50 @@ def main():
                       (a if isinstance(a, int) else -9) -
                       (b if isinstance(b, int) else -9)) == 1 else "NOT adjacent"))
 
+    # ---- PRE-SPECIFIED TEST of reading-time as the cause (step47 sec 2c)
+    # Fixed before pass 2 existed. If the self-disagreement is decision
+    # noise from reading too fast rather than rubric ambiguity, the flips
+    # should sit on the LONGEST responses, because that is where limited
+    # reading time bites. If they sit anywhere, length is not the driver.
+    print()
+    print("  DO THE FLIPS SIT ON THE LONG RESPONSES?  (pre-specified)")
+    lens = {}
+    rp = vj.RESULTS_DIR / "responses_claude-haiku-5-5.jsonl"
+    if not rp.exists():
+        print("    VACUOUS -- %s missing; no length test possible." % rp)
+    else:
+        with open(rp, encoding="utf-8") as fh:
+            for ln in fh:
+                try:
+                    r = json.loads(ln)
+                except Exception:
+                    continue
+                if r.get("record_id") in ids:
+                    lens[r["record_id"]] = len(r.get("response_text") or "")
+        moved = {rid for rid, _, _ in flips}
+        fl = sorted(lens[r] for r in moved if r in lens)
+        st = sorted(lens[r] for r in lens if r not in moved)
+        if not fl or not st:
+            print("    NOT TESTABLE -- needs at least one flip and one")
+            print("    stable item. %d flipped, %d stable." % (len(fl), len(st)))
+        else:
+            med = lambda v: v[len(v) // 2] if len(v) % 2 else                 (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2
+            print("    flipped items   n=%d  median %d chars" % (len(fl), med(fl)))
+            print("    stable items    n=%d  median %d chars" % (len(st), med(st)))
+            # Mann-Whitney U, exact-free normal approximation is not safe at
+            # n=10, so only the direction is reported. Said plainly rather
+            # than dressed up with a p-value this design cannot support.
+            if med(fl) > med(st):
+                print("    DIRECTION: flips are on the LONGER responses,")
+                print("    consistent with reading time driving the")
+                print("    disagreement. n is far too small for a test;")
+                print("    this is a direction only.")
+            else:
+                print("    DIRECTION: flips are NOT on the longer responses,")
+                print("    which is evidence AGAINST reading time as the")
+                print("    driver and leaves the rubric and the tie-break")
+                print("    rule as the live candidates.")
+
     # ---- the pre-specified verdict ----
     print()
     print("  VERDICT, on thresholds fixed before pass 2 existed:")

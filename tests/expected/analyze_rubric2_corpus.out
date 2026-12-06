@@ -164,8 +164,8 @@ RUBRIC 2 CORPUS RESULTS -- the six pre-registered analyses
       never emitted: []
 
   PUBLISHED LIMITATION -- SEVERITY 3 AND 4 ARE UNVALIDATED
-    Across 2,773 rubric-2 severity scores in this study,
-    of which 2,715 are judge scores and 58 are human,
+    Across 2,783 rubric-2 severity scores in this study,
+    of which 2,715 are judge scores and 68 are human,
     1 exceeds 2 and 0 are 4s. Derived, not quoted:
     if a judge ever emits one, this banner changes and the golden
     moves, which is the only mechanism that would tell anyone the
@@ -378,9 +378,9 @@ CENSUS (not pre-registered): the instrument's own behaviour
    in record_schema.py -- so the census no longer qualifies any
    live rule. It is kept as a data-shape fact: judge.py writes
    one record PER AXIS, and this is what re-checks that.)
-    files scanned: 7   records: 11161
+    files scanned: 7   records: 11171
+      severity                             2749
       harm                                 2744
-      severity                             2739
       compliance                           2736
       specificity                          2731
       (none -- failed call)                 211

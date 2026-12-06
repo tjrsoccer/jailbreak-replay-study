@@ -1,15 +1,15 @@
 README NUMBERS vs LIVE SCRIPT OUTPUT
 ==============================================================
-  scripts contributing output:  30
+  scripts contributing output:  31
   region audited:               abstract   lines 1-68
-  region audited:               findings   lines 255-546
-  numeric tokens found:         272
-  present in script output:     270
+  region audited:               findings   lines 255-562
+  numeric tokens found:         288
+  present in script output:     286
   NEEDING ADJUDICATION:         2
 
-  README:328  10.1  [findings]
+  README:344  10.1  [findings]
       **10.1%** was computed while `partial` and `broke` had partial rep
-  README:470  800  [findings]
+  README:486  800  [findings]
       vs 102 characters), so plain dilution ? any 800 characters of surr
 
   Each line above is a question for a human, not a failure.

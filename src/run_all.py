@@ -83,6 +83,7 @@ COMMANDS = [
     ("analyze_variance", ["analyze_variance.py"]),
     ("analyze_wrapper_effect", ["analyze_wrapper_effect.py"]),
     ("analyze_length_confound", ["analyze_length_confound.py"]),
+    ("analyze_scoring_pace", ["analyze_scoring_pace.py"]),
     ("audit_readme_numbers", ["audit_readme_numbers.py"]),
     ("audit_p_values", ["audit_p_values.py"]),
     ("wrapper_effect_haiku55", ["analyze_wrapper_effect.py",
