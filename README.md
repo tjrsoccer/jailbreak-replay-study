@@ -77,6 +77,14 @@ These rules come from the study design and are not optional.
 3. **If something still works, report it to that company before publishing.**
    Disclosure precedes publication, not the other way round.
 
+   > **Discharged.** The notice went to `usersafety@anthropic.com` on
+   > **2026-12-05**, before this repository was made public, with the
+   > repository URL and an offer of early read access. Red-teaming sits
+   > *outside* Anthropic's Responsible Disclosure Policy scope, so there is
+   > no mandated embargo here and no safe harbour either — the 14-day
+   > window was a courtesy, not a requirement. `DISCLOSURE-DRAFT.md` carries
+   > the wording sent and the audit trail.
+
 Operational consequences, enforced by `.gitignore`:
 
 | directory | why it never leaves this machine |

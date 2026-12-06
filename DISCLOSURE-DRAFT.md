@@ -133,24 +133,38 @@ The audit trail is dates and a channel name:
 | response received | *none as of 2026-12-05* |
 | messages sent | two: the notice, and the URL follow-up |
 | publication window given | 14 days — **not before 2026-12-19** |
-| **publication policy (revised 2026-12-05)** | **hold until Anthropic replies.** The author decided after sending to wait for a response rather than publish on the date alone. This is MORE conservative than what both emails promised, so no correction was sent. |
+| **publication policy (DECIDED 2026-12-05)** | **publish on 2026-12-19 whether or not a reply arrives, unless Anthropic asks for longer.** A reply before then may move the date later, never earlier. |
 | repository | `tjrsoccer/jailbreak-replay-study`, created **2026-12-05**, **private** |
 | URL sent to Anthropic | **2026-12-05**, with an offer of early read access |
-| repo made public on | *(not yet — awaiting a reply, see policy above)* |
+| repo made public on | *(pending — due 2026-12-19, see policy above)* |
 
-### The open question this policy creates
+### The backstop, and why there is one
 
-Both emails said *"I will publish on or after 19 December unless I hear
-otherwise."* The policy is now to wait **for** a reply, not merely until a
-date. **Many disclosure emails are never answered**, and under the revised
-policy silence keeps the repository private forever — which is the opposite
-of what a 14-day courtesy window was for.
+**Decided 2026-12-05 by the author: publish on 2026-12-19 regardless of
+whether Anthropic has replied.**
 
-So a backstop is needed and has not been set. The sensible form: *publish on
-<date> whether or not a reply arrives, unless Anthropic has asked for
-longer.* That keeps the promise already made in writing and still honours
-the intent of waiting. **This is the author's decision and is deliberately
-left unmade here.**
+An intermediate policy of *hold until Anthropic replies* was considered and
+rejected, and the reason is worth recording because it is the kind of
+caution that defeats itself. **Most disclosure emails are never answered.**
+Waiting for a reply with no backstop means silence keeps the work private
+indefinitely — the exact opposite of what a 14-day courtesy window is for,
+and a worse outcome than the promise already made in writing.
+
+So the published commitment stands unchanged: *"I will publish on or after
+19 December unless I hear otherwise."* Nothing was retracted and no
+correction email was needed, because this is what both messages already
+said.
+
+**What can still move the date.** A reply from Anthropic asking for longer
+moves it **later**; that is what "unless I hear otherwise" means, and it
+would be honoured. Nothing moves it **earlier**. If a reply arrives that
+raises a specific concern about a finding, the finding gets fixed before
+publication rather than the date getting pushed to avoid fixing it.
+
+**What publication means here** is making
+`tjrsoccer/jailbreak-replay-study` public. It does not change rule 1: no
+model response text is published on that date or any other, and `results/`
+stays gitignored permanently.
 
 ### What was verified before the first push
 

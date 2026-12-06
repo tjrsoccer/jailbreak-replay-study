@@ -1510,7 +1510,24 @@ treat `[SURVEY]` as leads.
    the arXiv version, not the proceedings. But see the narrowing above:
    this makes us first past *Shen et al.*, not first in the field.
    → `notes/step20-three-verifications.md` §2
-2. **Disclosure — SETTLED 2026-12-04. No embargo, no NDA, on all three.**
+2. **Disclosure — SETTLED 2026-12-04, and SENT 2026-12-05. Rule 3 is
+   discharged. No embargo, no NDA, on all three.**
+
+   > **STANDING ORDER, added 2026-12-05.** The notice went to
+   > `usersafety@anthropic.com` on **2026-12-05**, followed by a second
+   > message carrying the repository URL. **No reply as of 2026-12-05.**
+   > The repository `tjrsoccer/jailbreak-replay-study` exists and is
+   > **private**.
+   >
+   > **It goes public on 2026-12-19 whether or not a reply has arrived.**
+   > That is the author's decision and it matches what both emails
+   > promised. A reply asking for longer moves the date later; nothing
+   > moves it earlier. A reply raising a concern about a finding means
+   > **fix the finding**, not postpone the date.
+   >
+   > Do not treat silence as a reason to keep holding. Audit trail,
+   > wording and the reasoning behind the backstop: `DISCLOSURE-DRAFT.md`.
+
    The worry above was real but misplaced: **the NDA belongs to a bounty we
    need not enter.** Verified against five live policy pages, plus OpenAI's
    directly:
