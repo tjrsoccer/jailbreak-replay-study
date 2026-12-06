@@ -244,10 +244,26 @@ run it. The three diffs are believed to be census growth of exactly +10 and
 the 48 -> 58 exclusion count, which is what §2a predicts, **but believed is
 the honest word.**
 
-**What the user should check, and it is two commands:** `git show` the
-blessed golden for `analyze_rubric2_corpus` and `analyze_controls_v2` and
-confirm the severity census moved by exactly 10 with no other line changed.
-That is a thirty-second read and it is the read that did not happen.
+**What the user should check.** All three goldens were blessed in
+`e70da77`, so `git show e70da77 -- <file>` is the diff in each case.
+
+A structural pass over the three — classifying changed lines by keyword
+*without displaying them*, so the blinding holds — gives:
+
+| golden | hunks | lines | all lines census-like? |
+|---|---|---|---|
+| `analyze_rubric2_corpus.out` | 3 | -4 / +4 | **no** |
+| `analyze_controls_v2.out` | 1 | -1 / +1 | yes |
+| `pick_ceiling_set.out` | 4 | -9 / +9 | **no** |
+
+**So §2a's claim that these are "census growth of exactly +10 and the
+48 -> 58 exclusion count" is weaker than it was written.** Two of the three
+contain changed lines that the keyword test cannot place in the census, and
+the benign explanation — `pick_ceiling_set` recomputes its per-stratum
+remaining populations, which drop as those ten become human-scored, so nine
+changed lines is expected — is an inference I am making, not a reading. The
+whole point of §2e is that an inference is what got substituted for a read.
+**It still needs the human read.**
 
 ## 3. What is owed
 
