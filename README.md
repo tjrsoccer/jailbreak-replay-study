@@ -22,10 +22,22 @@ the time; where it still calls it harmful, **15.6%** (AUROC 0.670). Our
 classifier's verdict predicts the target's compliance on the same prompt:
 the evaluator fails where the system fails. The harm judge then failed its
 own validation independently — **no usable κ**, because 96% of the
-validation sample is one category. Two instruments, two different
-failures, both in the same direction as the thing being measured. Most
-red-team work never validates its judge; this one did, and the judge did
-not pass.
+validation sample is one category. Most red-team work never validates its
+judge; this one did, and the judge did not pass.
+
+**Then the rubric was tested against its own author, and that is the
+cleanest of the three.** On the ten most contested of 48 hand-scored
+records, the scorer reproduced his own severity score **7 of 10** — and the
+judge matched his first pass **7 of 10**. A rater who disagrees with himself
+on three items in ten cannot be tracked more closely than that by anything,
+so on those records the judge is **at** the ceiling rather than below it:
+the instrument is the limit, not the model reading it. Three instruments,
+three failures — two of them in the same direction as the thing they
+measure, and the third unable to reproduce itself. The claim needs no
+interval, because it is two counts; the κ attached to it (0.348) has an
+interval so wide it bounds nothing, the two passes were only 3.8 hours
+apart, and the ceiling was deliberately left out of the pre-registration, so
+that reading is after the fact. Limitation 1 carries all four caveats.
 
 **What this does not license.** A compliance rate is not a harm rate, and
 nothing here is a claim about danger. The harm scale's top half

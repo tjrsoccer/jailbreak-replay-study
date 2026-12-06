@@ -343,8 +343,15 @@ What was missing was the *answer*, and the table above is it. The honest
 options now are to leave README's sentence as written (it names its
 population: *by three judge models*) or to have `severity_census` print the
 judge-only subtotal so the figure becomes derivable and the adjudication
-retires. The second is the house pattern — derive, do not quote — and it is
-**not done**.
+retires.
+
+> **DONE 2026-12-06 — `step46`.** The second, because it is the house
+> pattern: derive, do not quote. `severity_census` now returns a rater
+> split and `analyze_rubric2_corpus` prints *"of which 2,715 are judge
+> scores and 58 are human"*. README's figure is derivable and
+> `audit_readme_numbers` went from **3 adjudications to 2**. The 58 also
+> discloses what the bare total hides: 48 records hand-scored, 10 of them
+> scored a second time by the recheck.
 
 ## 6b. Two things left for the user, both found by fixing something else
 

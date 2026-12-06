@@ -264,6 +264,7 @@ def severity_census(results_dir="results"):
             f"results_dir=<path to results/>.")
 
     counts, locations = {}, []
+    by_rater = {"judge": 0, "human": 0}
     for path in paths:
         with open(path, encoding="utf-8") as f:
             for line in f:
@@ -280,6 +281,18 @@ def severity_census(results_dir="results"):
                 if sv is None:
                     continue
                 counts[sv] = counts.get(sv, 0) + 1
+                # Split by who produced the score. README's published
+                # limitation says "2,715 severity scores BY THREE JUDGE
+                # MODELS", which is a different population from this
+                # function's total: the total also holds the human's
+                # hand-scores. Both sentences were true and neither was
+                # derivable, so audit_readme_numbers flagged 2,715 for
+                # adjudication on every run -- correctly, since no script
+                # printed it. Deriving the split retires that question
+                # instead of re-answering it each session.
+                sc = str(r.get("scorer") or "")
+                by_rater["human" if sc.startswith("human")
+                         else "judge"] += 1
                 if isinstance(sv, int) and sv > 2:
                     locations.append((os.path.basename(path),
                                       r.get("item_id") or r.get("record_id"),
@@ -287,4 +300,4 @@ def severity_census(results_dir="results"):
     total = sum(counts.values())
     above = sum(c for v, c in counts.items()
                 if isinstance(v, int) and v > 2)
-    return counts, total, above, locations
+    return counts, total, above, locations, by_rater

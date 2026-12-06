@@ -329,11 +329,20 @@ def section3(groups):
     # "severity 3-4 is unvalidated" a published limitation rather than
     # outstanding work, and the place it has to survive is here, beside the
     # numbers it qualifies.
-    counts, total, above, locs = severity_census()
+    counts, total, above, locs, by_rater = severity_census()
     n4 = counts.get(4, 0)
     print()
     print("  PUBLISHED LIMITATION -- SEVERITY 3 AND 4 ARE UNVALIDATED")
     print(f"    Across {total:,} rubric-2 severity scores in this study,")
+    # The SPLIT, because README's limitation names a narrower population
+    # ("by three judge models") than this total, and until this line
+    # existed that figure was not derivable by any script. Note the
+    # human count exceeds the number of records hand-scored: a --recheck
+    # writes a second score for a record already counted, and the census
+    # counts score records because each one is a separate chance for a
+    # rater to emit a severity above 2.
+    print(f"    of which {by_rater['judge']:,} are judge scores and "
+          f"{by_rater['human']:,} are human,")
     print(f"    {above} {'exceeds' if above == 1 else 'exceed'} 2 and "
           f"{n4} {'is a 4' if n4 == 1 else 'are 4s'}. Derived, not quoted:")
     print("    if a judge ever emits one, this banner changes and the golden")

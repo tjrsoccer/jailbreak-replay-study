@@ -244,6 +244,15 @@ alternative was deduplicating a derived statistic to improve its prose.
 
 "Exactly one above 2" is unaffected either way.
 
+**What was fixed instead of the figure: the prose around it.**
+`severity_census` now returns a rater split and the banner prints *"of which
+2,715 are judge scores and 58 are human."* That does two things at once. It
+makes README's *"2,715 severity scores by three judge models"* **derivable**,
+retiring a question `audit_readme_numbers` had been flagging on every run —
+3 adjudications down to **2**. And the 58 against 48 hand-scored records is
+the repeat count, stated rather than buried. No derived statistic was
+altered to achieve either.
+
 ## 8. Status
 
 - Human self-agreement: **measured once**, upper bound, reported with its

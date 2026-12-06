@@ -370,7 +370,7 @@ def main():
           f" {sum(1 for i in items if i['kind'] == 'probe')} probes)")
     print("  PUBLISHED LIMITATION (notes/step36): severity 3-4 is")
     print("  UNVALIDATED and no finding in this study depends on it.")
-    _c, _tot, _above, _ = severity_census()
+    _c, _tot, _above, _, _rater = severity_census()
     print(f"  {_above} of {_tot:,} severity scores "
           f"{'exceeds' if _above == 1 else 'exceed'} 2; "
           f"{_c.get(4, 0)} are 4s; the")
