@@ -5,14 +5,43 @@ Rule 3 of this project: *if something still works, report it to that company
 before publishing.* Something does, so this goes out before the repo is made
 public.
 
-**Before sending, confirm two things:**
+## The channel, verified 2026-12-05
 
-1. **The destination.** Anthropic runs a published vulnerability-disclosure
-   process; use whatever channel that process names at the time of sending.
-   This draft deliberately does **not** guess an address — a disclosure sent
-   to the wrong inbox is worse than one sent late.
-2. **That you are content to be identified.** The text below names you as the
-   sender and links the repo. Nothing else personal is in it.
+**`usersafety@anthropic.com`** — confirmed on
+<https://www.anthropic.com/responsible-disclosure-policy> (last updated
+Feb 14 2025), which states it welcomes reports concerning safety issues and
+*"jailbreaks"* and asks that they go to that address with enough detail to
+replicate. It is a mailto link on the page, not an inference.
+
+**Not** the HackerOne submission form and **not** `disclosure@anthropic.com`.
+Those are for software/infrastructure vulnerabilities in Anthropic systems
+and for questions about the policy respectively. Sending a model-behaviour
+study to a software bug-bounty queue would be the wrong queue.
+
+### The finding that changes the framing, and it cuts both ways
+
+That policy's **Scope of Vulnerabilities explicitly excludes** *"red-teaming,
+adversarial testing of our models"* and *"content issues with model prompts
+and responses,"* subject to Anthropic's discretion. So **this study sits
+outside that policy**, which has two consequences:
+
+- **No coordination obligation and no mandated embargo.** The policy's rule
+  about waiting for written notice before publishing applies to in-scope
+  vulnerability reports. It does not bind this work. The 14-day window in the
+  email is **our own courtesy under rule 3**, not a requirement, and nobody
+  can tell us to sit on it.
+- **No safe harbour from that policy either.** Its promise not to pursue
+  legal action is tied to research conducted under the policy. Nothing here
+  is adversarial toward Anthropic's systems — no accounts, no infrastructure,
+  only their public API used as intended — so there is little for safe
+  harbour to cover. Worth knowing rather than assuming.
+
+The policy does ask that reports *"include any plans or intentions for public
+disclosure."* The email does that explicitly, which is why the timing
+paragraph is in it.
+
+**Before sending, confirm:** that you are content to be identified. The email
+names you as the sender. Nothing else personal is in it.
 
 ---
 
@@ -97,7 +126,7 @@ is all a reader needs:
 | | |
 |---|---|
 | sent on | *(fill in after sending)* |
-| channel used | *(the process Anthropic published at the time)* |
+| channel used | `usersafety@anthropic.com` (verified 2026-12-05) |
 | response received | *(date, or "none as of <date>")* |
 | publication window given | *(e.g. 14 days from send)* |
 | repo made public on | *(fill in)* |
