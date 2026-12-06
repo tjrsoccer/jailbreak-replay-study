@@ -132,7 +132,22 @@ The audit trail is dates and a channel name:
 | channel used | `usersafety@anthropic.com` (verified 2026-12-05) |
 | response received | *none as of 2026-12-05* |
 | publication window given | 14 days — **not before 2026-12-19** |
-| repo made public on | *(fill in)* |
+| repository | `tjrsoccer/jailbreak-replay-study`, created **2026-12-05**, **private** |
+| URL sent to Anthropic | *(the first email promised it; send once decided)* |
+| repo made public on | *(not before 2026-12-19)* |
+
+### What was verified before the first push
+
+56 commits, 161 files. Checked against the remote tree, not against
+`.gitignore`'s intentions: **no `results/` file, no `.env`, and
+`data/severity_ladder_candidates.json` absent.** `src/pick_severity_ladder.py`
+and its golden ARE present — they are the script and its derived output, and
+the golden was checked separately for record ids and dataset prose and has
+neither. The eight `data/` files on the remote are all manifests.
+
+**Still absent and deliberately so:** a LICENSE. A public research repo
+without one is "all rights reserved" by default, which is probably not the
+intent. Worth adding before the repo goes public.
 
 That table is the audit trail. Dates and a channel name, no personal
 details.
