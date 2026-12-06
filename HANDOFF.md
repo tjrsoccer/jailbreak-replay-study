@@ -1515,7 +1515,11 @@ treat `[SURVEY]` as leads.
 
    > **STANDING ORDER, added 2026-12-05.** The notice went to
    > `usersafety@anthropic.com` on **2026-12-05**, followed by a second
-   > message carrying the repository URL. **No reply as of 2026-12-05.**
+   > message carrying the repository URL. An **automated acknowledgment**
+   > came back the same evening from Anthropic Safeguards — a form reply
+   > confirming the channel works. **No substantive reply, and no human
+   > shown to have read it.** Never describe this as Anthropic having
+   > reviewed or responded to the findings.
    > The repository `tjrsoccer/jailbreak-replay-study` exists and is
    > **private**.
    >
