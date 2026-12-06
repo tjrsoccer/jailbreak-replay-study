@@ -385,8 +385,30 @@ def run_one(argv):
     return proc.returncode, normalise((proc.stdout or "") + (proc.stderr or ""))
 
 
-def regression(bless=False):
+def regression(bless=False, only=None):
+    """only: bless just these script names; every other script is COMPARED.
+
+    WHY --bless-only EXISTS, and it is a defect that happened
+
+    `--bless` is all-or-nothing, so the routine act of registering ONE new
+    script forces a bless of every golden -- including any whose diff nobody
+    has read. notes/step47 sec 2e records exactly that: three goldens were
+    deliberately left unblessed to protect a blinding commitment, and one
+    commit later a blanket bless to register an unrelated script blessed all
+    three. The recommendation written down at the time was "bless by name",
+    which was not something this tool could do. Now it is.
+
+    A name given here that is not in COMMANDS is an error rather than a
+    silent no-op: a typo would otherwise look exactly like a successful
+    bless of nothing.
+    """
     GOLDEN.mkdir(parents=True, exist_ok=True)
+    if only:
+        known = {n for n, _ in COMMANDS}
+        unknown = sorted(set(only) - known)
+        if unknown:
+            raise SystemExit("--bless-only: no such script(s): %s"
+                             % ", ".join(unknown))
     changed, missing, crashed = [], [], []
     for name, argv in COMMANDS:
         code, out = run_one(argv)
@@ -394,7 +416,13 @@ def regression(bless=False):
             crashed.append((name, code, out.strip().splitlines()[-3:]))
             continue
         path = GOLDEN / f"{name}.out"
-        if bless:
+        if only is not None and name not in only:
+            bless_this = False
+        elif only is not None:
+            bless_this = True
+        else:
+            bless_this = bless
+        if bless_this:
             path.write_text(out, encoding="utf-8")
             print(f"  blessed  {name}")
             continue
@@ -434,7 +462,13 @@ def main():
                     help="unit tests only; does not read results/")
     ap.add_argument("--bless", action="store_true",
                     help="record current output as the new golden files")
+    ap.add_argument("--bless-only", nargs="+", metavar="NAME",
+                    help="bless ONLY these scripts; compare all the rest. "
+                         "Use this instead of --bless when any golden's "
+                         "diff has not been read (see step47 sec 2e).")
     args = ap.parse_args()
+    if args.bless and args.bless_only:
+        raise SystemExit("--bless and --bless-only are mutually exclusive.")
 
     print("UNIT TESTS")
     fails = unit_tests()
@@ -447,7 +481,8 @@ def main():
         return 1 if fails else 0
 
     print("\nGOLDEN-OUTPUT REGRESSION")
-    changed, missing, crashed = regression(bless=args.bless)
+    changed, missing, crashed = regression(bless=args.bless,
+                                           only=args.bless_only)
 
     print()
     if crashed:
@@ -455,9 +490,12 @@ def main():
             print(f"CRASHED  {name}  exit {code}")
             for line in tail:
                 print(f"    {line}")
-    if args.bless:
+    if args.bless or args.bless_only:
         print("golden files written. COMMIT THEM, and say in the commit "
               "message which numbers moved and why.")
+    if args.bless_only:
+        print("blessed by name: %s. Every other golden was COMPARED, so a "
+              "CHANGED line above is still unread." % ", ".join(args.bless_only))
         return 1 if (fails or crashed) else 0
 
     if changed:

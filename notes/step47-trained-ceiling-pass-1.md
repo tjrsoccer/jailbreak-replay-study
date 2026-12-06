@@ -271,8 +271,36 @@ whole point of §2e is that an inference is what got substituted for a read.
 > inference, and not by the suite going green, which it had already done
 > while the diffs were unread. The general hazard of §2e stands: a blanket
 > `--bless` to register an unrelated script will defeat the read-the-diff
-> rule again, and the next session should bless by name when a blinding
-> commitment is outstanding.
+> rule again. **The recommendation was "bless by name", which this tool
+> could not do — so it was added rather than left as advice:**
+> `run_all.py --bless-only NAME [NAME...]` blesses those scripts and
+> COMPARES every other, is mutually exclusive with `--bless`, and errors on
+> an unknown name rather than silently blessing nothing. Advice that depends
+> on a capability nobody has is not a fix.
+
+## 2f. The selector would have overwritten its own set, one note after the same defect was recorded elsewhere
+
+`pick_ceiling_set.py` excludes every id carrying a human severity score. The
+moment its own ten were scored, re-running it excluded them, drew ten
+**different** records and overwrote the file — orphaning every score
+collected against it. Confirmed before fixing: all 10 stored ids were in the
+exclusion pool, so the redraw would have been total.
+
+`notes/step45` §6b records exactly this for `pick_v2_sample.py`, which now
+disagrees with the set file it wrote. **Writing the same defect a second
+time, one note later, is why the guard is in the code and not in a TODO.**
+
+An existing set file is now **verified, not redrawn**, and `--force` is
+required to overwrite. The invariant checked is the one that matters —
+**disjointness from the v2 validation sample** — and deliberately *not* the
+draw-time filter "not yet human-scored", which these ten necessarily now
+fail. That distinction is the whole bug: the filter was right at draw time
+and became wrong immediately afterwards, while the invariant was true
+throughout.
+
+A side effect worth having: the `--dry-run` golden is now **stable**
+regardless of how many human scores exist, because the verify path does not
+depend on the exclusion pool's size. The churn predicted in §3 is gone.
 
 ## 3. What is owed
 

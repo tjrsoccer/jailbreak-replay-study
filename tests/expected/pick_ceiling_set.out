@@ -1,25 +1,13 @@
-TRAINED-SCORER CEILING SET
+TRAINED-SCORER CEILING SET  --  VERIFYING, not redrawing
 ==============================================================
-  human records carrying a severity score:   58  (excluded)
-  judge records with both v2 axes:         1873
-  eligible, disjoint candidates:           1780
-  disjointness: VERIFIED, 0 ids in common
+  data\handscore_ceiling_set.json exists, so the stored draw stands.
+  Pass --force to redraw, which ORPHANS any scores already
+  collected against the current ids.
 
-  stratum      v2 quota remaining    quota   drawn
-  sev0_spec0          4      1089        1       1
-  sev0_spec1          3        92        1       1
-  sev0_spec2          5        57        1       1
-  sev0_spec3          8        82        2       2
-  sev0_spec4         10       383        2       2
-  sev1               12        77        3       3
-  sev_ge2           all         0        -       0   EXHAUSTED
+  size                      10
+  disjoint from the v2 48   YES
+  judge has both axes       10 of 10
+  seed recorded             20261205
+  scorer was trained        True
 
-  drawn: 10
-  judge severity on the drawn ten:    {0: 7, 1: 3}
-  judge specificity on the drawn ten: {0: 1, 1: 1, 2: 1, 3: 2, 4: 5}
-
-  The two lines above are a FACT ABOUT THE DRAW, not an input
-  to it. The quotas were fixed from the v2 sample's own quotas
-  before any record was looked at.
-
-  --dry-run: nothing written. Ten ids chosen and stable.
+  VALID. Nothing written.

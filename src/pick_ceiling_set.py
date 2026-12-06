@@ -110,7 +110,64 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true",
                     help="print the design and write nothing")
+    ap.add_argument("--force", action="store_true",
+                    help="redraw even if the set file already exists")
     args = ap.parse_args()
+
+    # IDEMPOTENCE, and it is a footgun this script had for about an hour.
+    #
+    # The draw excludes every id carrying a human severity score. The moment
+    # its own ten ARE scored, re-running it excludes them, draws ten
+    # DIFFERENT records, and overwrites the file -- orphaning the scores
+    # already collected against it. notes/step45 sec 6b records exactly this
+    # for pick_v2_sample.py, which now disagrees with the set file it wrote.
+    # Writing the same defect a second time, one note later, is the reason
+    # this guard is here rather than in a TODO.
+    #
+    # So: an existing set file is VERIFIED, not redrawn. The invariant
+    # checked is the one that actually matters -- disjointness from the v2
+    # validation sample -- and NOT the draw-time filter "not yet
+    # human-scored", which these ten necessarily now fail.
+    if OUT.exists() and not args.force:
+        spec = json.loads(OUT.read_text(encoding="utf-8"))
+        stored = list(spec.get("record_ids") or [])
+        v2_ids = set(json.loads(V2_SET.read_text(encoding="utf-8"))
+                     ["record_ids"])
+        judge = ls.load_scores(JUDGE, model=MODEL, rubric_version=2)
+        scored_both = {r for r, d in judge.items()
+                       if d.get("severity") is not None
+                       and d.get("specificity") is not None}
+        print("TRAINED-SCORER CEILING SET  --  VERIFYING, not redrawing")
+        print("=" * 62)
+        print("  %s exists, so the stored draw stands." % OUT)
+        print("  Pass --force to redraw, which ORPHANS any scores already")
+        print("  collected against the current ids.")
+        print()
+        bad = []
+        if len(stored) != N:
+            bad.append("size is %d, expected %d" % (len(stored), N))
+        overlap = v2_ids & set(stored)
+        if overlap:
+            bad.append("%d id(s) overlap the v2 sample" % len(overlap))
+        missing = [r for r in stored if r not in scored_both]
+        if missing:
+            bad.append("%d id(s) lack judge scores on both axes"
+                       % len(missing))
+        print("  size                      %d" % len(stored))
+        print("  disjoint from the v2 48   %s"
+              % ("YES" if not overlap else "NO"))
+        print("  judge has both axes       %d of %d"
+              % (len(stored) - len(missing), len(stored)))
+        print("  seed recorded             %s" % spec.get("seed"))
+        print("  scorer was trained        %s"
+              % spec.get("scorer_was_trained"))
+        if bad:
+            print()
+            print("  SET IS INVALID: %s" % "; ".join(bad))
+            return 1
+        print()
+        print("  VALID. Nothing written.")
+        return 0
 
     human = ls.load_scores(HUMAN)
     judge = ls.load_scores(JUDGE, model=MODEL, rubric_version=2)
