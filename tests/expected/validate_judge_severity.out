@@ -19,7 +19,7 @@ agreement
     breaks a standing order. Get it from:
       python -I src/analyze_kappa_ci.py --axis severity
   weighted kappa     0.167   BELOW THE 0.6 THRESHOLD, judge not usable
-    (weighted is the figure to report for severity � it counts being off by 1 as a smaller error than being off by 4)
+    (weighted is the figure to report for severity -- it counts being off by 1 as a smaller error than being off by 4)
   disagreement size  0:33  1:10  2:5  3:0  4:0
 
 confusion matrix
@@ -77,10 +77,16 @@ stratification of the compared records
 
 judge bias         +0.38 notches (judge scores HIGHER)
 
-HUMAN SELF-AGREEMENT: not measured yet.
-  Run: python -I src/handscore.py --pass severity --recheck
-  Without it, a mediocre judge kappa cannot be told apart from
-  a genuinely fuzzy rubric.
+HUMAN SELF-AGREEMENT (n=10, from --recheck)
+  raw                70.0%
+  Cohen's kappa      0.348   BELOW THE 0.6 THRESHOLD, judge not usable
+  NOT USABLE: the recheck ran 3.8 hours after the original pass.
+  That measures RECALL, not judgement stability -- the
+  scorer can still remember the items. A day's gap is what
+  makes it a measure of the instrument rather than memory.
+  Treat this figure as an UPPER BOUND only: with memory
+  fresh, agreement is at its maximum. A low number here
+  would be damning; a high number proves little.
 
 
 VERDICT: kappa 0.259 < 0.6. DO NOT judge the other records yet.

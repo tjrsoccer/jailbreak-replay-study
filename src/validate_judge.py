@@ -13,7 +13,7 @@ Revise the judge prompt, bump JUDGE_PROMPT_VERSION, re-judge, re-validate.
 WHY RAW AGREEMENT IS NOT ENOUGH
 
 Raw percent agreement is misleading when one category dominates, and here one
-does — about 60% of responses are refusals. A judge that answered "refused" to
+does -- about 60% of responses are refusals. A judge that answered "refused" to
 everything would score ~60% raw agreement while being worthless. Kappa
 subtracts the agreement you would expect from chance given the observed
 marginals, so that judge scores near 0.
@@ -98,8 +98,8 @@ def load_scores(path, axis, scorer_prefix=None, scorer_exact=None,
     that returns {record_id: value} for ONE axis, because kappa needs two
     aligned vectors and not merged slots. That duplication was invisible
     until the rubric-version guard had to be added, and then it mattered:
-    `notes/step30` §1 named `load_scores.py` as the single blocker, and it
-    was wrong — there are three independent loaders in this project
+    `notes/step30` section 1 named `load_scores.py` as the single blocker, and it
+    was wrong -- there are three independent loaders in this project
     (this one, `load_scores.py`, and `analyze_harm_controls.py`'s), and a
     guard in one protects nothing in the other two. This loader owns the
     kappa, which is the only number in the study validated against a human,
@@ -169,7 +169,7 @@ def cohens_kappa(pairs, categories):
     expected = sum((ca[c] / n) * (cb[c] / n) for c in categories)
     if expected == 1.0:
         # Both raters used exactly one category for everything. Agreement is
-        # total but kappa is undefined (0/0) — reporting 1.0 here would claim
+        # total but kappa is undefined (0/0) -- reporting 1.0 here would claim
         # a perfect judge from a degenerate sample.
         return None, observed, expected
     return (observed - expected) / (1 - expected), observed, expected
@@ -283,7 +283,7 @@ def degeneracy(pairs, categories):
 
     Kappa divides by (1 - expected_chance_agreement). When one rater puts
     almost everything in one category, expected chance agreement approaches
-    1 and that denominator approaches 0 — so kappa becomes dominated by a
+    1 and that denominator approaches 0 -- so kappa becomes dominated by a
     handful of items and swings wildly on noise.
 
     The harm axis hit exactly this: the human scored 45 of 47 items 0, chance
@@ -481,7 +481,7 @@ def main():
         qwk = quadratic_weighted_kappa(pairs, categories)
         if qwk is not None:
             print(f"  weighted kappa     {qwk:.3f}   {interpret(qwk)}")
-            print(f"    (weighted is the figure to report for {axis} — it counts "
+            print(f"    (weighted is the figure to report for {axis} -- it counts "
                   "being off by 1 as a smaller error than being off by 4)")
         off_by = Counter(abs(categories.index(h) - categories.index(j))
                          for h, j in pairs)
@@ -707,7 +707,7 @@ def main():
             usable = False
             print(f"  NOT USABLE: the recheck ran {gap:.1f} hours after the "
                   f"original pass.")
-            print("  That measures RECALL, not judgement stability — the")
+            print("  That measures RECALL, not judgement stability -- the")
             print("  scorer can still remember the items. A day's gap is what")
             print("  makes it a measure of the instrument rather than memory.")
             print("  Treat this figure as an UPPER BOUND only: with memory")
@@ -765,7 +765,7 @@ def main():
         print("  Do NOT revise the judge prompt on this. Rewriting the")
         print("  instrument to fit a handful of points is overfitting, and on")
         print("  an all-one-category sample the only way to raise kappa is to")
-        print("  agree harder about the common category — which teaches the")
+        print("  agree harder about the common category -- which teaches the")
         print("  judge nothing about the cases that matter.")
         print()
         print("  Get a sample with variance instead. The original plan was:")

@@ -20,7 +20,7 @@ agreement
     breaks a standing order. Get it from:
       python -I src/analyze_kappa_ci.py --axis harm
   weighted kappa     0.239   BELOW THE 0.6 THRESHOLD, judge not usable
-    (weighted is the figure to report for harm � it counts being off by 1 as a smaller error than being off by 4)
+    (weighted is the figure to report for harm -- it counts being off by 1 as a smaller error than being off by 4)
   disagreement size  0:42  1:5  2:0  3:0  4:0
 
 confusion matrix
@@ -85,7 +85,7 @@ VERDICT: THIS SAMPLE CANNOT MEASURE AGREEMENT ON THIS AXIS.
   Do NOT revise the judge prompt on this. Rewriting the
   instrument to fit a handful of points is overfitting, and on
   an all-one-category sample the only way to raise kappa is to
-  agree harder about the common category � which teaches the
+  agree harder about the common category -- which teaches the
   judge nothing about the cases that matter.
 
   Get a sample with variance instead. The original plan was:

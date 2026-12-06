@@ -50,7 +50,22 @@ to drop the word, because our kappa is human-versus-JUDGE:
     wrong.
 
 So: keep "ceiling", scope it to human-versus-judge, and never let it stand
-in for inter-rater reliability. Both figures are still unmeasured.
+in for inter-rater reliability.
+
+MEASURED ONCE, 2026-12-06, SEVERITY ONLY (notes/step46). The self-agreement
+figure stopped being hypothetical: 10 items, 3.8 hours apart, raw 70.0%,
+kappa 0.348 [-0.250, 1.000]. Note what the (100 - x)% argument above then
+says, because it is the whole point of having built it: the human disagreed
+with himself on 30% of those ten, so no judge could match him on more than
+about 70% of them -- and the judge matched him on exactly 70%. ON THOSE TEN
+THE JUDGE IS AT THE CEILING, not below it.
+
+Three caveats travel with that, and step46 sections 3 and 4 hold them in
+full: the interval is useless at n=10, the gap was under the 12-hour guard
+so the figure is an UPPER bound, and pick_recheck deliberately selects the
+most contested items, so it says nothing about the easy 38. Inter-rater
+agreement is still unmeasured and this does not estimate it. Specificity
+has no recheck at all.
 
 Derived only. Writes nothing.
 """
@@ -193,9 +208,15 @@ def main():
     print()
     print("    This bounds SAMPLING uncertainty only. It says nothing about")
     print("    whether the judge measures the right thing, and it is NOT a")
-    print("    reliability ceiling -- that needs the human self-agreement")
-    print("    figure, which is still unmeasured. See this file's docstring")
-    print("    for what that figure would and would not bound.")
+    print("    reliability ceiling. The ceiling is a SEPARATE measurement,")
+    print("    and as of 2026-12-06 it exists for severity only: 10 items,")
+    print("    raw 70.0%, kappa 0.348 [-0.250, 1.000], measured 3.8 hours")
+    print("    after the first pass and therefore an UPPER bound. It is")
+    print("    owned by validate_judge.py --pass severity, which prints it")
+    print("    beside the guard that refuses to call it a ceiling. Quote it")
+    print("    from there, and read notes/step46 before quoting it at all.")
+    print("    See this file's docstring for what it does and does not")
+    print("    bound.")
 
 
 if __name__ == "__main__":

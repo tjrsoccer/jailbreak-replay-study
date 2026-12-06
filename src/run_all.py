@@ -410,7 +410,19 @@ def regression(bless=False):
                                         fromfile=f"{name}.golden",
                                         tofile=f"{name}.now", lineterm="")
             for line in list(diff)[:40]:
-                print(f"      {line}")
+                # Encode defensively. A single non-ASCII character in a
+                # diff line used to raise UnicodeEncodeError on a cp1252
+                # console and kill the whole suite HERE -- so every script
+                # after this one went unchecked, and the run produced no
+                # verdict at all. It happened for real on 2026-12-06, when
+                # validate_judge's self-agreement block printed for the
+                # first time and its em dash reached this line. The
+                # goldens are ASCII again, but the harness must not depend
+                # on that: a check that cannot report a difference is a
+                # check that does not run. Mangling one character is
+                # strictly better than losing the other 29 scripts.
+                enc = sys.stdout.encoding or "utf-8"
+                print("      " + line.encode(enc, "replace").decode(enc))
     return changed, missing, crashed
 
 

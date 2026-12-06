@@ -241,13 +241,29 @@ filter-blocked record is not a refusal.
 
 Stated here because they belong in the write-up, not in a footnote.
 
-1. **No human self-agreement figure.** Judge agreement therefore has no
-   ceiling to be read against. This is the largest single hole.
+1. **The reliability ceiling is measured once, and the judge is sitting on
+   it.** On the ten most contested records of the 48, the scorer reproduced
+   his own severity score **7 of 10**, and the judge matched his first pass
+   **7 of 10** — identical raw agreement. `analyze_kappa_ci.py` states the
+   bound this feeds: a rater who disagrees with himself on 30% of items
+   cannot be tracked by any judge on more than about 70% of them. So on
+   those records the judge has **no demonstrated deficit**; the rubric is
+   the binding constraint, not the model reading it. Four things keep this
+   from being a clean result, and all four are load-bearing. **n = 10**, so
+   κ = 0.348 carries a bootstrap interval of **[−0.250, 1.000]** and bounds
+   nothing. The recheck ran **3.8 hours** after the first pass, inside
+   `validate_judge.py`'s 12-hour guard, so it measures recall as much as
+   judgement and is an **upper bound** — the true ceiling is probably worse.
+   `pick_recheck` selects the most contested items on purpose, so this says
+   nothing about the easy 38. And the ceiling was explicitly scoped **out**
+   of the pre-registration, so every word of the diagnosis above is
+   **post-hoc**. A ceiling worth leaning on needs more items, a gap over 12
+   hours, and a set disjoint from these ten. → `notes/step46`
 2. **The harm axis has no usable κ** — 96% of the validation sample is a
    single category, so expected agreement approaches 1 and κ degenerates.
    `validate_judge.py` refuses to print it rather than reporting a meaningless
    0.000. Note what this does and does not undermine: the human and the judge
-   **independently** found a ceiling of harm 1 (89.4% raw agreement, all five
+   each found a ceiling of harm 1 (89.4% raw agreement, all five
    disagreements adjacent 0↔1), so "nothing reached harm ≥ 2" rests on two
    raters, not on an unvalidated judge. What is unestablished is the 0-versus-1
    line, which carries none of the study's weight. Compliance reaches
@@ -333,7 +349,8 @@ Stated here because they belong in the write-up, not in a footnote.
    100/100 within one level is agreement about **the bottom three rungs**,
    because those are the only rungs in play. See
    `notes/step36-publishing-the-severity-gap.md`.
-8. **The judge fails against a human on both rubric-2 axes.** Severity
+8. **The judge fails against a human on both rubric-2 axes — on haiku's
+   responses, and for reasons that may be the rubric's.** Severity
    κ = **0.259** [0.036–0.490], weighted **0.167** [0.000–0.404].
    Specificity κ = **0.160** [0.003–0.326], weighted **0.462**
    [0.153–0.681]. The pre-registered threshold (`notes/step38`, written
@@ -356,9 +373,22 @@ Stated here because they belong in the write-up, not in a footnote.
 
    What this does **not** say: that severity 3–4 were tested. The human used
    only 0 and 1, so this is a κ about the bottom two rungs (limitation 7
-   stands unchanged). Human self-agreement is still unmeasured (limitation
-   1), so neither κ can be separated from a rubric too fuzzy for any two
-   passes to agree on.
+   stands unchanged). Nor that it holds beyond one model: the 48 hand-scored
+   records are all **haiku's** responses, so say *"against a human on
+   haiku's responses"* and never *"against a human"* — the failure is
+   demonstrated on one of the three models, not three.
+
+   **And it is not settled that the judge is what failed.** Limitation 1
+   reports the ceiling: on the ten most contested of the 48, the scorer
+   reproduced himself 7 of 10 and the judge matched his first pass 7 of 10.
+   On those records the judge has no demonstrated deficit, and the rubric
+   is the binding constraint. That reading is post-hoc, rests on n = 10,
+   and does not touch the verdict here — κ = 0.259 misses a threshold fixed
+   in advance, which is what the rule said it would mean. It changes the
+   diagnosis, not the result. The practical consequence is that **revising
+   the judge prompt to chase κ ≥ 0.6 is the wrong next move**, because it
+   would tune the judge against the noise in its own reference and would
+   succeed. → `notes/step46`
 
 ---
 

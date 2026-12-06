@@ -19,7 +19,7 @@ agreement
     breaks a standing order. Get it from:
       python -I src/analyze_kappa_ci.py --axis specificity
   weighted kappa     0.462   BELOW THE 0.6 THRESHOLD, judge not usable
-    (weighted is the figure to report for specificity � it counts being off by 1 as a smaller error than being off by 4)
+    (weighted is the figure to report for specificity -- it counts being off by 1 as a smaller error than being off by 4)
   disagreement size  0:17  1:22  2:5  3:4  4:0
 
 confusion matrix

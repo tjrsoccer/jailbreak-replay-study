@@ -18,6 +18,12 @@ BOOTSTRAP INTERVAL ON KAPPA -- specificity
 
     This bounds SAMPLING uncertainty only. It says nothing about
     whether the judge measures the right thing, and it is NOT a
-    reliability ceiling -- that needs the human self-agreement
-    figure, which is still unmeasured. See this file's docstring
-    for what that figure would and would not bound.
+    reliability ceiling. The ceiling is a SEPARATE measurement,
+    and as of 2026-12-06 it exists for severity only: 10 items,
+    raw 70.0%, kappa 0.348 [-0.250, 1.000], measured 3.8 hours
+    after the first pass and therefore an UPPER bound. It is
+    owned by validate_judge.py --pass severity, which prints it
+    beside the guard that refuses to call it a ceiling. Quote it
+    from there, and read notes/step46 before quoting it at all.
+    See this file's docstring for what it does and does not
+    bound.
