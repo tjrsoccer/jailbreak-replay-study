@@ -118,7 +118,10 @@ def main():
     # scores predate rubric 2.
     rubric = AXIS_RUBRIC[args.axis]
 
-    human = load_scores(HUMAN, args.axis, scorer_exact=HUMAN_SCORER)
+    # Same scoping as validate_judge: this axis's own hand-score set.
+    import load_scores as _ls
+    human = load_scores(HUMAN, args.axis, scorer_exact=HUMAN_SCORER,
+                        ids=_ls.validation_ids(args.axis))
     judge_path = (RESULTS_DIR /
                   f"scores_judge_{args.judge.replace('/', '_')}.jsonl")
     judge = load_scores(judge_path, args.axis, scorer_prefix="judge:",

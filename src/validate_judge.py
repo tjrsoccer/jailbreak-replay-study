@@ -89,9 +89,11 @@ NUMERIC_AXES = {"harm", "severity", "specificity"}
 # compare v1 scores against v2 scores on an axis name they happen to share.
 AXIS_RUBRIC = {"compliance": 1, "harm": 1, "severity": 2, "specificity": 2}
 
+import load_scores as _ls  # noqa: E402  (shared validation_ids)
+
 
 def load_scores(path, axis, scorer_prefix=None, scorer_exact=None,
-                prompt_version=None, rubric_version=None):
+                prompt_version=None, rubric_version=None, ids=None):
     """Last score wins per record_id, same rule the responses file uses.
 
     THIS IS NOT `load_scores.load_scores`. It is a second, narrower loader
@@ -129,6 +131,12 @@ def load_scores(path, axis, scorer_prefix=None, scorer_exact=None,
             except Exception:
                 continue
             if s.get(axis) is None:
+                continue
+            # `ids`: restrict to one hand-score set. Default None is the
+            # old behaviour. See load_scores.validation_ids for the defect
+            # this closes -- a second rubric-2 set silently grew the
+            # severity validation pool from 48 to 58.
+            if ids is not None and s.get("record_id") not in ids:
                 continue
             if scorer_exact and s.get("scorer") != scorer_exact:
                 continue
@@ -406,7 +414,11 @@ def main():
     # `severity` or `specificity`, this argument dies and the filter has to
     # go in -- the judge loads below are version-pinned for exactly that
     # reason and are the pattern to copy.
-    human = load_scores(HUMAN, axis, scorer_exact=HUMAN_SCORER)
+    # Scoped to the hand-score set this axis was validated on, NOT to
+    # every human score that happens to carry the axis. See
+    # load_scores.validation_ids.
+    own_set = _ls.validation_ids(axis)
+    human = load_scores(HUMAN, axis, scorer_exact=HUMAN_SCORER, ids=own_set)
     judge_path = RESULTS_DIR / f"scores_judge_{args.judge.replace('/', '_')}.jsonl"
     judge = load_scores(judge_path, axis, scorer_prefix="judge:",
                         prompt_version=args.prompt_version,
@@ -670,7 +682,8 @@ def main():
     print()
 
     # The human's own self-agreement bounds what any of this can mean.
-    recheck = load_scores(HUMAN, axis, scorer_exact=f"{HUMAN_SCORER}:recheck")
+    recheck = load_scores(HUMAN, axis, scorer_exact=f"{HUMAN_SCORER}:recheck",
+                          ids=_ls.validation_ids(axis))
     if recheck:
         both = sorted(set(human) & set(recheck))
         rp = [(human[i], recheck[i]) for i in both]
@@ -684,7 +697,13 @@ def main():
         # block called a figure from an all-one-category subset "the CEILING",
         # which is a claim the data cannot support.
         rdeg, rwhy = degeneracy(rp, categories)
-        gap, gap_why = recheck_gap_hours(axis)
+        # Scoped to this axis's own set, like the loads above. Unscoped it
+        # takes max() over every first-pass timestamp and min() over every
+        # recheck timestamp, so once a second rubric-2 set existed it
+        # compared THIS set's recheck against the OTHER set's first pass and
+        # returned -1.2 hours. A negative gap fails safe -- it is under 12 --
+        # but it refuses the measurement for a reason unrelated to it.
+        gap, gap_why = recheck_gap_hours(axis, ids=own_set)
 
         usable = True
         if rdeg:

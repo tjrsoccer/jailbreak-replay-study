@@ -116,7 +116,7 @@ def main():
                            ("%.3f" % k if k is not None else "n/a")))
         line("untrained, same comparison", *UNTRAINED_JUDGE)
         if deg:
-            print("    DEGENERACY GATE FIRED -- one category covers >=90%%;")
+            print("    DEGENERACY GATE FIRED -- one category covers >=90%;")
             print("    the kappa is withheld. Read the raw counts only.")
 
     # ---- self arm: the actual ceiling ----
@@ -147,6 +147,30 @@ def main():
          "kappa %s" % ("degenerate" if deg else
                        ("%.3f" % k if k is not None else "n/a")))
     line("untrained self-agreement", *UNTRAINED_SELF)
+    if deg:
+        print()
+        print("    DEGENERACY GATE FIRED on the self-agreement pairs, and")
+        print("    this withholds MORE than the kappa. When one category")
+        print("    covers >=90% of a scorer's own answers, high RAW")
+        print("    agreement is what repeating a near-constant answer looks")
+        print("    like, not evidence of a stable judgement. The raw count")
+        print("    above is therefore NOT a ceiling either, and the")
+        print("    pre-specified verdict below is WITHHELD.")
+        print()
+        # DERIVED, not typed: a figure copied into a print string is the
+        # defect notes/step26 sec 2b names and notes/step34 sec 5 caught
+        # twice. severity_census is the one owner of this number.
+        import load_scores as _ls
+        _c, _tot, _above, _loc, _by = _ls.severity_census()
+        _zero = 100.0 * _c.get(0, 0) / _tot if _tot else 0.0
+        print("    This is a property of the corpus, not of the scorer:")
+        print("    severity is %.0f%% zero across all %s scores in the study,"
+              % (_zero, format(_tot, ",")))
+        print("    so any small sample of real responses is near-constant")
+        print("    on this axis.")
+        print("    SPECIFICITY is the axis where a ceiling is measurable --")
+        print("    the judge used all five levels on these same ten items.")
+        usable = False
 
     print()
     if why is not None:

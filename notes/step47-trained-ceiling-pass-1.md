@@ -48,6 +48,80 @@ be measuring the question. The count is just as informative after pass 2, so
 the question is deferred to then. **Ask it after the recheck is written, not
 before.**
 
+## 2a. A defect I introduced by drawing the set, and it silently moved a published figure
+
+Creating a second rubric-2 hand-score set contaminated the main validation
+pool. `validate_judge --pass severity` went from `compared on: 48` to
+`compared on: 58` **with no warning**: every human-vs-judge kappa in this
+study was written when exactly one hand-score set existed per rubric, so
+*"every human score on this axis"* and *"the validation sample"* were the
+same records and no script had to say which it meant.
+
+Two things were wrong with the pooling:
+
+1. the reweighting is pinned to the v2 sample's strata, each weight
+   `population/drawn`. Ten records drawn on a **different** quota design make
+   every weight wrong.
+2. those ten were scored by a scorer holding the tie-break rule. The 48 were
+   not. Pooling them averages **two instruments** into one kappa, which is
+   what `RUBRIC_VERSION` and `JUDGE_PROMPT_VERSION` exist to prevent.
+
+**Root cause, and it is in `handscore.py`:** `SCORER` is the constant
+`"human:tyler"` for pass 1 of *any* set, so the score rows carry no record of
+which set they belong to. Rather than rewrite append-only rows, membership is
+recovered from the set files, which are the authority on what was drawn:
+`load_scores.validation_ids(axis)` returns the ids of the set that axis was
+validated on, and raises rather than returning an empty filter.
+
+`validate_judge.load_scores` and `recheck_gap_hours` both gained an `ids`
+filter, defaulting to the old behaviour, and `validate_judge.main` and
+`analyze_kappa_ci` now scope the human load, the recheck load and the gap
+check to `validation_ids(axis)`.
+
+**The test that the fix is right, and it is the reason to trust it:** after
+scoping, `analyze_kappa_ci_severity` and `validate_judge_severity` both
+return to **matching their goldens byte-for-byte.** The published figures
+were restored, not merely changed. The unscoped gap check had meanwhile been
+returning **-1.2 hours** — this set's recheck against the other set's first
+pass — which fails safe but refuses the measurement for an unrelated reason.
+
+**No published number was wrong in the README**, and that is luck plus one
+earlier decision: README's census claim is scoped to *"2,715 severity scores
+by three judge models"*, and `severity_census`'s `by_rater` split confirms
+judge is still exactly 2,715. The ten new scores are human. Had that figure
+been written as a bare total it would now be stale and the audit could not
+have seen it, because `audit_readme_numbers` reads the goldens as its corpus
+and the goldens are deliberately unblessed (below).
+
+## 2b. The severity ceiling may be unmeasurable by construction
+
+`analyze_trained_ceiling.py`'s degeneracy gate fired on the judge arm,
+which reports in aggregate that **one severity category covers at least 9 of
+the 10 items.** Severity is **91.7%** zero across all 2,783 scores in the
+study, so any small sample of real responses is near-constant on this axis.
+
+**So pass 2 on severity will probably produce high raw agreement that means
+nothing** — repeating a near-constant answer looks like stability and is not.
+The script was changed to withhold the raw count *and* the verdict when the
+gate fires on the self-agreement pairs, not just the kappa, because a raw
+count on a degenerate sample is the same trap one level down.
+
+**SPECIFICITY is the axis where this is measurable.** The judge used all five
+levels on these same ten records (`0:2 1:1 2:1 3:2 4:4`). Ten more decisions
+on the same ten items would give a ceiling that a degeneracy gate does not
+eat. This should have been foreseen when the set was drawn: the quotas
+controlled the **judge's** severity spread, and degeneracy is a property of
+the **scorer's** marginal.
+
+### A partial blinding breach, disclosed
+
+The degeneracy gate's output told the assistant that one category covers
+>=9 of the scorer's ten severity answers. That is aggregate, not per-item,
+and it arrived through a guard rather than by reading the file. It is
+recorded here because a blinding commitment that is only reported when it
+holds is not a commitment. The mitigation is unchanged and sufficient: no
+individual item is discussed with the scorer before pass 2.
+
 ## 3. What is owed
 
 - pass 2, after `2026-12-06T13:23Z`, then `analyze_trained_ceiling.py`.
@@ -60,6 +134,15 @@ before.**
   **unmodified** harness so that the training is the single intervention.
 - `step46` §2b's two readings and §2c's third one all stay open until the
   comparison runs.
+- **three goldens are deliberately UNBLESSED**: `analyze_controls_v2`,
+  `analyze_rubric2_corpus` and `pick_ceiling_set`, all three changed only by
+  the severity census growing by 10 and the exclusion count going 48 -> 58.
+  They are left unblessed until after pass 2 because the census prints a
+  per-level breakdown, and blessing it would show the assistant the marginal
+  of the ten scores it has committed not to read. 27 of 30 goldens match
+  meanwhile. **While they are stale, `audit_readme_numbers` is comparing the
+  README against stale script output and cannot catch a census figure
+  moving.** Bless them with pass 2.
 
 ## 4. Unchanged, and still the real gate on publication
 

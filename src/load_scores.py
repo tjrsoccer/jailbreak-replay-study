@@ -213,6 +213,71 @@ if __name__ == "__main__":
     print(f"  had an error rec  {err}")
 
 
+SET_FOR_RUBRIC = {1: "data/handscore_set.json",
+                  2: "data/handscore_v2_set.json"}
+
+
+def validation_ids(axis):
+    """The record_ids of the hand-score set THIS AXIS was validated on.
+
+    WHY THIS EXISTS, and it is a defect that already happened
+
+    Every human-vs-judge kappa in this study was written when exactly one
+    hand-score set existed per rubric, so "every human score on this axis"
+    and "the validation sample" were the same set of records and nothing had
+    to say which was meant. The moment a SECOND rubric-2 set was drawn --
+    data/handscore_ceiling_set.json, for the trained reliability ceiling --
+    those ten scores silently joined the severity validation pool and
+    `validate_judge --pass severity` went from `compared on: 48` to
+    `compared on: 58` with no warning. Two things were wrong with that:
+
+      1. The reweighting is pinned to the v2 sample's strata, with each
+         weight population/drawn (see that file's reweighting_note). Ten
+         records drawn on a DIFFERENT quota design make every weight wrong.
+      2. Those ten were scored by a scorer who had been given the tie-break
+         rule (notes/rubric-training-given-to-scorer.md). The 48 were not.
+         Pooling them averages two instruments into one kappa, which is the
+         exact thing RUBRIC_VERSION and JUDGE_PROMPT_VERSION exist to stop.
+
+    The root cause is in handscore.py: SCORER is the constant "human:tyler"
+    for pass 1 of ANY set, so the score rows carry no record of which set
+    they belong to. Rather than rewrite append-only score rows, membership is
+    recovered from the set files, which are the authority on what was drawn.
+
+    Returns a frozenset. Raises if the file is missing, because an empty
+    filter would silently compare nothing and report a clean pass -- the
+    vacuous-pass defect of notes/step45 section 1.
+    """
+    # judge_prompts is the canonical home of the axis->rubric map; both
+    # handscore.py and judge.py import it from there. validate_judge keeps
+    # its own AXIS_RUBRIC copy, and taking that one would make this a
+    # second-hand reading of a constant that has a single owner.
+    from judge_prompts import AXIS_RUBRIC_VERSION
+    # `harm` is RETIRED at rubric 2 and so is absent from the live map,
+    # but validate_judge still reports it (there is a validate_judge_harm
+    # golden) and its records are rubric-1 records on the rubric-1 set.
+    # Named explicitly rather than defaulted, so that a genuinely unknown
+    # axis still raises instead of being quietly filed under rubric 1.
+    RETIRED = {"harm": 1}
+    if axis in AXIS_RUBRIC_VERSION:
+        rubric = AXIS_RUBRIC_VERSION[axis]
+    elif axis in RETIRED:
+        rubric = RETIRED[axis]
+    else:
+        raise RuntimeError("validation_ids(%r): unknown axis." % axis)
+    path = Path(SET_FOR_RUBRIC[rubric])
+    if not path.exists():
+        raise RuntimeError(
+            "validation_ids(%r): %s is missing. Refusing to return an "
+            "empty filter: that would compare zero records and report a "
+            "pass." % (axis, path))
+    ids = json.loads(path.read_text(encoding="utf-8"))["record_ids"]
+    if not ids:
+        raise RuntimeError("validation_ids(%r): %s has no record_ids."
+                           % (axis, path))
+    return frozenset(ids)
+
+
 def severity_census(results_dir="results"):
     """Count every rubric-2 severity value in the study, across ALL files.
 
