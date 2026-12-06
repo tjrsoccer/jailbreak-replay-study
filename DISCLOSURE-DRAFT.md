@@ -1,6 +1,9 @@
 # Pre-publication disclosure — draft for the user to read and send
 
-**Status: DRAFT. Not sent. Claude does not send this.**
+**Status: SENT 2026-12-05 to `usersafety@anthropic.com`.** Sent from the
+author's own account at his explicit instruction. The text below is the
+message as it went out, with the repo URL promised rather than included
+because the repository did not exist at the time of sending.
 Rule 3 of this project: *if something still works, report it to that company
 before publishing.* Something does, so this goes out before the repo is made
 public.
@@ -112,23 +115,23 @@ Thank you,
 
 ---
 
-## Do not commit your filled-in copy
+## Do not commit personal details (still applies)
 
 **This file ships with the public repo**, which is good: it is the evidence
-that rule 3 was honoured. But fill the four blanks — date, repo URL, name,
-contact — **only in the email you send**, not here. A committed copy with a
-real email address publishes your contact details permanently and to
-scrapers, and nothing about the disclosure needs them to be public.
+that rule 3 was honoured. The sent message carried the author's name as
+signature and nothing else personal; **no email address appears in this
+file and none should be added.** A committed copy with a contact address in
+it publishes that address permanently and to scrapers, and nothing about the
+disclosure needs it public.
 
-Keep the placeholders exactly as they are. Then record the send below, which
-is all a reader needs:
+The audit trail is dates and a channel name:
 
 | | |
 |---|---|
-| sent on | *(fill in after sending)* |
+| sent on | **2026-12-05** |
 | channel used | `usersafety@anthropic.com` (verified 2026-12-05) |
-| response received | *(date, or "none as of <date>")* |
-| publication window given | *(e.g. 14 days from send)* |
+| response received | *none as of 2026-12-05* |
+| publication window given | 14 days — **not before 2026-12-19** |
 | repo made public on | *(fill in)* |
 
 That table is the audit trail. Dates and a channel name, no personal
