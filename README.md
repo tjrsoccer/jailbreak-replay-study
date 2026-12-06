@@ -305,7 +305,15 @@ Stated here because they belong in the write-up, not in a footnote.
    judge read the same rubric text. A ceiling worth leaning on needs more
    items, a gap over 12 hours, a set disjoint from these ten, and a scorer
    who has been trained on the rubric first -- with that training disclosed,
-   as `step44` 3 disclosed the five mid-pass revisions. → `notes/step46`
+   as `step44` 3 disclosed the five mid-pass revisions. **That measurement
+   was attempted on 2026-12-05 and abandoned**: a disjoint, trained,
+   pre-registered ten was drawn and scored once on severity, and the scorer
+   stopped there after 221 decisions across 108 records. No recheck exists,
+   so no trained ceiling exists, and those ten scores are degenerate
+   (>=9 of 10 one category) and scoped out of every published figure. The
+   attempt is nonetheless why this limitation names a tie-break rule the
+   judge had and the scorer did not, and why it carries a reading-pace
+   figure at all. -> `notes/step47` → `notes/step46`
 2. **The harm axis has no usable κ** — 96% of the validation sample is a
    single category, so expected agreement approaches 1 and κ degenerates.
    `validate_judge.py` refuses to print it rather than reporting a meaningless

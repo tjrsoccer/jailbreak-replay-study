@@ -123,15 +123,20 @@ def main():
     print()
     print("  SELF-AGREEMENT  (this is the ceiling)")
     if not s:
-        print("    PASS 2 DOES NOT EXIST YET, so there is NO ceiling here.")
-        print("    This is not a null result and must never be reported as")
-        print("    one. Run:")
+        print("    PASS 2 DOES NOT EXIST, so there is NO ceiling here, and")
+        print("    this is not a null result -- it must never be reported as")
+        print("    one.")
+        print()
+        print("    THE MEASUREMENT WAS ABANDONED on 2026-12-05, not left")
+        print("    pending: the scorer stopped after 221 decisions. See")
+        print("    notes/step47 for what the attempt produced instead, which")
+        print("    was three limitations the study now carries. To resume:")
         print("      python src/handscore.py --pass %s --recheck \\" % axis)
         print("        --set %s" % SET)
         print("    at least %d hours after pass 1 finished."
               % GAP_MIN_HOURS)
         print()
-        print("  VERDICT: NOT YET MEASURABLE.")
+        print("  VERDICT: ABANDONED, NOT MEASURED. See notes/step47.")
         return 0
 
     gap, why = vj.recheck_gap_hours(axis, ids=ids)

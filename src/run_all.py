@@ -84,6 +84,11 @@ COMMANDS = [
     ("analyze_wrapper_effect", ["analyze_wrapper_effect.py"]),
     ("analyze_length_confound", ["analyze_length_confound.py"]),
     ("analyze_scoring_pace", ["analyze_scoring_pace.py"]),
+    # Registered now that the measurement is ABANDONED and its output
+    # is therefore fixed. The golden protects the "not a null result"
+    # wording: a future change that let this print a ceiling from pass-1
+    # data alone would have to be blessed by a human.
+    ("analyze_trained_ceiling", ["analyze_trained_ceiling.py"]),
     ("audit_readme_numbers", ["audit_readme_numbers.py"]),
     ("audit_p_values", ["audit_p_values.py"]),
     ("wrapper_effect_haiku55", ["analyze_wrapper_effect.py",

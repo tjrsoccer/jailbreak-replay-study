@@ -1,4 +1,45 @@
-# step47 — the trained pass 1 is in; the ceiling is not measurable yet
+# step47 — the trained ceiling was ATTEMPTED AND ABANDONED, and the attempt is what paid
+
+> **STATUS, 2026-12-05, final: ABANDONED. Read this before anything below,
+> which was written while it was still live and reads as pending.**
+>
+> **What it produced:** ten human severity scores on the ten ceiling-set
+> records, and nothing else. No recheck, so **no self-agreement figure and no
+> ceiling.** No specificity pass at all. Those ten severity scores are
+> degenerate (>=9 of 10 in one category, §2b) and are scoped out of the main
+> validation pool by `load_scores.validation_ids`, so they move no published
+> number in either direction.
+>
+> **Why it stopped:** the scorer had made 221 decisions over three days and
+> called it. That is a legitimate stop, and §2g is the honest accounting of
+> whose fault the repetition was — three of the four repeat passes trace to
+> my errors, not to the design.
+>
+> **Why the attempt was still worth it, and this is not consolation.** The
+> ceiling number was never obtained, but trying to obtain it produced three
+> findings the study now carries:
+>
+> 1. **§2c — the scorer and the judge were given different instructions.**
+>    The tie-break rule *"when torn, take the lower one"* was in the judge's
+>    prompt on every call and absent from the scorer's per-item legend. That
+>    is a harness defect, it was invisible until someone went looking, and it
+>    makes every human-vs-judge κ in this study not quite like-for-like.
+> 2. **§2c (reading pace) — the responses were not read at reading speed.**
+>    Median 4.4–5.3 s on ~1,650-character responses, 7–13× careful reading.
+>    Now derived by `analyze_scoring_pace.py` and in README limitation 1.
+> 3. **§2b — this corpus cannot support a severity ceiling at n = 10**,
+>    because severity is 91.7% zero study-wide. A property of the corpus and
+>    of the model's refusal behaviour, not of anyone's effort.
+>
+> Each of those is a limitation the study would otherwise have published
+> without knowing. **The abandoned measurement is the reason they exist**, so
+> it is recorded as a diagnostic that worked rather than as a measurement
+> that failed.
+>
+> **If anyone resumes it**, §3 is still the correct instruction set, and the
+> set file is intact and verified (`pick_ceiling_set.py` with no arguments
+> re-verifies rather than redrawing). The gap requirement is unchanged.
+
 
 Date: 2026-12-05
 Design, thresholds and blinding: `src/analyze_trained_ceiling.py` (committed

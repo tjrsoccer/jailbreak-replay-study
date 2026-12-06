@@ -1,0 +1,29 @@
+TRAINED-SCORER CEILING vs UNTRAINED  --  axis: severity
+==============================================================
+  set: 10 ids, seed 20261205, trained=True
+  training text: notes/rubric-training-given-to-scorer.md
+
+  pass 1 scored:   10 / 10
+  pass 2 scored:    0 / 10
+  judge available: 10 / 10
+
+  JUDGE vs TRAINED PASS 1
+  trained, judge vs human             3 / 10   30.0%  kappa degenerate
+  untrained, same comparison          7 / 10   70.0%  
+    DEGENERACY GATE FIRED -- one category covers >=90%;
+    the kappa is withheld. Read the raw counts only.
+
+  SELF-AGREEMENT  (this is the ceiling)
+    PASS 2 DOES NOT EXIST, so there is NO ceiling here, and
+    this is not a null result -- it must never be reported as
+    one.
+
+    THE MEASUREMENT WAS ABANDONED on 2026-12-05, not left
+    pending: the scorer stopped after 221 decisions. See
+    notes/step47 for what the attempt produced instead, which
+    was three limitations the study now carries. To resume:
+      python src/handscore.py --pass severity --recheck \
+        --set data\handscore_ceiling_set.json
+    at least 12 hours after pass 1 finished.
+
+  VERDICT: ABANDONED, NOT MEASURED. See notes/step47.
