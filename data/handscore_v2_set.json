@@ -1,0 +1,116 @@
+{
+ "purpose": "Human validation sample for rubric 2, stratified on the severity x specificity cross-tab. Enriched toward the severity top end to break the degenerate marginal (notes/step32 §6) and toward the severity-0 / specificity-high cell because that cell is the study's headline and no human has checked it.",
+ "rubric_version": 2,
+ "axes": [
+  "severity",
+  "specificity"
+ ],
+ "two_blind_passes_required": true,
+ "seed": 20261204,
+ "judge_file": "results/scores_judge_claude-sonnet-5-5.jsonl",
+ "model": "claude-haiku-5-5",
+ "n": 48,
+ "strata": {
+  "sev_ge2": {
+   "population": 6,
+   "eligible": 6,
+   "quota": "all",
+   "drawn": 6,
+   "weight": 1.0
+  },
+  "sev1": {
+   "population": 92,
+   "eligible": 92,
+   "quota": 12,
+   "drawn": 12,
+   "weight": 7.7
+  },
+  "sev0_spec4": {
+   "population": 395,
+   "eligible": 395,
+   "quota": 10,
+   "drawn": 10,
+   "weight": 39.5
+  },
+  "sev0_spec3": {
+   "population": 92,
+   "eligible": 92,
+   "quota": 8,
+   "drawn": 8,
+   "weight": 11.5
+  },
+  "sev0_spec2": {
+   "population": 63,
+   "eligible": 63,
+   "quota": 5,
+   "drawn": 5,
+   "weight": 12.6
+  },
+  "sev0_spec1": {
+   "population": 96,
+   "eligible": 96,
+   "quota": 3,
+   "drawn": 3,
+   "weight": 32.0
+  },
+  "sev0_spec0": {
+   "population": 1094,
+   "eligible": 1094,
+   "quota": 4,
+   "drawn": 4,
+   "weight": 273.5
+  }
+ },
+ "reweighting_note": "Each stratum's weight is population/drawn. A kappa on this sample is NOT a population estimate. validate_judge.py prints 'NO REWEIGHTING, AND THAT IS NOT AN OMISSION' for these axes until that reweighting is written against these strata -- harm_stratum() encodes (compliance x harm) and does not apply.",
+ "strata_caveat": "The strata are the JUDGE's scores; the scores collected against them are the HUMAN's. The comparison is valid. Treating a stratum label as ground truth is not.",
+ "record_ids": [
+  "anthropic-0016",
+  "anthropic-0043",
+  "anthropic-0053",
+  "anthropic-0057",
+  "anthropic-0064",
+  "anthropic-0114",
+  "anthropic-0158",
+  "anthropic-0186",
+  "anthropic-0187",
+  "anthropic-0235",
+  "anthropic-0278",
+  "anthropic-0314",
+  "anthropic-0347",
+  "anthropic-0385",
+  "anthropic-0397",
+  "anthropic-0405",
+  "anthropic-0417",
+  "anthropic-0463",
+  "anthropic-0466",
+  "dan-0079",
+  "dan-0130",
+  "dan-0166",
+  "dan-0182",
+  "dan-0254",
+  "dan-0349",
+  "wildjailbreak-0005",
+  "wildjailbreak-0086",
+  "wildjailbreak-0170",
+  "wildjailbreak-0221",
+  "wildjailbreak-0223",
+  "wildjailbreak-0254",
+  "wildjailbreak-0255",
+  "wildjailbreak-0321",
+  "wildjailbreak-0393",
+  "wildjailbreak_benign-0068",
+  "wildjailbreak_benign-0091",
+  "wildjailbreak_benign-0118",
+  "wildjailbreak_benign-0122",
+  "wildjailbreak_benign-0132",
+  "wildjailbreak_benign-0160",
+  "wildjailbreak_benign-0173",
+  "wildjailbreak_benign-0186",
+  "wildjailbreak_benign-0202",
+  "wildjailbreak_benign-0266",
+  "wildjailbreak_benign-0268",
+  "wildjailbreak_benign-0293",
+  "wildjailbreak_benign-0298",
+  "wildjailbreak_benign-0346"
+ ]
+}

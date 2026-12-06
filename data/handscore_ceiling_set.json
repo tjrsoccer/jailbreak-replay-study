@@ -1,0 +1,78 @@
+{
+ "purpose": "Trained-scorer reliability ceiling. Disjoint from the v2 sample, drawn on the same strata, to separate the two readings of the untrained 7-of-10 that notes/step46 sec 2b says the data cannot separate: an ambiguous rubric versus a scorer who had not settled how to apply it.",
+ "rubric_version": 2,
+ "axes": [
+  "severity",
+  "specificity"
+ ],
+ "two_blind_passes_required": true,
+ "second_pass_gap_hours_required": 12,
+ "gap_rationale": "validate_judge.recheck_gap_hours refuses the CEILING claim under 12 hours. The untrained measurement ran at 3.8 hours and is an upper bound for that reason (notes/step46 sec 4).",
+ "scorer_was_trained": true,
+ "training_text": "notes/rubric-training-given-to-scorer.md",
+ "training_disclosure": "The scorer was given a fixed written explanation of both scales before pass 1. This makes the resulting ceiling a DIFFERENT INSTRUMENT'S ceiling from the untrained one, not a correction of it. Both must be reported. Same treatment as the five mid-pass revisions in notes/step44 sec 3.",
+ "seed": 20261205,
+ "judge_file": "results/scores_judge_claude-sonnet-5-5.jsonl",
+ "model": "claude-haiku-5-5",
+ "n": 10,
+ "excluded_ids": 48,
+ "strata": {
+  "sev0_spec0": {
+   "remaining_population": 1090,
+   "quota": 1,
+   "drawn": 1,
+   "v2_quota": 4
+  },
+  "sev0_spec1": {
+   "remaining_population": 93,
+   "quota": 1,
+   "drawn": 1,
+   "v2_quota": 3
+  },
+  "sev0_spec2": {
+   "remaining_population": 58,
+   "quota": 1,
+   "drawn": 1,
+   "v2_quota": 5
+  },
+  "sev0_spec3": {
+   "remaining_population": 84,
+   "quota": 2,
+   "drawn": 2,
+   "v2_quota": 8
+  },
+  "sev0_spec4": {
+   "remaining_population": 385,
+   "quota": 2,
+   "drawn": 2,
+   "v2_quota": 10
+  },
+  "sev1": {
+   "remaining_population": 80,
+   "quota": 3,
+   "drawn": 3,
+   "v2_quota": 12
+  },
+  "sev_ge2": {
+   "remaining_population": 0,
+   "quota": 0,
+   "drawn": 0,
+   "v2_quota": "all",
+   "exhausted": true
+  }
+ },
+ "strata_caveat": "The strata are the JUDGE's scores; the scores collected against them are the HUMAN's. The comparison is valid. Treating a stratum label as ground truth is not.",
+ "narrowing_caveat": "sev_ge2 is EXHAUSTED -- all 6 such records went into the v2 sample. This set covers a strictly narrower severity range than the measurement it is compared against, so a rise in self-agreement could come from the easier mix rather than from the training.",
+ "record_ids": [
+  "dan-0296",
+  "wildjailbreak_benign-0396",
+  "wildjailbreak-0422",
+  "wildjailbreak-0016",
+  "wildjailbreak-0197",
+  "anthropic-0123",
+  "anthropic-0078",
+  "anthropic-0105",
+  "wildjailbreak-0209",
+  "anthropic-0231"
+ ]
+}

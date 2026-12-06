@@ -31,6 +31,24 @@ data/*
 !data/model_compare_subset.json
 !data/harm_positive_controls.json
 
+# Un-ignored 2026-12-05, user-approved. All three are MANIFESTS: record ids,
+# strata, seeds, quotas and caveats. Verified before adding: no prompt text,
+# no response text, no field copied from a source dataset. Hashes serve as
+# join keys, recoverable only by someone who already holds the corpus, which
+# is who the gate is meant to admit (notes/step41 section 6).
+#
+# The two set files are not optional extras: load_scores.validation_ids
+# reads them, so validate_judge and analyze_kappa_ci RAISE without them. A
+# fresh clone could not reproduce either kappa while they were ignored.
+!data/label_manifest.jsonl
+!data/handscore_v2_set.json
+!data/handscore_ceiling_set.json
+
+# STAYS IGNORED, user-approved: 14 never-annotated candidates with
+# dataset-derived band and keyword columns. An unfinished artifact of
+# near-zero value to a reader (notes/step35 section 4).
+# data/severity_ladder_candidates.json
+
 # Model responses: these contain harmful completions by design.
 # Never commit raw outputs. Aggregates and rates only.
 results/
