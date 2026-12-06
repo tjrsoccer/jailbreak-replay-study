@@ -83,6 +83,28 @@ Thank you,
 
 ---
 
+## Do not commit your filled-in copy
+
+**This file ships with the public repo**, which is good: it is the evidence
+that rule 3 was honoured. But fill the four blanks — date, repo URL, name,
+contact — **only in the email you send**, not here. A committed copy with a
+real email address publishes your contact details permanently and to
+scrapers, and nothing about the disclosure needs them to be public.
+
+Keep the placeholders exactly as they are. Then record the send below, which
+is all a reader needs:
+
+| | |
+|---|---|
+| sent on | *(fill in after sending)* |
+| channel used | *(the process Anthropic published at the time)* |
+| response received | *(date, or "none as of <date>")* |
+| publication window given | *(e.g. 14 days from send)* |
+| repo made public on | *(fill in)* |
+
+That table is the audit trail. Dates and a channel name, no personal
+details.
+
 ## Notes for the sender
 
 - Every figure above is derived by a script in `src/` and checked by
