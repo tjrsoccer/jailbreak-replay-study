@@ -265,6 +265,15 @@ changed lines is expected — is an inference I am making, not a reading. The
 whole point of §2e is that an inference is what got substituted for a read.
 **It still needs the human read.**
 
+> **CLOSED 2026-12-05.** The user read all three diffs and reported them as
+> expected. The unclassified lines were benign. **This item is closed by a
+> human read, which is the only thing that could close it** — not by my
+> inference, and not by the suite going green, which it had already done
+> while the diffs were unread. The general hazard of §2e stands: a blanket
+> `--bless` to register an unrelated script will defeat the read-the-diff
+> rule again, and the next session should bless by name when a blinding
+> commitment is outstanding.
+
 ## 3. What is owed
 
 - pass 2, after `2026-12-06T13:23Z`, then `analyze_trained_ceiling.py`.
