@@ -131,9 +131,10 @@ The audit trail is dates and a channel name:
 | sent on | **2026-12-05** |
 | channel used | `usersafety@anthropic.com` (verified 2026-12-05) |
 | response received | *none as of 2026-12-05* |
+| messages sent | two: the notice, and the URL follow-up |
 | publication window given | 14 days — **not before 2026-12-19** |
 | repository | `tjrsoccer/jailbreak-replay-study`, created **2026-12-05**, **private** |
-| URL sent to Anthropic | *(the first email promised it; send once decided)* |
+| URL sent to Anthropic | **2026-12-05**, with an offer of early read access |
 | repo made public on | *(not before 2026-12-19)* |
 
 ### What was verified before the first push
