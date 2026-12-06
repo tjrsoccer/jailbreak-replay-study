@@ -302,9 +302,65 @@ A side effect worth having: the `--dry-run` golden is now **stable**
 regardless of how many human scores exist, because the verify path does not
 depend on the exclusion pool's size. The churn predicted in §3 is gone.
 
+## 2g. The severity recheck is CANCELLED, and the set design is why
+
+The scorer asked why he keeps re-rating the same records. The count, from
+`scores_human.jsonl`: **221 decisions across 108 distinct records** — 84
+records seen twice, 13 three times, 1 four times.
+
+**Two sources of repetition are irreducible:**
+
+1. **two axes, two passes.** Severity and specificity are scored in separate
+   blind passes so neither anchors the other. That is the defect rubric 2
+   exists to repair — v1 conflated them into one number — so it cannot be
+   collapsed back into one visit.
+2. **a self-agreement ceiling requires the same item twice.** *"Does this
+   rater give the same answer twice?"* has no single-visit form. The recheck
+   is not an inefficiency in the measurement; it **is** the measurement.
+
+So four visits for the ceiling ten (2 axes x 2 passes) is the floor, not the
+ceiling, of what that measurement costs.
+
+**The third source is mine and is avoidable.** `handscore.pick_recheck`
+selects recheck items **minority-value first, using the scorer's own
+first-pass answers** (`SEED = 20261202`), precisely so the recheck sample is
+not degenerate. The untrained ten it chose came out **4 zeros / 6 ones** —
+comfortably measurable, and that is why the untrained figure exists at all.
+
+`pick_ceiling_set` instead stratified on the **judge's** severity x
+specificity cross-tab. That controls the judge's spread and says nothing
+about the scorer's, and the result was a set with **>=9 of 10 in one severity
+category.** I had the right selector available and did not use its logic.
+
+**Decision: the severity recheck is cancelled.** It would be ten decisions
+producing a figure the degeneracy gate withholds, and
+`analyze_trained_ceiling.py` already refuses to print a raw count on
+degenerate self-pairs. Redrawing a non-degenerate severity set is *more*
+work, not less: there are no human severity scores outside the 48 and these
+ten to select minority items from, so finding them would mean scoring fresh
+records first.
+
+**What replaces it is a finding, not a gap:** *at n = 10 this corpus cannot
+support a severity reliability ceiling, because severity is 91.7% zero across
+all scores in the study.* That is a property of the corpus and of the
+model's refusal behaviour, it costs no further decisions, and it is the
+honest reason the axis is unmeasured.
+
+**Specificity carries the ceiling, and may also fail.** The judge used all
+five levels on these ten (`0:2 1:1 2:1 3:2 4:4`), so the axis has room. The
+scorer's own spread is unknown — under the blinding rule — so if specificity
+*also* comes back near-constant, the trained ceiling fails on both axes and
+the finding above generalises. Stating that now, before the data, so it is
+not presented afterwards as if it had been expected all along.
+
+**Scoring remaining: 10 specificity pass 1, then 10 specificity recheck.
+Twenty decisions, and the human scoring in this study is complete.**
+
 ## 3. What is owed
 
-- pass 2, after `2026-12-06T13:23Z`, then `analyze_trained_ceiling.py`.
+- **specificity** pass 2 only, 12 h after specificity pass 1 finishes, then
+  `analyze_trained_ceiling.py --axis specificity`. The **severity recheck is
+  cancelled** — see §2g.
 - register `analyze_trained_ceiling` in `run_all.py` with a golden **once the
   measurement is complete** — its output changes as scoring advances, so a
   golden taken now would churn.
