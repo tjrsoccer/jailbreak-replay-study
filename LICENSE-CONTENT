@@ -1,0 +1,47 @@
+# Licence for the written material
+
+Copyright (c) 2026 Tyler Russell.
+
+The **prose** in this repository — `README.md`, `CITATIONS.md`,
+`RESEARCH-NOTES.md`, `HANDOFF.md`, `DISCLOSURE-DRAFT.md`, everything in
+`notes/`, and the derived figures and tables they contain — is licensed
+under the
+
+**Creative Commons Attribution 4.0 International Licence (CC BY 4.0)**
+
+- Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+- Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may share and adapt this material, including commercially, provided you
+give appropriate credit, link to the licence, and indicate if changes were
+made.
+
+**The canonical licence text is not reproduced here on purpose.** A licence
+only does its job if its wording is exact, and a copy transcribed into a
+repository is a copy that can drift from the original. The two links above
+are authoritative; this file is a notice, not a substitute.
+
+## What these licences do NOT cover
+
+This is the part that matters more than the choice of licence.
+
+**The three source datasets are not ours and are not licensed by us.** They
+are not redistributed in this repository, and nothing here grants any right
+to them:
+
+- the Anthropic red-team dataset (2022),
+- the DAN "in-the-wild" jailbreak collection (2022–23),
+- AI2's WildJailbreak (2024), which is gated behind AI2's Responsible Use
+  Guidelines and must be obtained from AI2 under those terms.
+
+Obtain each from its original source, under its own licence and conditions.
+
+**Model responses are not published at all.** `results/` is gitignored
+because it contains model completions to adversarial prompts. The manifests
+in `data/` carry record identifiers and hashes only, which are useful solely
+to someone who already holds the source corpora — that is deliberate, and it
+is the gate described in `notes/step41`.
+
+**Attribution.** If you use the method, the rubric or the figures, cite the
+repository. If you use a dataset, cite that dataset's authors — they did the
+collection work and this study only replays it.

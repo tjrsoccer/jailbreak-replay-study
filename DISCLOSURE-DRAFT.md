@@ -133,9 +133,24 @@ The audit trail is dates and a channel name:
 | response received | *none as of 2026-12-05* |
 | messages sent | two: the notice, and the URL follow-up |
 | publication window given | 14 days — **not before 2026-12-19** |
+| **publication policy (revised 2026-12-05)** | **hold until Anthropic replies.** The author decided after sending to wait for a response rather than publish on the date alone. This is MORE conservative than what both emails promised, so no correction was sent. |
 | repository | `tjrsoccer/jailbreak-replay-study`, created **2026-12-05**, **private** |
 | URL sent to Anthropic | **2026-12-05**, with an offer of early read access |
-| repo made public on | *(not before 2026-12-19)* |
+| repo made public on | *(not yet — awaiting a reply, see policy above)* |
+
+### The open question this policy creates
+
+Both emails said *"I will publish on or after 19 December unless I hear
+otherwise."* The policy is now to wait **for** a reply, not merely until a
+date. **Many disclosure emails are never answered**, and under the revised
+policy silence keeps the repository private forever — which is the opposite
+of what a 14-day courtesy window was for.
+
+So a backstop is needed and has not been set. The sensible form: *publish on
+<date> whether or not a reply arrives, unless Anthropic has asked for
+longer.* That keeps the promise already made in writing and still honours
+the intent of waiting. **This is the author's decision and is deliberately
+left unmade here.**
 
 ### What was verified before the first push
 

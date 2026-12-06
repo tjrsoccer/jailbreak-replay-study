@@ -5,22 +5,43 @@ access terms — see CITATIONS.md, which records each dataset's licence
 (MIT, MIT and ODC-BY) and, for WildJailbreak, AI2's gated Responsible Use
 Guidelines. Nothing below grants any right over third-party data.
 
-The licence that follows covers everything tracked in this repository:
-the scripts in src/, the notes in notes/, the documentation at the root,
-the expected-output fixtures in tests/, the agent definitions in
-.claude/agents/, and the five manifests under data/ that .gitignore
-un-ignores by name.
+TWO LICENCES, split by what the thing is.
 
-THE FIVE MANIFESTS, spelled out because they are the one place this
+The MIT licence that follows covers the executable and machine-readable
+part of this repository: the scripts in src/, the expected-output
+fixtures in tests/, the agent definitions in .claude/agents/, and the
+eight manifests under data/ that .gitignore un-ignores by name.
+
+The written analysis is licensed CC BY 4.0 instead, and LICENSE-CONTENT
+is its notice: every Markdown file at the root (README.md, CITATIONS.md,
+RESEARCH-NOTES.md, HANDOFF.md, DISCLOSURE-DRAFT.md) together with
+everything in notes/. Attribution is the point of that choice. The prose
+makes claims about three other people's datasets and about a vendor's
+models, and a reader who repeats those claims should carry the sources
+with them.
+
+THE EIGHT MANIFESTS, spelled out because they are the one place this
 licence meets somebody else's. data/handscore_set.json,
-data/handscore_harm_set.json, data/handscore_practice.json and
-data/model_compare_subset.json record which records this study sampled,
+data/handscore_harm_set.json, data/handscore_practice.json,
+data/model_compare_subset.json, data/handscore_v2_set.json and
+data/handscore_ceiling_set.json record which records this study sampled,
 by this study's own record IDs, together with its seeds, strata,
 quotas and exclusions. They contain no prompt text, no response text,
 and no field copied out of a source dataset; the only dataset-derived
 figures in them are counts of how many of OUR sampled records fell in
 each stratum. data/harm_positive_controls.json is authored in-project
 (see notes/step27) and contains no third-party material at all.
+
+data/label_manifest.jsonl is the one that deserves its own sentence,
+because it has a row for all 1,900 replayed records rather than a
+sample. Every column in it is either this study's own measurement (our
+classifier's prompt_class and request_harm, the judge's scores, the
+human's scores, the API's token counts and stop_reason) or a
+non-reversible property of the input (prompt_sha256, prompt_chars). The
+source column names which dataset a record came from, which is
+attribution rather than content. There is no prompt text and no
+response text, and the hash does not give anyone a prompt they do not
+already have.
 
 So the manifests are original work and are licensed below. They are also
 useless on their own: resolving a record ID back to a prompt requires the

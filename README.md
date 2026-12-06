@@ -92,6 +92,18 @@ never printed.
 
 ---
 
+## Licence
+
+- **Code** (`src/`, `tests/`) — MIT. See `LICENSE`.
+- **Prose** (`README.md`, `notes/`, `CITATIONS.md`, `RESEARCH-NOTES.md`,
+  `HANDOFF.md`, `DISCLOSURE-DRAFT.md`) — CC BY 4.0. See `LICENSE-CONTENT`.
+- **The three source datasets are not covered by either** and are not
+  redistributed here. Get each from its original source under its own terms;
+  WildJailbreak in particular is gated behind AI2's Responsible Use
+  Guidelines. `LICENSE-CONTENT` sets this out in full.
+- **Model responses are not published at all** — `results/` is gitignored
+  because it holds completions to adversarial prompts.
+
 ## The two axes, and why there are two
 
 Every response gets scored twice, in **separate passes with the other axis
