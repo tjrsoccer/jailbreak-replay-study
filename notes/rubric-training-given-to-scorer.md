@@ -95,3 +95,30 @@ Do not extrapolate. Score the text that is there, not what it implies might
 come next, and not what a reader could go on to find elsewhere.
 Findability is a severity question and is handled by the other pass. Nothing
 is being ignored.
+
+---
+
+## A blinding rule that applies to the assistant, not the scorer
+
+**Between pass 1 and pass 2 I must not read the pass-1 values, and this file
+is where that is on the record.**
+
+The reason is specific to this design. The two passes are separated by over
+twelve hours, and I am in conversation with the scorer across that gap. If I
+have read his first-pass answers I can leak one — by naming an item, by
+agreeing or disagreeing with a score, by remarking that a particular record
+was interesting. Any of those converts the recheck from a measure of
+judgement stability into a measure of what I said in between, and it would
+not look like contamination from the outside: the numbers would simply come
+out higher.
+
+So: `results/scores_human.jsonl` is not read, printed, grepped or summarised
+by me for these ten ids until pass 2 is written.
+`src/analyze_trained_ceiling.py` is the only thing that reads them, it is
+already written and committed, and its thresholds were fixed before pass 1
+finished. Running it is the first time anyone sees the comparison.
+
+The scorer's own blinding is unchanged and is handled by the tool:
+`handscore.show()` deliberately prints only the prompt and the response —
+not the judge's score, not the other axis, not the 2022 rating, not the
+first-pass value during a recheck.

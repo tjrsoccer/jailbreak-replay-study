@@ -219,8 +219,20 @@ def confusion(pairs, categories, label_a, label_b):
           + f"{len(pairs):>{width}}")
 
 
-def recheck_gap_hours(axis):
+def recheck_gap_hours(axis, ids=None):
     """Hours between the end of the original pass and the start of the recheck.
+    `ids`: restrict to these record_ids. Default None keeps every existing
+    caller's behaviour exactly, so no golden moves. It exists because the
+    function takes max() over first-pass timestamps and min() over recheck
+    timestamps across the WHOLE file, and the moment a second hand-score set
+    exists that is wrong: for a set scored today, `first_end` is today and
+    `recheck_start` is the PREVIOUS set's recheck from an earlier day, so the
+    gap comes out NEGATIVE. That fails safe -- a negative gap is under 12 and
+    the guard refuses -- but it refuses the new measurement for a reason that
+    has nothing to do with it, which is a guard firing on noise. Scoping to
+    one set's ids is the fix, and it stays in THIS function rather than
+    becoming a second gap function, for the reason severity_census gives: a
+    second copy is a second chance to disagree silently.
 
     The recheck is only a measure of judgement stability if the scorer has
     genuinely forgotten the items. Scored back-to-back it measures memory, and
@@ -251,6 +263,8 @@ def recheck_gap_hours(axis):
             except Exception:
                 continue
             if s.get(axis) is None:
+                continue
+            if ids is not None and s.get("record_id") not in ids:
                 continue
             # VERSION FILTER, matching every other score loader in this
             # project. It is benign today -- no axis name is re-used across
