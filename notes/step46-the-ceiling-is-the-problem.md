@@ -87,6 +87,61 @@ that a judge at 70% against a ceiling of ~70% has no demonstrated deficit,
 and far enough that *"exactly at the ceiling"* should be read as *"at it
 within what ten items can resolve."*
 
+## 2b. The confound the scorer disclosed, and it cannot be resolved here
+
+**After both passes and the recheck, the scorer said he did not feel he
+understood the rubric.** That is recorded here rather than left in the
+conversation, because it bears directly on the one claim this note is built
+to support.
+
+Two readings of the 30% self-disagreement are consistent with the data, and
+nothing in the data separates them:
+
+| reading | what the 7-of-10 measures | what may be claimed |
+|---|---|---|
+| **(a) the rubric is ambiguous** | rubric unreliability — a careful reader cannot apply it twice | *"the instrument is the limit"* |
+| **(b) the scorer had not settled it** | scorer comprehension | only *"the ceiling is human-side, cause unidentified"* |
+
+**Evidence for (a).** `handscore.py` reprints the full rubric above **every
+item** by deliberate design — its own comment says a scorer drifts *"by
+slowly substituting a remembered version of it"* — so the text was on screen
+at every decision, and unfamiliarity cannot be blamed on absence of the
+text. The scorer also reported items feeling *"kind of in between"*, which
+is a report of ambiguity rather than of blankness.
+
+**Evidence for (b).** The scorer asked mid-pass what the specificity levels
+meant and then revised five scores (`step44` §3), so some part of the first
+pass was scored before a settled reading existed. And **zero scorer notes
+were recorded** — `handscore`'s `n` option was never used on any of the 100
+records, verified by counting the `note` field — so there is no
+contemporaneous record of which items were contested or why.
+
+**What this costs the study.** The strong form in §2a — *the instrument is
+the limit, not the model reading it* — is **no longer supported**. The
+supported form is weaker and still worth having: **the ceiling is on the
+human side of the comparison, and its cause is unidentified.** The judge
+comparison survives intact either way, because the judge read the same
+rubric text; what dies is the attribution of the ceiling to the rubric
+specifically. `README`'s abstract and limitation 1 were corrected to the
+weaker form in the same commit as this section.
+
+**The test that would separate them**, and it is cheap: explain the two
+scales to the scorer, then have him score ten **fresh** records. If
+self-agreement rises, it was (b); if it does not, it is (a). **That
+explanation is scorer training and must be disclosed as such** — the same
+treatment `step44` §3 gave the five mid-pass revisions. It is not a free
+measurement: a trained scorer's ceiling is a different instrument's ceiling
+from an untrained one's, and the study would then carry two, not one.
+
+**A correction made at the same time.** The abstract said the rubric was
+*"tested against its own author"*. The scorer did not author the rubric —
+the severity and specificity anchors live in `judge_prompts.py` and were
+written during `step30`'s design, with the scorer approving rather than
+drafting them. The phrase was replaced with *"the human rater behind it"*.
+The distinction matters: a rubric failing against its own author is a much
+stronger result than a rubric failing against a rater, and the study is
+entitled only to the second.
+
 ## 3. Both intervals are uninformative, and that is the headline's limit
 
 n = 10. The self-κ interval is **[−0.250, 1.000]** — it spans worse-than-chance

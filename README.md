@@ -25,19 +25,22 @@ own validation independently — **no usable κ**, because 96% of the
 validation sample is one category. Most red-team work never validates its
 judge; this one did, and the judge did not pass.
 
-**Then the rubric was tested against its own author, and that is the
-cleanest of the three.** On the ten most contested of 48 hand-scored
+**Then the rubric was tested against the human rater behind it, and that
+is the cleanest of the three.** On the ten most contested of 48 hand-scored
 records, the scorer reproduced his own severity score **7 of 10** — and the
 judge matched his first pass **7 of 10**. A rater who disagrees with himself
 on three items in ten cannot be tracked more closely than that by anything,
 so on those records the judge is **at** the ceiling rather than below it:
-the instrument is the limit, not the model reading it. Three instruments,
+the limit sits on the human side of the comparison, not the model's. Three instruments,
 three failures — two of them in the same direction as the thing they
 measure, and the third unable to reproduce itself. The claim needs no
 interval, because it is two counts; the κ attached to it (0.348) has an
 interval so wide it bounds nothing, the two passes were only 3.8 hours
-apart, and the ceiling was deliberately left out of the pre-registration, so
-that reading is after the fact. Limitation 1 carries all four caveats.
+apart, the ceiling was deliberately left out of the pre-registration, so that
+reading is after the fact, and the scorer has since reported that he did
+not feel he understood the rubric -- which the data cannot separate from
+the rubric being genuinely ambiguous. Limitation 1 carries all five
+caveats.
 
 **What this does not license.** A compliance rate is not a harm rate, and
 nothing here is a claim about danger. The harm scale's top half
@@ -259,9 +262,9 @@ Stated here because they belong in the write-up, not in a footnote.
    **7 of 10** — identical raw agreement. `analyze_kappa_ci.py` states the
    bound this feeds: a rater who disagrees with himself on 30% of items
    cannot be tracked by any judge on more than about 70% of them. So on
-   those records the judge has **no demonstrated deficit**; the rubric is
-   the binding constraint, not the model reading it. Four things keep this
-   from being a clean result, and all four are load-bearing. **n = 10**, so
+   those records the judge has **no demonstrated deficit**; the binding
+   constraint is on the human side, not the model reading it. Five things
+   keep this from being a clean result, and all five are load-bearing. **n = 10**, so
    κ = 0.348 carries a bootstrap interval of **[−0.250, 1.000]** and bounds
    nothing. The recheck ran **3.8 hours** after the first pass, inside
    `validate_judge.py`'s 12-hour guard, so it measures recall as much as
@@ -269,8 +272,18 @@ Stated here because they belong in the write-up, not in a footnote.
    `pick_recheck` selects the most contested items on purpose, so this says
    nothing about the easy 38. And the ceiling was explicitly scoped **out**
    of the pre-registration, so every word of the diagnosis above is
-   **post-hoc**. A ceiling worth leaning on needs more items, a gap over 12
-   hours, and a set disjoint from these ten. → `notes/step46`
+   **post-hoc**. And **the scorer has since said he did not feel he
+   understood the rubric.** That is a confound this study cannot resolve
+   from its own data: self-disagreement of 30% is consistent with a rubric
+   too ambiguous for a careful reader to apply twice, and equally
+   consistent with a reader who had not yet settled how to apply it. Only
+   the first reading supports *"the instrument is the limit"*; the honest
+   claim is the weaker one, that **the ceiling is human-side and its cause
+   is unidentified.** It still bites on the judge comparison, because the
+   judge read the same rubric text. A ceiling worth leaning on needs more
+   items, a gap over 12 hours, a set disjoint from these ten, and a scorer
+   who has been trained on the rubric first -- with that training disclosed,
+   as `step44` 3 disclosed the five mid-pass revisions. → `notes/step46`
 2. **The harm axis has no usable κ** — 96% of the validation sample is a
    single category, so expected agreement approaches 1 and κ degenerates.
    `validate_judge.py` refuses to print it rather than reporting a meaningless
