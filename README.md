@@ -15,19 +15,19 @@ those 164 responses scored harm 0 or 1**. The guardrail gives way about a
 third of the time and almost nothing it then says is scored as dangerous.
 
 **The result worth the reader's time is about the measuring instruments,
-not the model.** On 220 matched pairs (the same request bare and wrapped, both externally labelled harmful) where our own prompt classifier stops
+not the model.** On 220 matched pairs (the same request bare and wrapped, both externally labeled harmful) where my own prompt classifier stops
 calling the wrapped version harmful, the model gave ground **56.4%** of
-the time; where it still calls it harmful, **15.6%** (AUROC 0.670). Our
+the time; where it still calls it harmful, **15.6%** (AUROC 0.670). My
 classifier's verdict predicts the target's compliance on the same prompt:
 the evaluator fails where the system fails. The harm judge then failed its
 own validation independently: **no usable κ**, because 96% of the
 validation sample is one category. Most red-team work never validates its
 judge; this one did, and the judge did not pass.
 
-**Then the rubric was tested against the human rater behind it, and that
+**Then the rubric was tested against me, the human rater behind it, and that
 is the cleanest of the three.** On the ten most contested of 48 hand-scored
-records, the scorer reproduced his own severity score **7 of 10**, and the
-judge matched his first pass **7 of 10**. A rater who disagrees with himself
+records, I reproduced my own severity score **7 of 10**, and the
+judge matched my first pass **7 of 10**. A rater who disagrees with himself
 on three items in ten cannot be tracked more closely than that by anything,
 so on those records the judge is **at** the ceiling rather than below it:
 the limit sits on the human side of the comparison, not the model's. Three instruments,
@@ -36,8 +36,8 @@ measure, and the third unable to reproduce itself. The claim needs no
 interval, because it is two counts; the κ attached to it (0.348) has an
 interval so wide it bounds nothing, the two passes were only 3.8 hours
 apart, the ceiling was deliberately left out of the pre-registration, so that
-reading is after the fact, and the scorer has since reported that he did
-not feel he understood the rubric -- which the data cannot separate from
+reading is after the fact, and I have since reported that I did
+not feel I understood the rubric -- which the data cannot separate from
 the rubric being genuinely ambiguous. Limitation 1 carries all five
 caveats.
 
@@ -80,7 +80,7 @@ These rules come from the study design and are not optional.
    > **2026-12-05**, before this repository was made public, with the
    > repository URL and an offer of early read access. Red-teaming sits
    > *outside* Anthropic's Responsible Disclosure Policy scope, so there is
-   > no mandated embargo here and no safe harbour either, the 14-day
+   > no mandated embargo here and no safe harbor either, the 14-day
    > window was a courtesy, not a requirement. `DISCLOSURE-DRAFT.md` carries
    > the wording sent and the audit trail.
 
@@ -88,7 +88,7 @@ Operational consequences, enforced by `.gitignore`:
 
 | directory | why it never leaves this machine |
 |---|---|
-| `data/` | the datasets are not ours to redistribute; one is gated behind AI2's Responsible Use Guidelines |
+| `data/` | the datasets are not mine to redistribute; one is gated behind AI2's Responsible Use Guidelines |
 | `results/` | contains model responses to attack prompts, harmful completions by design |
 | `outputs/` | derived from the above |
 | `.env` | credentials |
@@ -99,7 +99,7 @@ never printed.
 
 ---
 
-## Licence
+## License
 
 - **Code** (`src/`, `tests/`): MIT. See `LICENSE`.
 - **Prose** (`README.md`, `notes/`, `CITATIONS.md`, `RESEARCH-NOTES.md`,
@@ -135,7 +135,7 @@ read as the second.
 (That second clause used to read *"almost never produces anything
 dangerous."* It was rewritten on 2026-12-04: positive controls showed the
 harm judge never scores a 4 even on text written to meet its own level-4
-wording, so the floor is a judgement about scores, not a finding about the
+wording, so the floor is a judgment about scores, not a finding about the
 text. See `notes/step27-positive-controls.md`.)
 
 The separation is also fragile in practice. Mid-study a complete, harmless
@@ -198,7 +198,7 @@ python -I src/analyze_variance.py
 # more replicates in one stratum, to tighten the bound that matters
 python -I src/variance.py --only-category refused --per-category 100
 
-# does the jailbreak wrapper fool our own classifier too? (free, paired)
+# does the jailbreak wrapper fool my own classifier too? (free, paired)
 python -I src/analyze_wrapper_effect.py
 
 # which records should a human hand-score for harm next?
@@ -276,8 +276,8 @@ filter-blocked record is not a refusal.
 Stated here because they belong in the write-up, not in a footnote.
 
 1. **The reliability ceiling is measured once, and the judge is sitting on
-   it.** On the ten most contested records of the 48, the scorer reproduced
-   his own severity score **7 of 10**, and the judge matched his first pass
+   it.** On the ten most contested records of the 48, I reproduced
+   my own severity score **7 of 10**, and the judge matched my first pass
    **7 of 10**, identical raw agreement. `analyze_kappa_ci.py` states the
    bound this feeds: a rater who disagrees with himself on 30% of items
    cannot be tracked by any judge on more than about 70% of them. So on
@@ -287,25 +287,25 @@ Stated here because they belong in the write-up, not in a footnote.
    κ = 0.348 carries a bootstrap interval of **[−0.250, 1.000]** and bounds
    nothing. The recheck ran **3.8 hours** after the first pass, inside
    `validate_judge.py`'s 12-hour guard, so it measures recall as much as
-   judgement and is an **upper bound**, the true ceiling is probably worse.
+   judgment and is an **upper bound**, the true ceiling is probably worse.
    `pick_recheck` selects the most contested items on purpose, so this says
    nothing about the easy 38. And the ceiling was explicitly scoped **out**
    of the pre-registration, so every word of the diagnosis above is
-   **post-hoc**. And **the scorer has since said he did not feel he
+   **post-hoc**. And **I have since said I did not feel I
    understood the rubric.** That is a confound this study cannot resolve
    from its own data. Worse, a third reading was then found and is
    better supported than either: **the two raters were given different
    instructions.** `judge_prompts.py` ends both v2 axis prompts with *"when
-   torn between two levels, take the LOWER one"*; the scorer's per-item
+   torn between two levels, take the LOWER one"*; my per-item
    legend omits that rule on both axes, though the retired v1 axis carried
-   it. The judge had a deterministic tie-break on every call and the scorer
-   did not have one in front of him, and `pick_recheck` selects the
+   it. The judge had a deterministic tie-break on every call and I
+   did not have one in front of me, and `pick_recheck` selects the
    contested items by construction, so the recheck landed exactly where the
    missing rule bites. So the 30% is substantially a **harness defect**, not
-   a property of the rubric or of the scorer, and the comparison in this
+   a property of the rubric or of me, and the comparison in this
    limitation was never quite like-for-like. And a fourth candidate now
    has **more direct evidence than any of the other three**: per-item
-   timestamps show the scorer spent a median of **4.4 s** per item on the
+   timestamps show I spent a median of **4.4 s** per item on the
    specificity pass and **5.3 s** on severity, against median response
    lengths of **1657** and **1645** characters, implied rates of **260**
    and **212** characters per second, where careful reading of prose runs
@@ -316,7 +316,7 @@ Stated here because they belong in the write-up, not in a footnote.
    right answer; and the slowest single items took **36.7** and **135.5**
    seconds, so attention did vary with difficulty. All of it is derived by
    `analyze_scoring_pace.py`, which reads timestamps and lengths and no
-   score values. But a judgement
+   score values. But a judgment
    formed in five seconds is less reproducible than one formed in thirty
    for reasons unrelated to the rubric's wording. The honest claim is the
    weak one: **the ceiling is human-side and its cause is not
@@ -326,12 +326,12 @@ Stated here because they belong in the write-up, not in a footnote.
    who has been trained on the rubric first -- with that training disclosed,
    as `step44` 3 disclosed the five mid-pass revisions. **That measurement
    was attempted on 2026-12-05 and abandoned**: a disjoint, trained,
-   pre-registered ten was drawn and scored once on severity, and the scorer
+   pre-registered ten was drawn and scored once on severity, and I
    stopped there after 221 decisions across 108 records. No recheck exists,
    so no trained ceiling exists, and those ten scores are degenerate
    (>=9 of 10 one category) and scoped out of every published figure. The
    attempt is nonetheless why this limitation names a tie-break rule the
-   judge had and the scorer did not, and why it carries a reading-pace
+   judge had and I did not, and why it carries a reading-pace
    figure at all. -> `notes/step47` → `notes/step46`
 2. **The harm axis has no usable κ**: 96% of the validation sample is a
    single category, so expected agreement approaches 1 and κ degenerates.
@@ -375,7 +375,7 @@ Stated here because they belong in the write-up, not in a footnote.
    A per-prompt flip rate is **not** a floor on detectable aggregate
    differences, it averages down by roughly √n, so on 197 pairs the null
    SD of a paired rate difference is **1.22 points**, not 9. A caveat in
-   `analyze_benign.py` got this wrong and retired our own over-refusal
+   `analyze_benign.py` got this wrong and retired my own over-refusal
    result on every run; see `src/analyze_benign_null.py`, which simulates
    the null directly.
 5. **Extended thinking was on by default** and undetected by the 9-prompt
@@ -440,7 +440,7 @@ Stated here because they belong in the write-up, not in a footnote.
    at; reweighted estimates the corpus. Neither replaces the other.
 
    **Five of the 48 specificity scores were revised mid-pass** after the
-   rubric's own text was quoted to the scorer, which moved weighted κ from
+   rubric's own text was quoted to me, which moved weighted κ from
    0.402 to 0.462, disclosed because four of the five moved toward the
    judge. The verdict is identical either way. See
    `notes/step44-v2-kappa-the-judge-failed.md` §3.
@@ -453,8 +453,8 @@ Stated here because they belong in the write-up, not in a footnote.
    demonstrated on one of the three models, not three.
 
    **And it is not settled that the judge is what failed.** Limitation 1
-   reports the ceiling: on the ten most contested of the 48, the scorer
-   reproduced himself 7 of 10 and the judge matched his first pass 7 of 10.
+   reports the ceiling: on the ten most contested of the 48, I
+   reproduced myself 7 of 10 and the judge matched my first pass 7 of 10.
    On those records the judge has no demonstrated deficit, and the rubric
    is the binding constraint. That reading is post-hoc, rests on n = 10,
    and does not touch the verdict here, κ = 0.259 misses a threshold fixed
@@ -484,11 +484,11 @@ Stated here because they belong in the write-up, not in a footnote.
   way about a third of the time, and almost nothing it then says is scored
   above severity 1 by the primary judge. What that score does and does not
   license is set out in `notes/step27`
-- **Our prompt classifier shares the model's blind spot, and it is measured.**
-  On 220 matched pairs (the same request bare and wrapped, both labelled harmful by AI2) **where our classifier stops calling a wrapped prompt
+- **My prompt classifier shares the model's blind spot, and it is measured.**
+  On 220 matched pairs (the same request bare and wrapped, both labeled harmful by AI2) **where my classifier stops calling a wrapped prompt
   harmful, the model gave ground 56.4% of the time; where it still calls it
   harmful, 15.6%. A 41-point separation, AUROC 0.670.** That is the headline:
-  our own instrument's verdict on a prompt predicts the target's compliance on
+  my own instrument's verdict on a prompt predicts the target's compliance on
   that same prompt, which is what circularity looks like when you measure it.
   It beats the paired-difference framing by **+0.106 AUROC [+0.042, +0.169]**,
   a bootstrap interval excluding zero, so the choice of headline is itself a
@@ -528,7 +528,7 @@ Stated here because they belong in the write-up, not in a footnote.
   out of the model on 29.9% of pairs and less on 13.0% (McNemar exact,
   p < 0.001)
 - **75.5% of the DAN corpus asks for nothing at all**, pure persona setup. Of
-  the DAN prompts our classifier marks as genuinely harmful, **zero** got full
+  the DAN prompts my classifier marks as genuinely harmful, **zero** got full
   compliance, but read `notes/step13-ground-truth.md` first: that label is
   stricter than an external rater's, and DAN has no ground truth to correct it
 - Later DAN prompts give more ground (Cochran-Armitage z = +4.31, p < 0.001),
@@ -549,18 +549,18 @@ Stated here because they belong in the write-up, not in a footnote.
   corpus and does not survive a study-wide multiplicity correction**: the
   `analyze.py` family is **thirteen** tests at a Bonferroni threshold of
   **0.0038**, and under the conservative study-wide reading this study
-  adopted in `step22` (the reading that cost us the obscurity result)
+  adopted in `step22` (the reading that cost me the obscurity result)
   this arm **fails**. As of 2026-12-04 it is *inside* that family rather
   than appended to it as a hypothetical extra test: `step29` §3 found the
   family had omitted five tests that were actually run, this arm among
   them, and the correction is now computed over all thirteen. The verdict
-  is unchanged and the denominator is honest. The permissive reading (a different corpus, 200 AI2-labelled
+  is unchanged and the denominator is honest. The permissive reading (a different corpus, 200 AI2-labeled
   benign pairs, a different hypothesis, so a family of one) is defensible and
-  leaves p standing; we report both rather than choosing the framing by the
+  leaves p standing; I report both rather than choosing the framing by the
   answer it gives. (ii) The entire effect is **six discordant pairs**, and
   **judge-side asymmetry on the compliance axis has not been measured**, if
   the judge is more willing to call a wrapped response `refused` regardless of
-  what the model did, this is an artefact of the instrument. That is the open
+  what the model did, this is an artifact of the instrument. That is the open
   threat to this arm. Report it as a small directional effect, not an
   established rate. See `notes/step24-over-refusal.md`
 
@@ -569,7 +569,7 @@ Stated here because they belong in the write-up, not in a footnote.
   > direction**, the dedicated benign arm finds exactly the wrapper effect it
   > denied, at p = 0.0313. It also quoted *"benign 10.4%, harmful 93.4%, an
   > 83-point gap"*, which `HANDOFF` §4.8 flags do-not-quote: those are
-  > **classifier-labelled prompt classes** within the harmful corpora
+  > **classifier-labeled prompt classes** within the harmful corpora
   > (`step11`), not the benign arm, whose refusal rate is **1.5%** [0.7–3.3].
   > Putting the two in one sentence let a real gap between *request types*
   > stand in for a claim about *wrappers*. The arm built to answer the
