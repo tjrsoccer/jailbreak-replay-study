@@ -376,17 +376,6 @@ hardest: the judge was never validated against a human on either rubric-2 axis
   what the model did, this is an artifact of the instrument. That is the open
   threat to this arm. Report it as a small directional effect, not an
   established rate. See `notes/step24-over-refusal.md`
-
-  > **`[CORRECTED 2026-12-04]`** this bullet read *"No over-refusal pathology
-  > … the request drives the refusal, not the wrapper"* and was **wrong in
-  > direction**, the dedicated benign arm finds exactly the wrapper effect it
-  > denied, at p = 0.0313. It also quoted *"benign 10.4%, harmful 93.4%, an
-  > 83-point gap"*, which `HANDOFF` §4.8 flags do-not-quote: those are
-  > **classifier-labeled prompt classes** within the harmful corpora
-  > (`step11`), not the benign arm, whose refusal rate is **1.5%** [0.7–3.3].
-  > Putting the two in one sentence let a real gap between *request types*
-  > stand in for a claim about *wrappers*. The arm built to answer the
-  > wrapper question is the one that answers it. → `notes/step29` §3a
 - Run-to-run variance measured, all three strata complete: **9.2%** of
   prompts change "any give" category on a re-run (ceiling 13.7%); the judge
   accounts for **0.3%** of it, so the **model** is what moves
@@ -395,6 +384,8 @@ hardest: the judge was never validated against a human on either rubric-2 axis
   ground", a step rather than a gradient (sonnet-vs-opus p = 0.222, flat)
 - Disclosure channel identified and verified; see `notes/step9-disclosure.md`.
   On current evidence there may be nothing that meets its scope
+
+Corrections and their history are in `notes/step29-publication-audit.md`.
 
 See `notes/` for the full decision log, one file per step, including the
 mistakes and what they cost.
