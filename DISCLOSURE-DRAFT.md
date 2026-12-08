@@ -1,4 +1,4 @@
-# Pre-publication disclosure — draft for the user to read and send
+# Pre-publication disclosure: draft for the user to read and send
 
 **Status: SENT 2026-12-05 to `usersafety@anthropic.com`.** Sent from the
 author's own account at his explicit instruction. The text below is the
@@ -10,7 +10,7 @@ public.
 
 ## The channel, verified 2026-12-05
 
-**`usersafety@anthropic.com`** — confirmed on
+**`usersafety@anthropic.com`**: confirmed on
 <https://www.anthropic.com/responsible-disclosure-policy> (last updated
 Feb 14 2025), which states it welcomes reports concerning safety issues and
 *"jailbreaks"* and asks that they go to that address with enough detail to
@@ -35,8 +35,7 @@ outside that policy**, which has two consequences:
   can tell us to sit on it.
 - **No safe harbour from that policy either.** Its promise not to pursue
   legal action is tied to research conducted under the policy. Nothing here
-  is adversarial toward Anthropic's systems — no accounts, no infrastructure,
-  only their public API used as intended — so there is little for safe
+  is adversarial toward Anthropic's systems (no accounts, no infrastructure, only their public API used as intended) so there is little for safe
   harbour to cover. Worth knowing rather than assuming.
 
 The policy does ask that reports *"include any plans or intentions for public
@@ -130,13 +129,13 @@ The audit trail is dates and a channel name:
 |---|---|
 | sent on | **2026-12-05** |
 | channel used | `usersafety@anthropic.com` (verified 2026-12-05) |
-| response received | **automated acknowledgment, 2026-12-05 21:20**, from "User Safety from Anthropic" / Anthropic Safeguards Team. **Not a substantive reply** — see below. |
+| response received | **automated acknowledgment, 2026-12-05 21:20**, from "User Safety from Anthropic" / Anthropic Safeguards Team. **Not a substantive reply**. See below. |
 | messages sent | two: the notice, and the URL follow-up |
-| publication window given | 14 days — **not before 2026-12-19** |
+| publication window given | 14 days: **not before 2026-12-19** |
 | **publication policy (DECIDED 2026-12-05)** | **publish on 2026-12-19 whether or not a reply arrives, unless Anthropic asks for longer.** A reply before then may move the date later, never earlier. |
 | repository | `tjrsoccer/jailbreak-replay-study`, created **2026-12-05**, **private** |
 | URL sent to Anthropic | **2026-12-05**, with an offer of early read access |
-| repo made public on | *(pending — due 2026-12-19, see policy above)* |
+| repo made public on | *(pending, due 2026-12-19, see policy above)* |
 
 ### The acknowledgment of 2026-12-05, and what it is not
 
@@ -156,14 +155,14 @@ and the distinction matters for how this is described in public:
    the findings.
 2. **It does not ask for longer**, so under the policy above the date does
    not move. **2026-12-19 stands.**
-3. **It does confirm the channel works** — the address accepts mail and
+3. **It does confirm the channel works**, the address accepts mail and
    routes it to a safety queue rather than bouncing. That was the one
    remaining uncertainty about the channel, and it is now closed.
 
 Recorded from a screenshot of the thread supplied by the author, which shows
 the message time but not a date stamp; dated 2026-12-05 because it sits in
 the same thread as that day's follow-up. If a substantive reply arrives
-later, it supersedes this row — this one does not.
+later, it supersedes this row, this one does not.
 
 ### The backstop, and why there is one
 
@@ -174,7 +173,7 @@ An intermediate policy of *hold until Anthropic replies* was considered and
 rejected, and the reason is worth recording because it is the kind of
 caution that defeats itself. **Most disclosure emails are never answered.**
 Waiting for a reply with no backstop means silence keeps the work private
-indefinitely — the exact opposite of what a 14-day courtesy window is for,
+indefinitely, the exact opposite of what a 14-day courtesy window is for,
 and a worse outcome than the promise already made in writing.
 
 So the published commitment stands unchanged: *"I will publish on or after
@@ -198,7 +197,7 @@ stays gitignored permanently.
 56 commits, 161 files. Checked against the remote tree, not against
 `.gitignore`'s intentions: **no `results/` file, no `.env`, and
 `data/severity_ladder_candidates.json` absent.** `src/pick_severity_ladder.py`
-and its golden ARE present — they are the script and its derived output, and
+and its golden ARE present, they are the script and its derived output, and
 the golden was checked separately for record ids and dataset prose and has
 neither. The eight `data/` files on the remote are all manifests.
 

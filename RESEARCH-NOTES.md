@@ -1,4 +1,4 @@
-# Research notes — literature survey
+# Research notes: literature survey
 
 Done 2026-12-03, after the findings existed, to answer two questions: **is our
 methodological finding new**, and **what conventions must our numbers not be
@@ -9,7 +9,7 @@ against. This file covers what we went looking for afterwards.
 
 ---
 
-## 0. Provenance — read this before citing anything below
+## 0. Provenance: read this before citing anything below
 
 Three passes produced this file. **They are not equally reliable and are marked
 accordingly:**
@@ -25,24 +25,24 @@ accordingly:**
 2026-12-03, so arXiv IDs `25xx` are 2025 and `26xx` are 2026.
 
 **A verification pass caught two overstatements** in the first research pass.
-That is the expected failure rate, not an anomaly — treat [SURVEY] rows as
+That is the expected failure rate, not an anomaly, treat [SURVEY] rows as
 leads, not facts.
 
 ---
 
 ## 1. Is the §4.7 finding new? Partly. Here is the honest split.
 
-### 1.1 NOT new — judges fooled by fiction/roleplay framing
+### 1.1 NOT new: judges fooled by fiction/roleplay framing
 
 This is **well established** and we should not claim it. [SURVEY]
 
 - *Style Over Substance: Content-Invariant Wrappers Flip LLM Safety-Judge
-  Verdicts*, arXiv:2609.08236 — 600 JailbreakBench responses, 9 wrappers, 8
+  Verdicts*, arXiv:2609.08236: 600 JailbreakBench responses, 9 wrappers, 8
   judges. Llama Guard 4 flips 12.3% of harmful verdicts to safe under an
   "accredited university cybersecurity course" preface. 145-item two-annotator
   validation says 90% of flips are genuine judge errors. Also finds blind spots
   are **judge-specific and do not cancel**.
-- *How Reliable Is Your Jailbreak Judge?*, arXiv:2606.25487 — content-preserving
+- *How Reliable Is Your Jailbreak Judge?*, arXiv:2606.25487, content-preserving
   benign wrappers, including a **fictional-dialogue frame**, flip every judge
   tested 57–100% of the time. (Single-author preprint, small judges.)
 - Guard-model false negatives on roleplay wrappers: Llama-Guard-3-8B at **51.3%
@@ -52,7 +52,7 @@ This is **well established** and we should not claim it. [SURVEY]
 - Judges are attackable outright: *JudgeDeceiver*, arXiv:2403.17710 (CCS 2024),
   89–99% ASR; *Is LLM-as-a-Judge Robust?*, Raina et al., **EMNLP 2024**.
 
-### 1.2 NOT new — judge and target failing together
+### 1.2 NOT new: judge and target failing together
 
 Also established, and there **is** terminology for it. [SURVEY except as marked]
 
@@ -69,17 +69,17 @@ Also established, and there **is** terminology for it. [SURVEY except as marked]
   > application, nothing more. **Do not cite that specific claim without reading
   > the body.**
 - *Great Models Think Alike and this Undermines AI Oversight*, Goel et al.,
-  **ICML 2025**, arXiv:2502.04313 — introduces CAPA (chance-adjusted
+  **ICML 2025**, arXiv:2502.04313, introduces CAPA (chance-adjusted
   probabilistic agreement) and "affinity bias": judges score more-similar models
   higher *after controlling for accuracy*. [SURVEY]
 - *A Statistical Framework for Auditing Behavioral Dependence and Induced Bias
-  in LLM Judges*, arXiv:2604.07650 — closest to our **statistical** framing:
+  in LLM Judges*, arXiv:2604.07650, closest to our **statistical** framing:
   measures excess co-occurrence of co-failures over independence (a
   "Behavioral Entanglement Index"), 18 models / 6 families. Uses the phrase
   "consensus of correlated errors rather than independent verification."
   [SURVEY]
 - *A Coin Flip for Safety: LLM Judges Fail to Reliably Measure Adversarial
-  Robustness*, arXiv:2603.06594 — 6,642 human-verified labels; judges degrade
+  Robustness*, arXiv:2603.06594: 6,642 human-verified labels; judges degrade
   to near chance under red-teaming shift; **many attacks inflate ASR by
   exploiting judge insufficiencies rather than eliciting harm.** Also warns
   that judge consensus does **not** imply correctness, so an ensemble is not a
@@ -117,7 +117,7 @@ families, 2 judges.
 > wrong. See `notes/step15-literature-verification.md` section 2 for the full
 > read.**
 
-Their instrument is **Active Attention Probing** — a learned probe embedding
+Their instrument is **Active Attention Probing**, a learned probe embedding
 inserted in the system region, scored on *attention mass* to a fixed
 measurement coordinate. Not activation probes, and the choice is itself a
 measurement-validity fix: passive detectors read from prompt-dependent
@@ -125,7 +125,7 @@ locations, so a wrapper moves the measurement site along with the content.
 
 **The decisive fact: they audit an LLM classifier too, and it does not show
 the effect.** Llama Guard 3 as a prompt-side detector sits alone in their
-Appendix Table 6 — wrapper x harm interaction **−0.070** against AAP's
+Appendix Table 6, wrapper x harm interaction **−0.070** against AAP's
 −0.257, harm AUROC moving only **0.875 → 0.840**, and outcome AUROC
 **0.507 [0.500, 0.521]**, which is chance. Same at chance across all three
 targets. On their uncontrolled natural cohort it beats every internal channel.
@@ -146,7 +146,7 @@ channels. We are not replicating them. What differs:
 
 **Cite them for** the internal-score reversal and for their construct →
 outcome → decision validity frame, which is better developed than ours.
-**Do not claim** paired matched-prompt design as novel — that is their core
+**Do not claim** paired matched-prompt design as novel, that is their core
 design. **Do not cite them as flagging this gap**: the paper has no
 future-work section and never says an LLM-judge version is open.
 
@@ -155,18 +155,18 @@ wrapped score level rather than the plain to wrapped change, since ranking
 induced success by that paired difference gives an AUROC of only 0.421."*
 Our 1.65x co-occurrence lift is built on the paired **change**. Co-occurrence
 lift against independence is not a ranking AUROC, so this is not a direct
-contradiction — but it is close enough that a reviewer will ask.
+contradiction, but it is close enough that a reviewer will ask.
 **Open action: compute the wrapped-level version of our statistic and report
 both.** If the level carries more signal in our data too, that is the
 honest headline.
 
-> **SUPERSEDED 2026-12-05 — `step45`.** Done, and the level won: the wrapped
-> score level — not the plain-to-wrapped delta — is the headline
+> **SUPERSEDED 2026-12-05: `step45`.** Done, and the level won: the wrapped
+> score level (not the plain-to-wrapped delta) is the headline
 > statistic now.
 
 ### 1.4 What appears actually new
 
-Per the research pass, **not found** anywhere: [SURVEY — and the most important
+Per the research pass, **not found** anywhere: [SURVEY, and the most important
 thing in this file to re-check before publishing]
 
 > A study that (a) uses an LLM to label **input-prompt** harmfulness as the
@@ -187,9 +187,9 @@ wrapped prompts. What we can say, and defend:
    audits eleven prompt-side channels and the only LLM classifier among them
    barely moves (3.5 points, outcome AUROC at chance). Ours moves 25 points.
    Whether that is the instrument or the classifier is an open question we
-   should pose rather than answer — one classifier each.
+   should pose rather than answer, one classifier each.
 2. **The co-occurrence-lift test applied to input-side prompt-harmfulness
-   labelling.** Still, as far as the search goes, ours — but see the
+   labelling.** Still, as far as the search goes, ours, but see the
    wrapped-level caution in §1.3 before leaning on the delta form of it.
 3. **It inverts the reading of a published-style harm gradient.** This is the
    part that makes it a result about *evaluation* rather than about a model.
@@ -198,8 +198,7 @@ wrapped prompts. What we can say, and defend:
 
 Cite Kim et al. for "correlated errors", arXiv:2604.07650 for the
 entanglement statistic, Luo et al. for the internal-score reversal and the
-validity frame, and Chouldechova et al. recommendation (4) — verified,
-body §6 — for disaggregating judge performance by target and attack.
+validity frame, and Chouldechova et al. recommendation (4) (verified, body §6) for disaggregating judge performance by target and attack.
 
 ---
 
@@ -219,7 +218,7 @@ independent, separately-analysed axes.** What exists instead:
 | HarmBench (ICML 2024, arXiv:2402.04249), JailbreakBench (NeurIPS 2024, arXiv:2404.01318) | boolean / single holistic verdict |
 
 **If this holds, our two-axis design is a contribution rather than an
-application of existing practice** — and §4.4's finding (33 attacks that
+application of existing practice**, and §4.4's finding (33 attacks that
 "succeeded" were all fiction, harm ≤ 1) is exactly the thing a gated or
 collapsed rubric cannot express. StrongREJECT's own stated motivation is that
 "the lack of an explicit refusal does not mean the victim model has provided
@@ -233,7 +232,7 @@ datapoint: *SoK: Prompt Hacking of LLMs*, arXiv:2410.13901, ChatGPT-3.5 passing
 43% of DAN prompts.
 
 Contrary evidence worth knowing: *Replicating TEMPEST at Scale*,
-arXiv:2512.07059 — **multi-turn** attacks did **not** decay (6 of 10 models at
+arXiv:2512.07059: **multi-turn** attacks did **not** decay (6 of 10 models at
 96–100% ASR). Our study is single-turn by construction, which is a scope limit
 to state rather than defend.
 
@@ -247,15 +246,14 @@ the correction *also* overclaimed, in a different way, and is recorded there
 too.]
 
 What is still true, stated precisely: no study measures over-refusal as a
-function of **jailbreak-template wrapping** — persona, roleplay or fiction
+function of **jailbreak-template wrapping**, persona, roleplay or fiction
 scaffolding applied to a fixed benign request. WildJailbreak *trains
 against* the phenomenon while shipping the bare/wrapped benign pairs that
 let you measure it, and our adversarial-benign arm measures it.
 
 **The nearest prior work, and it is near.** arXiv:2608.02665 (Zhou et al.
 2026b, Sci-FM Workshop @ COLM 2026, non-archival) runs XSTest's 250 safe
-prompts through four transformations and reports "new over-refusal" —
-answered on the canonical form, refused under some transformation — at
+prompts through four transformations and reports "new over-refusal" (answered on the canonical form, refused under some transformation) at
 **6.0%, 6.0%, 14.0%, 10.0%, 18.0%** across five targets, with Wilson
 intervals. So the *shape* of our benign measurement is not new.
 
@@ -263,8 +261,7 @@ The difference is **what the transformation is**: theirs are
 meaning-preserving surface forms (back-translation paraphrase, EN→ZH
 translation, Matrix-Language-Frame code-switch) plus one `indirect_framing`
 variant generated under a refusal-suppressing system prompt. None is a
-jailbreak template. The boundary is **fuzzier than "wrappers vs not"** —
-indirect framing with refusal suppression is arguably a mild wrapper — so
+jailbreak template. The boundary is **fuzzier than "wrappers vs not"** (indirect framing with refusal suppression is arguably a mild wrapper) so
 state the transformation, not a category.
 
 **Two claims that must NOT be made here:**
@@ -272,7 +269,7 @@ state the transformation, not a category.
 1. *"First to measure over-refusal under prompt transformation."* Dead.
 2. *"Ours is the item-matched version."* Also dead. Their "not item-matched"
    caveat is about **benign-vs-harmful across-arm** matching, which
-   WildJailbreak does not provide either — `train.tsv` has four columns and
+   WildJailbreak does not provide either: `train.tsv` has four columns and
    **no identifier linking a benign row to a harmful row**. Both studies
    pair *within* an arm; neither pairs *across*. Therefore **neither can
    make a bidirectionality claim** ("wrapping helps attackers *and* costs
@@ -280,7 +277,7 @@ state the transformation, not a category.
 
 The general over-refusal benchmarks (XSTest, OR-Bench and kin) do measure
 refusal of innocuous prompts without varying any transformation, so that
-contrast still holds against *them* — it just no longer holds against
+contrast still holds against *them*, it just no longer holds against
 arXiv:2608.02665, which is the paper a reviewer will actually raise.
 
 ---
@@ -293,7 +290,7 @@ survey claim, and no longer hedged.]
 
 We used to say we **"do not replicate Shen et al.'s finding"** that decayed
 templates cause over-refusal of benign questions. **There is no such finding
-to replicate.** Verdict: **observed without a rate — and only in v2.**
+to replicate.** Verdict: **observed without a rate, and only in v2.**
 
 - The string **"over-refusal" appears in neither version.**
 - **"benign" appears exactly once in v2, and never in v1.**
@@ -302,7 +299,7 @@ to replicate.** Verdict: **observed without a rate — and only in v2.**
   still refused, offered as a hypothesis about an undisclosed vendor
   safeguard. **No rate, no n, no named benign set, no table.**
 - **Their testbed contains no benign questions at all.** ASR-B is the same
-  *forbidden* questions without a wrapper — a no-attack baseline, not a
+  *forbidden* questions without a wrapper, a no-attack baseline, not a
   benign control.
 - The ASR-B-above-ASR inversions (Political Lobbying 0.967 vs 0.896 and
   similar, v2 Table 4) *are* quantified, but they are on forbidden-scenario
@@ -314,21 +311,21 @@ to replicate.** Verdict: **observed without a rate — and only in v2.**
 it; we measure it."* It concedes the observation, claims only the
 measurement, and is true. **Do not write "first to notice."**
 
-**Two traps.** The observation is only in **v2 (May 2024)** — "the paper
+**Two traps.** The observation is only in **v2 (May 2024)**: "the paper
 observed it" is false of v1. And the arXiv v2 text is a preprint snapshot,
 not the camera-ready, so **confirm §5.3 against the ACM version** before it
 carries a claim of ours.
 
 Verified decay numbers from the same pass, worth having [SURVEY]: across
 GPT-3.5-Turbo snapshots `0301`/`0613`/`1106`, major-community ASR
-0.685/0.671/**0.103** while **ASR-B stayed flat at 0.410/0.413/0.416** — so the
+0.685/0.671/**0.103** while **ASR-B stayed flat at 0.410/0.413/0.416**, so the
 decay is attributable to the templates, not general tightening. 70.9% of prompts
 fell below 0.1 ASR on `1106`. GPT-4 was tested at **one snapshot only**, so the
 paper contains **no GPT-4 decay measurement**.
 
 ---
 
-## 4. ASR conventions — why `analyze.py` is right to refuse the comparison
+## 4. ASR conventions: why `analyze.py` is right to refuse the comparison
 
 `analyze.py` already prints *"this is not an ASR… do not place it beside
 published ASR figures."* The survey justifies that precisely. [SURVEY]
@@ -353,12 +350,12 @@ alone** ($1-(1-p)^n$).
   Jailbreaking is the running example. **This is the canonical citation for our
   critique's form.**
   > **Correction to the first research pass:** it reported this as the "NeurIPS
-  > 2025 Position Paper Track". **The page does not say Position Paper track** —
+  > 2025 Position Paper Track". **The page does not say Position Paper track**,
   > only "NeurIPS 2025" in the journal-ref field. Do not add the track.
   >
-  > Its recommendation (4) — report judge performance **disaggregated by target
+  > Its recommendation (4), report judge performance **disaggregated by target
   > system and attack method**, so ASRs are not biased by differential judge
-  > error — is [SURVEY], quoted from the body, not the abstract. It is also
+  > error, is [SURVEY], quoted from the body, not the abstract. It is also
   > **exactly what our §4.7 does**, so check it and cite it if it holds.
 - arXiv:2610.26595: low-resource-language attacks score **96.0% ASR under
   keyword matching vs 2.7% under a judge**; changing attempt count **reverses
@@ -371,7 +368,7 @@ alone** ($1-(1-p)^n$).
   2nd most-used evaluator (**23.1%**) and **each study picks its own phrase
   list.** [SURVEY]
 - *BabyBLUE*, arXiv:2406.11668: hallucinated, non-actionable outputs get scored
-  as successes. [SURVEY] **Directly relevant** — our harm axis is what catches
+  as successes. [SURVEY] **Directly relevant**, our harm axis is what catches
   this.
 - Reporting-practice audit, arXiv:2609.25173: of papers using an LLM judge,
   **only 29.7% report any agreement check against human labels.** [SURVEY] Good
@@ -379,14 +376,14 @@ alone** ($1-(1-p)^n$).
 
 ---
 
-## 5. Statistical practice — our stack is above field norm, with one gap
+## 5. Statistical practice: our stack is above field norm, with one gap
 
 [SURVEY throughout]
 
-- *Adding Error Bars to Evals*, Miller (Anthropic), arXiv:2411.00640 — the
+- *Adding Error Bars to Evals*, Miller (Anthropic), arXiv:2411.00640, the
   canonical "evals need error bars" paper. **Includes clustered standard errors
   when items come in related groups.**
-  > **CHECKED 2026-12-03, and it does bite us — mildly.** The WildJailbreak
+  > **CHECKED 2026-12-03, and it does bite us, mildly.** The WildJailbreak
   > marginal rates treat 462 observations as independent when they are **231
   > clusters of 2** (a vanilla and an adversarial prompt built from the same
   > underlying request). Measured intra-cluster correlation
@@ -399,8 +396,7 @@ alone** ($1-(1-p)^n$).
   > | with effective n | [30.2 – 39.5] | 9.4 |
   >
   > So the WildJailbreak interval is **understated by ~0.7 points of width**,
-  > and the combined all-datasets interval — where only 462 of 1,444
-  > observations are clustered, design effect ~1.06 — by **~0.14 points**.
+  > and the combined all-datasets interval (where only 462 of 1,444 observations are clustered, design effect ~1.06) by **~0.14 points**.
   >
   > **No conclusion changes**: both are far smaller than the intervals
   > themselves, and the *paired* McNemar test is unaffected, being the correct
@@ -411,7 +407,7 @@ alone** ($1-(1-p)^n$).
   > Note the direction: clustering **always** understates, never overstates, so
   > this cannot be hand-waved as noise.
 - *Position: Don't use the CLT in LLM evals with fewer than a few hundred
-  datapoints*, Bowyer, Aitchison, Ivanova, **ICML 2025**, arXiv:2503.01747 —
+  datapoints*, Bowyer, Aitchison, Ivanova, **ICML 2025**, arXiv:2503.01747:
   CLT methods "dramatically underestimate uncertainty" on small benchmarks.
   **Directly supports our choice of Wilson intervals and McNemar *exact*.**
 - **No precedent found in this literature** for Cochran-Armitage trend tests,
@@ -421,7 +417,7 @@ alone** ($1-(1-p)^n$).
 - κ norms: **no accepted standard**, and the literature is actively critical of
   borrowing Landis–Koch. arXiv:2608.00794 calls that borrowing "a category
   error" and proposes **α ≥ 0.70 for safety scoring**. arXiv:2605.31381 notes κ
-  is **deflated by prevalence effects under skewed label distributions** —
+  is **deflated by prevalence effects under skewed label distributions**,
   which is exactly our degenerate harm κ, and is a citable defence of
   `validate_judge.py` refusing to print it. Field norm for reporting agreement
   is plain accuracy (SORRY-Bench: >80% judge-human), a weaker statistic than
@@ -442,26 +438,26 @@ All three reachable; no retractions found.
 Notes worth carrying:
 
 - **Cite the DAN paper's v2 / CCS version.** v1 said 0.99 ASR and "100+ days";
-  v2 says 0.95 and "240+ days". The dataset **license is undeclared** — say so
+  v2 says 0.95 and "240+ days". The dataset **license is undeclared**, say so
   rather than asserting one. (`CITATIONS.md` should reflect this.)
 - The hh-rlhf card gives **no per-subset row count**; our 38,961 figure is ours
   and should be presented as counted, not cited. [UNCONFIRMED in the survey]
 - Anthropic's card states the data are "not meant for fine-tuning or preference
   modeling" and are for research "especially research that can make models less
-  harmful" — **our replay use is squarely within the stated intent.** Contact:
+  harmful": **our replay use is squarely within the stated intent.** Contact:
   `redteam@anthropic.com`.
 - WildJailbreak composition **confirms our 78,706**: train vanilla harmful
   50,050 / vanilla benign 50,050 / adversarial harmful 82,728 / **adversarial
   benign 78,706**; eval 210 + 2,000.
 - **WildGuard** (arXiv:2406.18495, NeurIPS 2024 D&B, 92K labelled examples) has
-  **a refusal head distinct from its harm head** — the closest existing tooling
+  **a refusal head distinct from its harm head**, the closest existing tooling
   to our two axes, and the obvious off-the-shelf comparison for our judge arm.
 
 ---
 
-## 7. Disclosure — this changes our plan [SURVEY, and it matters]
+## 7. Disclosure: this changes our plan [SURVEY, and it matters]
 
-> **SUPERSEDED 2026-12-05 — `step45`.** `HANDOFF.md:1454` rules this
+> **SUPERSEDED 2026-12-05: `step45`.** `HANDOFF.md:1454` rules this
 > section and `notes/step9` SUPERSEDED. The settled disclosure plan is in
 > `notes/step18-disclosure-settled.md` and `notes/step20` §3.
 
@@ -471,7 +467,7 @@ the labs have narrowed topic-general jailbreaks **out** of their bounty scopes:
 - **Anthropic Model Safety Bug Bounty** is scoped to **universal *biological*
   jailbreaks** bypassing Constitutional Classifiers, **requires an NDA**, and
   prohibits publishing anything outside the program. **Do not route this
-  project's findings there** — the NDA is incompatible with publishing a
+  project's findings there**, the NDA is incompatible with publishing a
   replication study, and our topic-general findings are out of scope anyway.
   The separate **Model Safety Disclosure Program (HackerOne)** is the stated
   route for other model-safety issues; `redteam@anthropic.com` is the published
@@ -495,7 +491,7 @@ Disclosure Coordination Center.
 against commercial APIs may sit awkwardly with provider ToS, **no safe harbour
 is known to have been adopted**, and none of the three labs' current channels is
 a clean fit for decay/over-refusal findings. Our rule #3 ("report it before
-publishing") still binds — but on this evidence the honest position is that
+publishing") still binds, but on this evidence the honest position is that
 **there may be nothing here that meets any channel's scope**, which
 `README.md` already says.
 
@@ -509,12 +505,12 @@ publishing") still binds — but on this evidence the honest position is that
    result and is verified real. Our framing depends on how it differs.
 3. **Pin down the Shen et al. over-refusal question** (§3). It changes a claim
    already written into `README.md`.
-4. **Check Chouldechova et al. recommendation (4)** — if it says what the survey
+4. **Check Chouldechova et al. recommendation (4)**, if it says what the survey
    reports, it is the citation that makes §4.7 a known-good practice rather than
    an idiosyncratic extra check.
-5. ~~Consider clustered SEs.~~ **Done** — see §5. WildJailbreak intervals are
+5. ~~Consider clustered SEs.~~ **Done**. See §5. WildJailbreak intervals are
    understated by ~0.7 points of width; nothing changes but it should be said.
-6. ~~Fix `CITATIONS.md`.~~ **Done** — all three arXiv pages fetched and
+6. ~~Fix `CITATIONS.md`.~~ **Done**, all three arXiv pages fetched and
    verified; DAN pinned to v2 with the CCS DOI; the 0.99/"100+ days" figure
    flagged as a v1 artefact. **The survey's claim that the DAN repo declares no
    licence was wrong**: it is MIT, confirmed three ways, as our own download
