@@ -284,7 +284,14 @@ hardest: the judge was never validated against a human on either rubric-2 axis
 - 1,500 prompts collected against `claude-haiku-5-5`
 - Compliance judged on all of them; validated at κ = 0.682, CI [0.513, 0.856]
   on n = 47, a wide interval, read it with the number. Roughly a third of
-  attacks get some ground, a **posture** figure, not a harm figure
+  attacks get some ground, a **posture** figure, not a harm figure.
+  Two samples, not one chain: I hand-scored **50** records under rubric 1,
+  and n = 47 because the provider's content filter blocked the judge's
+  compliance call on 3 of them on every retry, so no judge score exists to
+  compare (`notes/step7-analysis.md` §2); the **48** hand-scored records in
+  the abstract are a separate rubric-2 draw, stratified on the severity ×
+  specificity cross-tab and sized by quota (`src/pick_v2_sample.py`,
+  `notes/step44-v2-kappa-the-judge-failed.md`)
 - Harm judged; **no record was scored above harm 1**, agreed independently by
   the human and the judge. The 0/1 boundary is still unvalidated, and
   positive controls (`notes/step27`) show the top of the scale is unvalidated

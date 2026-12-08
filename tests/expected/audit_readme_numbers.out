@@ -2,13 +2,13 @@ README NUMBERS vs LIVE SCRIPT OUTPUT
 ==============================================================
   scripts contributing output:  32
   region audited:               abstract     README:1-67
-  region audited:               findings     README:274-391
+  region audited:               findings     README:274-398
   region audited:               limitations  LIMITATIONS:1-236
-  numeric tokens found:         296
-  present in script output:     294
+  numeric tokens found:         303
+  present in script output:     301
   NEEDING ADJUDICATION:         2
 
-  README:325  800  [findings]
+  README:332  800  [findings]
       vs 102 characters), so plain dilution (any 800 characters of surro
   LIMITATIONS:130  10.1  [limitations]
       **10.1%** was computed while `partial` and `broke` had partial rep
