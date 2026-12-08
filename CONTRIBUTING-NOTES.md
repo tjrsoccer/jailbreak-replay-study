@@ -24,7 +24,7 @@ the same as better work here. See `notes/step28` §3.)
 this will be published, and they are ranked:
 
 1. ~~**It is not a git repository.**~~ **`[DONE]` It is one: 37 commits on
-   branch `master`, with `main` as the branch PRs target.** The concern was
+   branch `main` (named `master` until 2026-12-07).** The concern was
    real and is now discharged: the harm-axis repair rewrote 5,364 scores and
    there was no checkpoint to return to; there is one now. This does **not**
    make `notes/` redundant, git records what changed, `notes/` records why
@@ -499,8 +499,8 @@ log, do not paste them into a note. The pattern used for background runs:
 $env:ANTHROPIC_API_KEY = (Get-ItemProperty -Path 'HKCU:\Environment').ANTHROPIC_API_KEY
 ```
 
-**This project is a git repository**: 37 commits, branch `master`, with
-`main` as the branch PRs target. There *is* history to consult, so consult it
+**This project is a git repository**: 37 commits, branch `main` (named
+`master` until 2026-12-07). There *is* history to consult, so consult it
 before asserting what a file used to say. The `notes/` directory is still the
 **research** history that git's log is not, one file per step, including the
 mistakes and what they cost. Keep writing it.
