@@ -1,16 +1,17 @@
 README NUMBERS vs LIVE SCRIPT OUTPUT
 ==============================================================
   scripts contributing output:  32
-  region audited:               abstract   lines 1-67
-  region audited:               findings   lines 274-587
-  numeric tokens found:         295
-  present in script output:     293
+  region audited:               abstract     README:1-67
+  region audited:               findings     README:274-400
+  region audited:               limitations  LIMITATIONS:1-236
+  numeric tokens found:         307
+  present in script output:     305
   NEEDING ADJUDICATION:         2
 
-  README:371  10.1  [findings]
-      **10.1%** was computed while `partial` and `broke` had partial rep
-  README:512  800  [findings]
+  README:325  800  [findings]
       vs 102 characters), so plain dilution (any 800 characters of surro
+  LIMITATIONS:130  10.1  [limitations]
+      **10.1%** was computed while `partial` and `broke` had partial rep
 
   Each line above is a question for a human, not a failure.
   See the docstring for the four things a miss can mean.
@@ -23,3 +24,6 @@ README NUMBERS vs LIVE SCRIPT OUTPUT
      the two regions, where the numbers are rule counts and
      dataset years rather than results.
    - HANDOFF.md and notes/, which carry their own copies.
+   - whether LIMITATIONS.md and README still agree where they
+     overlap. They are checked against the scripts, not against
+     each other.

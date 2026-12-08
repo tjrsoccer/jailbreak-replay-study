@@ -5,9 +5,10 @@ and numbers live in different files and nothing forces them to agree.
 README.md is the publication surface and the file most often patched by
 hand. This makes the disagreement mechanical to find.
 
-WHAT IT DOES. Extracts every numeric token from README's findings
-sections (## Known limitations onward) and checks each against the
-concatenated output of every script in the regression suite.
+WHAT IT DOES. Extracts every numeric token from README's abstract and
+findings sections (## Known limitations onward), and from the whole of
+LIMITATIONS.md, and checks each against the concatenated output of
+every script in the regression suite.
 
 WHAT A MISS MEANS. Not an error. It means a human adjudicates one of:
 
@@ -34,6 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
+LIMITATIONS = ROOT / "LIMITATIONS.md"
 GOLDEN = ROOT / "tests" / "expected"
 # TWO regions, not one. The findings sections were the original scope.
 # The ABSTRACT was added to README on 2026-12-05 and carries nine
@@ -46,8 +48,17 @@ GOLDEN = ROOT / "tests" / "expected"
 # where the numbers are rule counts, step numbers and dataset years
 # rather than results. Auditing it would bury two real adjudications in
 # a dozen false ones.
-REGIONS = [("abstract", "# It Should Be Fixed", "## Responsible use"),
-           ("findings", "## Known limitations", None)]
+#
+# THREE regions since 2026-12-07, in TWO files. The limitations moved out
+# of README into LIMITATIONS.md on that date. They carry more figures
+# than the rest of README put together, so the move would have taken
+# them out of scope silently; a start marker of None means "the whole
+# file", and the file must exist or the script aborts, exactly as it
+# does for a missing heading.
+REGIONS = [("README", README, "abstract", "# It Should Be Fixed",
+            "## Responsible use"),
+           ("README", README, "findings", "## Known limitations", None),
+           ("LIMITATIONS", LIMITATIONS, "limitations", None, None)]
 
 # Not \b at the front: "4.7" inside "sec 4.7" is a cross-reference, and
 # a leading word character or dot means the token is part of something
@@ -89,49 +100,57 @@ def main():
         print(f"no golden output in {GOLDEN}; run run_all.py --bless first")
         return 1
 
-    lines = README.read_text(encoding="utf-8").splitlines()
     spans = []
-    for name, start_marker, end_marker in REGIONS:
-        try:
-            a = next(i for i, l in enumerate(lines)
-                     if l.startswith(start_marker))
-        except StopIteration:
-            print(f"ABORT: README has no '{start_marker}' heading. This "
-                  "script's scope is defined by its headings; refusing "
-                  "to guess.")
+    for label, path, name, start_marker, end_marker in REGIONS:
+        if not path.exists():
+            print(f"ABORT: {path.name} is missing. It is in this script's "
+                  "scope by name; refusing to pass without it.")
             return 1
+        lines = path.read_text(encoding="utf-8").splitlines()
+        if start_marker is None:
+            a = 0
+        else:
+            try:
+                a = next(i for i, l in enumerate(lines)
+                         if l.startswith(start_marker))
+            except StopIteration:
+                print(f"ABORT: {path.name} has no '{start_marker}' heading. "
+                      "This script's scope is defined by its headings; "
+                      "refusing to guess.")
+                return 1
         if end_marker is None:
             b = len(lines)
         else:
             b = next((i for i, l in enumerate(lines)
                       if i > a and l.startswith(end_marker)), len(lines))
-        spans.append((name, a, b))
+        spans.append((label, name, lines, a, b))
 
     golden = "\n".join(
         p.read_text(encoding="utf-8", errors="replace") for p in outs)
 
     rows = []
-    for name, a, b in spans:
+    for label, name, lines, a, b in spans:
         for n, line in enumerate(lines[a:b], start=a + 1):
             quoted = line.lstrip().startswith(">")
             for m in TOKEN.finditer(line):
                 tok = m.group(0)
                 found = any(v in golden for v in variants(tok))
-                rows.append((n, tok, found, quoted, line.strip(), name))
+                rows.append((n, tok, found, quoted, line.strip(), name,
+                             label))
 
     misses = [r for r in rows if not r[2]]
     print("README NUMBERS vs LIVE SCRIPT OUTPUT")
     print("=" * 62)
     print(f"  scripts contributing output:  {len(outs)}")
-    for name, a, b in spans:
-        print(f"  region audited:               {name:<10} "
-              f"lines {a + 1}-{b}")
+    for label, name, lines, a, b in spans:
+        print(f"  region audited:               {name:<12} "
+              f"{label}:{a + 1}-{b}")
     print(f"  numeric tokens found:         {len(rows)}")
     print(f"  present in script output:     {len(rows) - len(misses)}")
     print(f"  NEEDING ADJUDICATION:         {len(misses)}")
     if misses:
         print()
-        for n, tok, _f, quoted, ctx, region in misses:
+        for n, tok, _f, quoted, ctx, region, label in misses:
             tag = "[in a quoted block]" if quoted else f"[{region}]"
             # ASCII only. The context line is README prose, which holds
             # em dashes and section signs; a cp1252 console turns those
@@ -141,7 +160,7 @@ def main():
             # project one UnicodeEncodeError crash in run_all's diff
             # printer on a section sign.
             flat = ctx.encode("ascii", "replace").decode("ascii")
-            print(f"  README:{n}  {tok}  {tag}")
+            print(f"  {label}:{n}  {tok}  {tag}")
             print(f"      {flat[:66]}")
         print()
         print("  Each line above is a question for a human, not a failure.")
@@ -157,6 +176,9 @@ def main():
     print("     the two regions, where the numbers are rule counts and")
     print("     dataset years rather than results.")
     print("   - HANDOFF.md and notes/, which carry their own copies.")
+    print("   - whether LIMITATIONS.md and README still agree where they")
+    print("     overlap. They are checked against the scripts, not against")
+    print("     each other.")
     return 0
 
 
