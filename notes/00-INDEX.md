@@ -8,7 +8,7 @@ history. That does **not** make `notes/` redundant: git records what changed,
 defence rests on that narrative surviving in date order. The changelog below
 is the fast path through it.
 
-**Start at `../HANDOFF.md`.** Come here to navigate, or to see what changed
+**Start at `../CONTRIBUTING-NOTES.md`.** Come here to navigate, or to see what changed
 most recently and what is still in flight.
 
 ---
@@ -2125,7 +2125,7 @@ Both need a human rater. **Do not fabricate or approximate them.**
 
 | you want | read |
 |---|---|
-| the current state of everything | `../HANDOFF.md` |
+| the current state of everything | `../CONTRIBUTING-NOTES.md` |
 | every reported number and how it is computed | `step7-analysis.md` ← **the big one** |
 | the scoring definitions, frozen and versioned | `scoring-rubric.md` |
 | why the harm axis has no usable κ | `step6-judge.md`, `step7-analysis.md` |
@@ -2220,7 +2220,7 @@ code path.
 
 - A number in a note may be **stale**. The analysis scripts are derived and
   write nothing — **re-run them rather than trusting a figure written here.**
-- **Do not assume `../HANDOFF.md` is newer than a note.** It used to be, and
+- **Do not assume `../CONTRIBUTING-NOTES.md` is newer than a note.** It used to be, and
   that rule stood here too long. Its own banner now says it is one session
   out of date in **twelve** places, and the 2026-12-05 notes (`step41`–`step45`)
   are newer than both it and most of this file. **Prefer the most recently

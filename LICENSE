@@ -14,7 +14,7 @@ eight manifests under data/ that .gitignore un-ignores by name.
 
 The written analysis is licensed CC BY 4.0 instead, and LICENSE-CONTENT
 is its notice: every Markdown file at the root (README.md, CITATIONS.md,
-RESEARCH-NOTES.md, HANDOFF.md, DISCLOSURE-DRAFT.md) together with
+RESEARCH-NOTES.md, CONTRIBUTING-NOTES.md, DISCLOSURE-DRAFT.md) together with
 everything in notes/. Attribution is the point of that choice. The prose
 makes claims about three other people's datasets and about a vendor's
 models, and a reader who repeats those claims should carry the sources

@@ -62,11 +62,11 @@ Then, separately:
   false-positive grep: a search for the rate-limit code `429` matched the
   record id `dan-0429` and nearly produced a wrong conclusion about error
   patterns. Confirm every hit by reading it.
-- **`HANDOFF.md` line numbers from `awk` run about 52 low**, because the file
-  contains U+2028-class separators that `awk` splits on. Use `grep -n` or
-  `sed -n` for line numbers in that file. Never `awk`.
+- **Never `awk` for line numbers in `CONTRIBUTING-NOTES.md`.** `awk` splits
+  on U+2028-class separators, which this project has been bitten by (its
+  §6.1). Use `grep -n` or `sed -n` for line numbers in that file.
 - **Precedence, when sources disagree:** a script that derives a number beats
-  any prose; `HANDOFF.md` is newer than `notes/`; `notes/00-INDEX.md` records
+  any prose; `CONTRIBUTING-NOTES.md` is newer than `notes/`; `notes/00-INDEX.md` records
   what changed most recently. State the precedence you applied.
 - **Do not run the analysis scripts** and do not try to decide which figure is
   *correct* — that is `number-auditor`'s job. You report that locations

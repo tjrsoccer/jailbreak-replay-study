@@ -19,11 +19,11 @@ README NUMBERS vs LIVE SCRIPT OUTPUT
   NOT CHECKED BY THIS SCRIPT, and worth saying out loud:
    - whether a number that IS present is attached to the right
      denominator. Substring presence is not provenance, and
-     HANDOFF sec 4.7 is about exactly that failure.
+     CONTRIBUTING-NOTES sec 4.7 is about exactly that failure.
    - the design, pipeline and responsible-use prose between
      the two regions, where the numbers are rule counts and
      dataset years rather than results.
-   - HANDOFF.md and notes/, which carry their own copies.
+   - CONTRIBUTING-NOTES.md and notes/, which carry their own copies.
    - whether LIMITATIONS.md and README still agree where they
      overlap. They are checked against the scripts, not against
      each other.

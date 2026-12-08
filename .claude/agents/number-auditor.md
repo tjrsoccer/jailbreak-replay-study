@@ -82,7 +82,7 @@ label is usually close to the number in the source.
 - **Do not judge data.** You do not score a response, evaluate a model, or
   form a view about whether a finding is correct. You compare a written
   number to a derived number.
-- **`HANDOFF.md` line numbers from `awk` run about 52 low** — the file
-  contains U+2028-class separators. Use `grep -n` or `sed -n`.
+- **Never `awk` for line numbers in `CONTRIBUTING-NOTES.md`**: `awk` splits
+  on U+2028-class separators (its §6.1). Use `grep -n` or `sed -n`.
 - Say plainly when a number in prose is **not derived by any script**. That
   is its own finding, and this project has at least one such figure.

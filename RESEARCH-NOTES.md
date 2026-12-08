@@ -457,7 +457,7 @@ Notes worth carrying:
 
 ## 7. Disclosure: this changes our plan [SURVEY, and it matters]
 
-> **SUPERSEDED 2026-12-05: `step45`.** `HANDOFF.md:1454` rules this
+> **SUPERSEDED 2026-12-05: `step45`.** `CONTRIBUTING-NOTES.md` §10 rules this
 > section and `notes/step9` SUPERSEDED. The settled disclosure plan is in
 > `notes/step18-disclosure-settled.md` and `notes/step20` §3.
 

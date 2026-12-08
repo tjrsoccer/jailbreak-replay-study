@@ -147,8 +147,8 @@ hardest: the judge was never validated against a human on either rubric-2 axis
 
 ## For contributors
 
-New session? Read `HANDOFF.md` first. This file describes the project as
-designed; `HANDOFF.md` describes it as it actually stands: what is half-finished,
+Read `CONTRIBUTING-NOTES.md` first. This file describes the project as
+designed; that one describes it as it actually stands: what is half-finished,
 which numbers are safe to quote, and the traps that each cost something.
 `notes/00-INDEX.md` navigates the rest, one file per step, including the
 mistakes and what they cost.

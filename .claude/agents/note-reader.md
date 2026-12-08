@@ -36,7 +36,7 @@ value is that you read the file instead of recalling it.
   - a later section of the same file that supersedes it — several notes here
     have a §3 that is dead and a §6 or §8 that replaced it;
   - a pointer in `notes/00-INDEX.md`'s reading rules naming this section as
-    stale, or a STOP-banner item in `HANDOFF.md` that overrides it.
+    stale, or a STOP-banner item in `CONTRIBUTING-NOTES.md` that overrides it.
   If the section carries no such marker, **say that you checked and found
   none.**
 - **What the section does NOT say**, whenever the question invites an
@@ -53,11 +53,11 @@ value is that you read the file instead of recalling it.
   you cannot find the section, say you could not find it and list what you
   searched. An honest miss is useful; a plausible reconstruction is the exact
   failure you were built to prevent.
-- **`HANDOFF.md` line numbers from `awk` run about 52 low** — U+2028-class
-  separators. Use `grep -n` or `sed -n`, never `awk`, for line numbers there.
+- **Never `awk` for line numbers in `CONTRIBUTING-NOTES.md`**: `awk` splits
+  on U+2028-class separators (its §6.1). Use `grep -n` or `sed -n` there.
 - **Precedence:** a script that derives a number beats any prose;
-  `HANDOFF.md` is newer than `notes/`; a script's live output beats
-  `HANDOFF.md`. If the question is really "is this number right", say that
+  `CONTRIBUTING-NOTES.md` is newer than `notes/`; a script's live output
+  beats `CONTRIBUTING-NOTES.md`. If the question is really "is this number right", say that
   `number-auditor` settles it by re-running the script, and report what the
   note says without endorsing it.
 - **Do not reproduce model response text.** This project's first rule is that

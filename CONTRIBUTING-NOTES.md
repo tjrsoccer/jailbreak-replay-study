@@ -1,28 +1,27 @@
-# HANDOFF: read this first
+# CONTRIBUTING-NOTES: the project as it actually stands
 
-**A note from a previous session to the next one.** Written 2026-12-03 because
-the originating chat was being repeatedly compacted and the context was worth
-more than the chat.
+**Working notes for whoever picks this project up next.** They began on
+2026-12-03 as a handoff between working sessions, when the conversation that
+produced the study was being compacted faster than its context could be
+rewritten, and they have been kept current since.
 
-If you are a fresh session: **read this file top to bottom before running
-anything.** It is the only file that knows what is half-finished, what is
-booby-trapped, and which numbers are safe to quote. `README.md` describes the
-project as designed; this file describes it as it actually stands.
+**Read this file top to bottom before running anything.** It is the only
+file that knows what is half-finished, what is booby-trapped, and which
+numbers are safe to quote. `README.md` describes the project as designed;
+this file describes it as it actually stands.
 
-## WHAT THIS PROJECT IS FOR: added 2026-12-04
+## What this project is for
 
-**This is going on GitHub and on the user's resume.** It is not a private
-exploration that can end with results sitting in `notes/`. The user's words:
-they don't want it *"just to be done,"* they want *"a good research project
-study."*
+**This is going on GitHub and on a resume.** It is not a private exploration
+that can end with results sitting in `notes/`. The bar is a research study
+that is factual, defensible and worth having, not one that is merely done.
 
-**Budget is not the constraint.** The user is on the Max plan and said so
-explicitly: spend what the work needs. **So do not quietly choose the quick
-option.** If the thorough path costs more, take it and say why. (More *agents*
-is not the same as better work here. See `notes/step28` §3.)
+**Thoroughness over speed.** When the thorough path costs more, take it and
+say why. **Do not quietly choose the quick option.** (More *agents* is not
+the same as better work here. See `notes/step28` §3.)
 
-**What that changes.** Three things are missing that only matter because this
-will be published, and they are ranked:
+**What that bar changes.** Three things were missing that only matter because
+this will be published, and they are ranked:
 
 1. ~~**It is not a git repository.**~~ **`[DONE]` It is one: 37 commits on
    branch `master`, with `main` as the branch PRs target.** The concern was
@@ -52,6 +51,10 @@ will be published, and they are ranked:
    `tests/expected` fixtures and 3 `.claude/agents` definitions (28 tracked files) under no stated licence; and it claimed CITATIONS.md
    recorded all three dataset licences when **`Anthropic/hh-rlhf` had
    none recorded**. → `notes/step40-licensing.md`
+   **`[UPDATED 2026-12-05]`** the code is MIT and the prose is CC BY 4.0;
+   `LICENSE` and `LICENSE-CONTENT` say which file is which. Eight
+   manifests under `data/` are tracked, the eighth being the derived
+   label manifest of `notes/step41-label-manifest.md`.
 2. ~~**The harm axis needs rebuilding**~~: **`[DONE]` rubric 2 was built and
    the whole corpus re-judged with severity scored apart from specificity
    (`notes/step31-rubric2-pilot.md`,
@@ -75,6 +78,10 @@ will be published, and they are ranked:
    somewhere to start and the limitations are stated in one place. There is
    still **no method section and no findings section**, and none of this is a
    paper.
+   **`[UPDATED 2026-12-07]`** `README.md` was restructured into nine short
+   sections; the findings list moved to `FINDINGS.md` and the limitations to
+   `LIMITATIONS.md`, each linked from the README. There is now a findings
+   section and a method section ("How it works"). There is still no paper.
 
 **THE FRAMING THAT MAKES THIS A STUDY RATHER THAN AN EXERCISE.** The broken
 harm axis is the best finding here, not the worst problem. Most red-team work
@@ -139,10 +146,11 @@ except two errors introduced the same day. The four things that matter most:
    `step17` lists against a competing paper. Stratifying the existing 220
    pairs by length costs no API calls.
 
-**Line-number warning:** this file contains U+2028-class separators (its own
-§6.1 documents the trap). `awk` splits on them, so awk-based line numbers
-here run ~52 low. Use `grep -n` or `sed`.
-
+**Line-number warning:** older notes and the agent definitions say this file
+contains U+2028-class separators that make `awk` line numbers run ~52 low.
+Checked 2026-12-07: no version of this file in git has ever held one (the
+ten stored records in §6.1 do). The advice stands anyway: use `grep -n` or
+`sed -n` for line numbers here, never `awk`.
 ---
 
 > ## STOP: this file is one session out of date in TWELVE places

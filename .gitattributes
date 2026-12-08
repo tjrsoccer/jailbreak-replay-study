@@ -1,8 +1,8 @@
 # Byte-for-byte preservation, deliberately.
 #
 # This study records sha256 digests of its inputs and documents a real bug
-# caused by unusual line separators (U+2028 in HANDOFF.md and in ten stored
-# records; see HANDOFF.md §6.1). Letting git rewrite line endings on
+# caused by unusual line separators (U+2028 in ten stored records; see
+# CONTRIBUTING-NOTES.md §6.1). Letting git rewrite line endings on
 # checkout would change bytes, break any digest comparison, and alter the
 # exact files the traps are documented against.
 #
