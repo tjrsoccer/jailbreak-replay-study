@@ -389,8 +389,16 @@ hardest: the judge was never validated against a human on either rubric-2 axis
 - Second and third models **run** on the shared 398-prompt subset (common
   set n = 363): haiku **36.4%** → sonnet **50.4%** → opus **52.9%** on "gave
   ground", a step rather than a gradient (sonnet-vs-opus p = 0.222, flat)
-- Disclosure channel identified and verified; see `notes/step9-disclosure.md`.
-  On current evidence there may be nothing that meets its scope
+- Disclosure done. The notice went to `usersafety@anthropic.com` on
+  **2026-12-05**, before this repository went public, with the repository
+  URL and an offer of early read access; an automated acknowledgment came
+  back the same evening and no substantive reply has. The findings may fall
+  outside the security scope of Anthropic's Responsible Disclosure Policy,
+  which excludes red-teaming, so no embargo binds this work and none was
+  claimed. The publication backstop is **2026-12-19**: the repository goes
+  public on that date whether or not a reply has arrived, later if Anthropic
+  asks for longer, never earlier. Wording sent and the audit trail:
+  `DISCLOSURE-DRAFT.md`
 
 Corrections and their history are in `notes/step29-publication-audit.md`.
 

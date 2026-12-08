@@ -2,10 +2,10 @@ README NUMBERS vs LIVE SCRIPT OUTPUT
 ==============================================================
   scripts contributing output:  32
   region audited:               abstract     README:1-67
-  region audited:               findings     README:274-398
+  region audited:               findings     README:274-406
   region audited:               limitations  LIMITATIONS:1-236
-  numeric tokens found:         303
-  present in script output:     301
+  numeric tokens found:         309
+  present in script output:     307
   NEEDING ADJUDICATION:         2
 
   README:332  800  [findings]
