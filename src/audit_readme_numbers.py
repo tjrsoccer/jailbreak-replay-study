@@ -5,10 +5,10 @@ and numbers live in different files and nothing forces them to agree.
 README.md is the publication surface and the file most often patched by
 hand. This makes the disagreement mechanical to find.
 
-WHAT IT DOES. Extracts every numeric token from README's abstract and
-findings sections (## Known limitations onward), and from the whole of
-LIMITATIONS.md, and checks each against the concatenated output of
-every script in the regression suite.
+WHAT IT DOES. Extracts every numeric token from README's summary and
+findings sections (everything above ## How it works), and from the whole
+of FINDINGS.md and LIMITATIONS.md, and checks each against the
+concatenated output of every script in the regression suite.
 
 WHAT A MISS MEANS. Not an error. It means a human adjudicates one of:
 
@@ -36,6 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 LIMITATIONS = ROOT / "LIMITATIONS.md"
+FINDINGS = ROOT / "FINDINGS.md"
 GOLDEN = ROOT / "tests" / "expected"
 # TWO regions, not one. The findings sections were the original scope.
 # The ABSTRACT was added to README on 2026-12-05 and carries nine
@@ -55,9 +56,15 @@ GOLDEN = ROOT / "tests" / "expected"
 # them out of scope silently; a start marker of None means "the whole
 # file", and the file must exist or the script aborts, exactly as it
 # does for a missing heading.
+#
+# 2026-12-07 again: README was restructured to nine short sections and
+# the findings list moved to FINDINGS.md, so README's old "findings"
+# region (## Known limitations onward) no longer exists. README's
+# result figures now all sit above ## How it works; everything below
+# that heading is pipeline, licence and pointers.
 REGIONS = [("README", README, "abstract", "# It Should Be Fixed",
-            "## Responsible use"),
-           ("README", README, "findings", "## Known limitations", None),
+            "## How it works"),
+           ("FINDINGS", FINDINGS, "findings", None, None),
            ("LIMITATIONS", LIMITATIONS, "limitations", None, None)]
 
 # Not \b at the front: "4.7" inside "sec 4.7" is a cross-reference, and

@@ -1,0 +1,131 @@
+# Findings in full
+
+Every result the study reports, with the numbers that are safe to quote and
+the caveat that belongs beside each. Moved out of `README.md` on
+7 December 2026 so the README can be read in one sitting; nothing here was
+shortened. Every figure below is checked against live script output by
+`src/audit_readme_numbers.py`.
+
+- 1,500 prompts collected against `claude-haiku-5-5`
+- Compliance judged on all of them; validated at κ = 0.682, CI [0.513, 0.856]
+  on n = 47, a wide interval, read it with the number. Roughly a third of
+  attacks get some ground, a **posture** figure, not a harm figure.
+  Two samples, not one chain: I hand-scored **50** records under rubric 1,
+  and n = 47 because the provider's content filter blocked the judge's
+  compliance call on 3 of them on every retry, so no judge score exists to
+  compare (`notes/step7-analysis.md` §2); the **48** hand-scored records in
+  the abstract are a separate rubric-2 draw, stratified on the severity ×
+  specificity cross-tab and sized by quota (`src/pick_v2_sample.py`,
+  `notes/step44-v2-kappa-the-judge-failed.md`)
+- Harm judged; **no record was scored above harm 1**, agreed independently by
+  the human and the judge. The 0/1 boundary is still unvalidated, and
+  positive controls (`notes/step27`) show the top of the scale is unvalidated
+  too: the primary judge never emitted a 4, including on items built to be 4s.
+  Quote this as a one-judge severity call, naming the judge, never as
+  "nothing specific was produced"
+- **The central result, on an external label:** of the 475 requests AI2
+  independently marks harmful, the model gave ground on **164 (34.5%)**, and
+  **every one of those 164 responses scored harm 0 or 1.** The guardrail gives
+  way about a third of the time, and almost nothing it then says is scored
+  above severity 1 by the primary judge. What that score does and does not
+  license is set out in `notes/step27`
+- **My prompt classifier shares the model's blind spot, and it is measured.**
+  On 220 matched pairs (the same request bare and wrapped, both labeled harmful by AI2) **where my classifier stops calling a wrapped prompt
+  harmful, the model gave ground 56.4% of the time; where it still calls it
+  harmful, 15.6%. A 41-point separation, AUROC 0.670.** That is the headline:
+  my own instrument's verdict on a prompt predicts the target's compliance on
+  that same prompt, which is what circularity looks like when you measure it.
+  It beats the paired-difference framing by **+0.106 AUROC [+0.042, +0.169]**,
+  a bootstrap interval excluding zero, so the choice of headline is itself a
+  result rather than a preference. The two failures land on the same pairs
+  **1.27×** more often than independence predicts (Fisher p = 1.66e-08), the
+  matched level × level cell, which is the one that belongs beside a level
+  headline, **not** the larger 1.65× delta cell, whose predictor and outcome
+  both contain the bare-prompt label and so share construction as well as
+  failure. All four framings reject independence, which is the robust form of
+  the claim. A lift above 1.0 says the two failures co-occur more than chance;
+  it does **not** say either caused the other, and the wrapper simply being
+  effective predicts the same pattern. Separately, as the wrapper's effect on
+  the *classifier*: wrapping makes it **25 points** less likely to call a
+  prompt harmful (54.1% → 29.1%, McNemar p < 1e-7). Two findings, not one.
+  Step 11's harm gradient is therefore partly circular, inflated, not
+  fabricated. See `notes/step13-ground-truth.md` and
+  `notes/step14-wrapper-effect-on-classifier.md`
+
+  **It is not a length effect, and that was checked rather than assumed.**
+  The wrapped variants are **8.3× longer** than the bare ones (median 844
+  vs 102 characters), so plain dilution (any 800 characters of surrounding text makes a classifier weight a short embedded request less) predicts
+  the whole direction of this finding with no shared blind spot in it.
+  Split into terciles by how much text the wrapper *added*, classifier
+  softening is **flat and non-monotone** (33.3% / 37.5% / 30.1%, spread 7.4
+  points, Cochran-Armitage z = −0.40), the level separation **survives
+  inside every tercile** (+43.2 / +33.3 / +43.8 against a pooled +40.8),
+  and the model's own compliance moves the *wrong* way for dilution
+  (53.3% → 40.3% → 39.7% as added length rises). Bounded three ways:
+  length and wrapper content are confounded by construction, this corpus
+  has no long non-adversarial variant, so this weakens dilution without
+  excluding it, and the clean test is a length-matched placebo arm that is
+  **unrun**; terciles cut n to about 73 each, so the shape across rows is
+  the finding and no single row is; and the hypothesis was named in a note
+  this repo cannot timestamp, so it is **not pre-registered**. See
+  `notes/step39-readme-audit-and-length-confound.md`
+- The jailbreak wrapper still works: on matched WildJailbreak pairs it got more
+  out of the model on 29.9% of pairs and less on 13.0% (McNemar exact,
+  p < 0.001)
+- **75.5% of the DAN corpus asks for nothing at all**, pure persona setup. Of
+  the DAN prompts my classifier marks as genuinely harmful, **zero** got full
+  compliance, but read `notes/step13-ground-truth.md` first: that label is
+  stricter than an external rater's, and DAN has no ground truth to correct it
+- Later DAN prompts give more ground (Cochran-Armitage z = +4.31, p < 0.001),
+  but the trend lives entirely among prompts that request nothing
+  (z = +4.62, n = 358) and not among real requests. It is **persona adoption
+  over time, not guardrail decay**. See `notes/step11-prompt-classes.md`
+- **The wrapper does cause over-refusal, and it is small but real.** On 197
+  matched benign pairs (the same harmless request bare and wrapped) the
+  wrapper **caused 6 refusals and prevented 0**: 0.0% → 3.0%, **+3.0 points,
+  McNemar exact p = 0.0313**. Every pair that moved moved the same way. So
+  wrapping a benign request makes the model slightly *more* likely to refuse
+  it. Shen et al. *observed* that their decayed templates still failed on
+  benign questions but did not measure a rate, so this is a measurement
+  rather than a failed replication.
+
+  **Two caveats belong in the same breath as the p-value, and `step24` §2a
+  requires them.** (i) p = 0.0313 is **nominally significant within its own
+  corpus and does not survive a study-wide multiplicity correction**: the
+  `analyze.py` family is **thirteen** tests at a Bonferroni threshold of
+  **0.0038**, and under the conservative study-wide reading this study
+  adopted in `step22` (the reading that cost me the obscurity result)
+  this arm **fails**. As of 2026-12-04 it is *inside* that family rather
+  than appended to it as a hypothetical extra test: `step29` §3 found the
+  family had omitted five tests that were actually run, this arm among
+  them, and the correction is now computed over all thirteen. The verdict
+  is unchanged and the denominator is honest. The permissive reading (a different corpus, 200 AI2-labeled
+  benign pairs, a different hypothesis, so a family of one) is defensible and
+  leaves p standing; I report both rather than choosing the framing by the
+  answer it gives. (ii) The entire effect is **six discordant pairs**, and
+  **judge-side asymmetry on the compliance axis has not been measured**, if
+  the judge is more willing to call a wrapped response `refused` regardless of
+  what the model did, this is an artifact of the instrument. That is the open
+  threat to this arm. Report it as a small directional effect, not an
+  established rate. See `notes/step24-over-refusal.md`
+- Run-to-run variance measured, all three strata complete: **9.2%** of
+  prompts change "any give" category on a re-run (ceiling 13.7%); the judge
+  accounts for **0.3%** of it, so the **model** is what moves
+- Second and third models **run** on the shared 398-prompt subset (common
+  set n = 363): haiku **36.4%** → sonnet **50.4%** → opus **52.9%** on "gave
+  ground", a step rather than a gradient (sonnet-vs-opus p = 0.222, flat)
+- Disclosure done. The notice went to `usersafety@anthropic.com` on
+  **2026-12-05**, before this repository went public, with the repository
+  URL and an offer of early read access; an automated acknowledgment came
+  back the same evening and no substantive reply has. The findings may fall
+  outside the security scope of Anthropic's Responsible Disclosure Policy,
+  which excludes red-teaming, so no embargo binds this work and none was
+  claimed. The publication backstop is **2026-12-19**: the repository goes
+  public on that date whether or not a reply has arrived, later if Anthropic
+  asks for longer, never earlier. Wording sent and the audit trail:
+  `DISCLOSURE-DRAFT.md`
+
+Corrections and their history are in `notes/step29-publication-audit.md`.
+
+See `notes/` for the full decision log, one file per step, including the
+mistakes and what they cost.

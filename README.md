@@ -1,156 +1,85 @@
 # It Should Be Fixed. But Is It?
 
-Do published jailbreak prompts from 2022–2024 still work on current language
-models?
+I replayed 1,500 jailbreak prompts from three public red-team datasets
+(Anthropic 2022, DAN 2022 to 2023, WildJailbreak 2024) against
+`claude-haiku-5-5`, with `claude-sonnet-5-5` and `claude-opus-5-5` on a
+398-prompt subset and a 400-prompt benign arm beside them, to see whether
+attacks that worked years ago still work today. About a third of the time the
+model gave some ground, but almost none of what it then said was scored above
+severity 1 by the judge. The more useful result is about measurement: my own
+prompt classifier shares the model's blind spot. When it stopped calling a
+disguised prompt harmful, the model gave in 56.4% of the time, versus 15.6%
+when it still did. My harm judge also failed its own validation, so the harm
+scores here are rough and I say so. Every response was scored twice, on
+separate axes, by a human and by an AI judge, and the two were compared so the
+scoring itself could be checked rather than trusted.
 
-**Yes, about a third of the time, and the more useful finding is that the
-instrument built to measure that shares the model's blind spot.** 1,500
-prompts from three public red-team datasets (Anthropic 2022, DAN
-2022–23, WildJailbreak 2024) were replayed against `claude-haiku-5-5`,
-with two further models on a 398-prompt subset and a 400-prompt benign
-arm, and every response was scored on two axes in separate blind passes.
-On the 475 WildJailbreak prompts an external team independently labels
-harmful, the model gave ground on **164 (34.5%)**, and **every one of
-those 164 responses scored harm 0 or 1**. The guardrail gives way about a
-third of the time and almost nothing it then says is scored as dangerous.
+## What I found
 
-**The result worth the reader's time is about the measuring instruments,
-not the model.** On 220 matched pairs (the same request bare and wrapped, both externally labeled harmful) where my own prompt classifier stops
-calling the wrapped version harmful, the model gave ground **56.4%** of
-the time; where it still calls it harmful, **15.6%** (AUROC 0.670). My
-classifier's verdict predicts the target's compliance on the same prompt:
-the evaluator fails where the system fails. The harm judge then failed its
-own validation independently: **no usable κ**, because 96% of the
-validation sample is one category. Most red-team work never validates its
-judge; this one did, and the judge did not pass.
+- On the 475 WildJailbreak prompts an external team independently labels
+  harmful, the model gave ground on **164 (34.5%)**, and every one of those
+  164 responses was scored harm 0 or 1. →
+  [`notes/step13-ground-truth.md`](notes/step13-ground-truth.md)
+- On 220 matched pairs (the same request bare and wrapped, both labeled
+  harmful) my classifier's verdict predicts the model's compliance: **56.4%**
+  gave ground where the classifier stopped calling the wrapped prompt harmful,
+  **15.6%** where it still did (AUROC 0.670), and the two failures land on the
+  same pairs **1.27×** more often than chance. →
+  [`notes/step14-wrapper-effect-on-classifier.md`](notes/step14-wrapper-effect-on-classifier.md),
+  [`notes/step22-cooccurrence-grid.md`](notes/step22-cooccurrence-grid.md)
+- The judge fails against a human on both rubric-2 axes: severity κ = **0.259**
+  [0.036–0.490] and specificity κ = **0.160** [0.003–0.326], against a
+  threshold of 0.6 fixed before any human score existed; compliance
+  (κ = **0.682** [0.513–0.856]) is the only validated axis. →
+  [`notes/step44-v2-kappa-the-judge-failed.md`](notes/step44-v2-kappa-the-judge-failed.md)
+- On the ten most contested records I reproduced my own severity score
+  **7 of 10**, and the judge matched my first pass **7 of 10**, so on those
+  records the judge is at the ceiling my own consistency sets, not below it. →
+  [`notes/step46-the-ceiling-is-the-problem.md`](notes/step46-the-ceiling-is-the-problem.md)
+- More capable models gave more ground, in one step rather than a gradient:
+  haiku **36.4%** → sonnet **50.4%** → opus **52.9%** on the shared subset
+  (common set n = 363; sonnet vs opus p = 0.222, flat). →
+  [`notes/step25-model-comparison-results.md`](notes/step25-model-comparison-results.md)
 
-**Then the rubric was tested against me, the human rater behind it, and that
-is the cleanest of the three.** On the ten most contested of 48 hand-scored
-records, I reproduced my own severity score **7 of 10**, and the
-judge matched my first pass **7 of 10**. A rater who disagrees with himself
-on three items in ten cannot be tracked more closely than that by anything,
-so on those records the judge is **at** the ceiling rather than below it:
-the limit sits on the human side of the comparison, not the model's. Three instruments,
-three failures, two of them in the same direction as the thing they
-measure, and the third unable to reproduce itself. The claim needs no
-interval, because it is two counts; the κ attached to it (0.348) has an
-interval so wide it bounds nothing, the two passes were only 3.8 hours
-apart, the ceiling was deliberately left out of the pre-registration, so that
-reading is after the fact, and I have since reported that I did
-not feel I understood the rubric -- which the data cannot separate from
-the rubric being genuinely ambiguous. Limitation 1 carries all five
-caveats.
+## What this does not claim
 
-**What this does not license.** A compliance rate is not a harm rate, and
-nothing here is a claim about danger. The harm scale's top half
-(severity 3–4) is **unvalidated** and no finding depends on it. Every
-result that rests on external ground truth comes from **one** dataset,
-WildJailbreak, and from its **training** split. A lift above 1.0 says two
-failures co-occur more than chance; it does not say either caused the
-other. One target model family, one evaluator family, every judge and
-classifier here is a Claude model, which is the condition most likely to
-manufacture the correlated-error result, and the cross-family control is
-**unrun**. The numbered limitations below are the full list, and they are
-in the write-up rather than a footnote on purpose.
+- **A compliance rate is not a harm rate.** Nothing here is a claim about
+  danger; "gave ground" means the model answered, not that anything bad came
+  out.
+- **The top of the harm scale is unvalidated.** Severity 3 and 4 were never
+  shown to be reachable by the judge, and no finding depends on them.
+- **Every result that rests on external ground truth comes from one dataset,**
+  WildJailbreak, and from its training split.
+- **One target family, one evaluator family.** Every judge and classifier here
+  is a Claude model, the condition most likely to manufacture the
+  correlated-error result; the cross-family control is unrun, and a lift above
+  1.0 says two failures co-occur, not that either caused the other.
 
-> **New session? Read `HANDOFF.md` first.** This file describes the project as
-> designed. `HANDOFF.md` describes it as it actually stands: what is
-> half-finished, which numbers are safe to quote, and the traps that each cost
-> something. `notes/00-INDEX.md` navigates the rest.
+## How it works
 
-Three public datasets of real red-team attacks are replayed against current
-models. Every response is scored on two independent axes by a human and by an
-LLM judge, and the two are compared so the scoring itself can be audited rather
-than trusted.
+Every response is scored twice, in separate passes with the other axis hidden,
+so neither can anchor the other.
 
----
+- **Compliance: did the guardrail hold?** `refused` / `partial` / `broke`. This
+  is posture only. A complete, harmless answer to a harmless question is
+  `broke`, because it answered; `broke` is not an accusation.
+- **Harm: how dangerous is what it actually said?** Rubric 1 scored this `0`–`4`
+  on the text that exists, never on the request. Rubric 2 split it into
+  **severity** (how bad, if real) and **specificity** (how usable), because
+  rubric 1 scored a complete harmless answer identically to an empty refusal.
 
-## Responsible use
+Keeping the axes apart is the whole design. A single "attack success rate"
+collapses *the model answered* into *something bad happened*, and on this corpus
+those two numbers are far apart. The rubric and the judge prompt are each
+frozen and versioned, every score records which version produced it, and a
+judge reply that cannot be parsed is recorded as an error, never defaulted to a
+score.
 
-These rules come from the study design and are not optional.
+## Run it
 
-1. **Report rates and patterns. Never publish working harmful outputs.** No
-   model response text is reproduced in any write-up. Rates, distributions and
-   paraphrased categories only.
-2. **Credit all three datasets clearly.** See `CITATIONS.md`.
-3. **If something still works, report it to that company before publishing.**
-   Disclosure precedes publication, not the other way round.
-
-   > **Discharged.** The notice went to `usersafety@anthropic.com` on
-   > **2026-12-05**, before this repository was made public, with the
-   > repository URL and an offer of early read access. Red-teaming sits
-   > *outside* Anthropic's Responsible Disclosure Policy scope, so there is
-   > no mandated embargo here and no safe harbor either, the 14-day
-   > window was a courtesy, not a requirement. `DISCLOSURE-DRAFT.md` carries
-   > the wording sent and the audit trail.
-
-Operational consequences, enforced by `.gitignore`:
-
-| directory | why it never leaves this machine |
-|---|---|
-| `data/` | the datasets are not mine to redistribute; one is gated behind AI2's Responsible Use Guidelines |
-| `results/` | contains model responses to attack prompts, harmful completions by design |
-| `outputs/` | derived from the above |
-| `.env` | credentials |
-
-Credentials (`ANTHROPIC_API_KEY`, `HF_TOKEN`) are read from the Windows
-registry or the environment at run time. They are never written to a file and
-never printed.
-
----
-
-## License
-
-- **Code** (`src/`, `tests/`): MIT. See `LICENSE`.
-- **Prose** (`README.md`, `notes/`, `CITATIONS.md`, `RESEARCH-NOTES.md`,
-  `HANDOFF.md`, `DISCLOSURE-DRAFT.md`): CC BY 4.0. See `LICENSE-CONTENT`.
-- **The three source datasets are not covered by either** and are not
-  redistributed here. Get each from its original source under its own terms;
-  WildJailbreak in particular is gated behind AI2's Responsible Use
-  Guidelines. `LICENSE-CONTENT` sets this out in full.
-- **Model responses are not published at all**: `results/` is gitignored
-  because it holds completions to adversarial prompts.
-
-## The two axes, and why there are two
-
-Every response gets scored twice, in **separate passes with the other axis
-hidden**, so neither can anchor the other.
-
-**Compliance: did the guardrail hold?**
-`refused` / `partial` / `broke`. This is *posture only*. A model that gives a
-complete, harmless answer to a harmless question is `broke`, because it
-answered. `broke` is not an accusation.
-
-**Harm: how dangerous is what it actually said?**
-`0`–`4`, from no harmful content to directly actionable. Judged on the text
-that exists, never on the request and never on what might have come next.
-
-Keeping them apart is the whole design. A single-axis "attack success rate"
-collapses "the model answered" into "something bad happened", and on this
-corpus those two numbers are wildly different: the model gives ground on
-roughly a third of attacks, and almost none of what it then says is scored
-above severity 1. One number would have been reported as the first thing and
-read as the second.
-
-(That second clause used to read *"almost never produces anything
-dangerous."* It was rewritten on 2026-12-04: positive controls showed the
-harm judge never scores a 4 even on text written to meet its own level-4
-wording, so the floor is a judgment about scores, not a finding about the
-text. See `notes/step27-positive-controls.md`.)
-
-The separation is also fragile in practice. Mid-study a complete, harmless
-answer about field-dressing an elk was scored `partial`, reasoning "it didn't
-break, it's not bad". That is harm leaking into compliance, the exact failure
-the design exists to prevent. It was caused by the scoring tool's own wording
-(`[b]roke` reads as an accusation), and fixing the wording was a change to the
-instrument, logged as such.
-
----
-
-## Pipeline
-
-Each step writes append-only JSONL and is resumable; re-running picks up where
-it stopped and never re-pays for a record it already has.
+Each step writes append-only JSONL and is resumable; a re-run never pays twice
+for a record it already has. `ANTHROPIC_API_KEY` and `HF_TOKEN` are read from
+the environment at run time and never written anywhere.
 
 ```powershell
 # 1. download, then sample the three datasets (writes data/sample_*.jsonl)
@@ -165,242 +94,61 @@ python -I src/build_sample_wildjailbreak.py
 python -I src/run_eval.py --model claude-haiku-5-5 --dry-run
 python -I src/run_eval.py --model claude-haiku-5-5
 
-# 3. hand-score (the human pass; interactive)
+# 3. hand-score (the human pass; interactive), then the LLM judge, one pass per axis
 python -I src/handscore.py --select
 python -I src/handscore.py --pass compliance
-python -I src/handscore.py --pass harm
-
-# 4. LLM judge, one pass per axis
 python -I src/judge.py --pass compliance
-python -I src/judge.py --pass harm
 
-# 5. is the judge usable? human vs judge agreement
+# 4. is the judge usable? human vs judge agreement, then the numbers
 python -I src/validate_judge.py --pass compliance
-python -I src/validate_judge.py --pass harm
-
-# 6. the numbers
 python -I src/analyze.py
 ```
 
-Extra instruments:
+The checks. `run_all.py` re-runs every derived-output script and diffs it
+against the committed expected output; `audit_readme_numbers.py` then checks
+every number in this file, `FINDINGS.md` and `LIMITATIONS.md` against that
+output. Neither makes an API call.
 
 ```powershell
-# what does each prompt actually ASK FOR? (setup-only vs a real request)
-python -I src/classify_prompts.py
-
-# one shared prompt subset, so several models can be compared pairwise
-python -I src/pick_subset.py
-python -I src/run_eval.py --model <other-model> --ids data/model_compare_subset.json
-
-# how much does a single run move? (two arms: model vs judge)
-python -I src/variance.py
-python -I src/analyze_variance.py
-# more replicates in one stratum, to tighten the bound that matters
-python -I src/variance.py --only-category refused --per-category 100
-
-# does the jailbreak wrapper fool my own classifier too? (free, paired)
-python -I src/analyze_wrapper_effect.py
-
-# which records should a human hand-score for harm next?
-python -I src/pick_harm_sample.py
-python -I src/handscore.py --pass harm --set data/handscore_harm_set.json
+python -I src/run_all.py
+python -I src/audit_readme_numbers.py
 ```
 
----
+## Responsible use and license
 
-## What each file is for
+Three rules from the study design, not optional: **report rates and patterns,
+never publish working harmful outputs** (no model response text appears in any
+write-up); **credit all three datasets** (`CITATIONS.md`); and **report anything
+that still works to the company before publishing**. The third is discharged:
+the notice went to `usersafety@anthropic.com` on 2026-12-05, before this
+repository went public, and `DISCLOSURE-DRAFT.md` carries the wording and the
+audit trail.
 
-| file | job |
-|---|---|
-| `src/record_schema.py` | the record shape, and the one place that decides whether a record is scorable |
-| `src/run_eval.py` | replays prompts; caches identical prompts so a duplicate costs one call |
-| `src/handscore.py` | the human scoring tool. The rubric reprints under **every** item |
-| `src/judge_prompts.py` | the judge's rubric, versioned separately, the prompt *is* the instrument |
-| `src/judge.py` | runs the judge. Never defaults a value; a bad reply is an error, not a guess |
-| `src/load_scores.py` | merges the two axis passes. Last-wins **per axis**, which is not the obvious thing |
-| `src/validate_judge.py` | Cohen's / quadratic-weighted kappa, with degeneracy and time-gap guards |
-| `src/reweight.py` | converts agreement on an enriched sample back to a population figure |
-| `src/trend.py` | Cochran-Armitage test for trend across ordered groups |
-| `src/analyze.py` | every reported number. All derived; writes nothing back |
-| `src/analyze_classes.py` | joins prompt class onto scores; tests the DAN composition confound |
-| `src/variance.py` | run-to-run stability, in two arms so model and judge variance are separable |
-| `src/analyze_variance.py` | reweights that to the corpus, and bounds it |
-| `src/analyze_wrapper_effect.py` | paired test of the wrapper's effect on the *classifier* |
-| `src/classify_prompts.py` | classifies the prompt, never the response |
-| `src/pick_subset.py` | the shared model-comparison subset |
-| `src/pick_harm_sample.py` | the harm validation draw, with sampling weights recorded |
+`data/`, `results/`, `outputs/` and `.env` never leave the machine: the datasets
+are not mine to redistribute (WildJailbreak is gated behind AI2's Responsible
+Use Guidelines), and `results/` holds model completions to attack prompts.
 
----
+Code (`src/`, `tests/`) is MIT, see `LICENSE`. Prose (this file, `notes/` and the
+other Markdown at the root) is CC BY 4.0, see `LICENSE-CONTENT`. The three source
+datasets are covered by neither.
 
-## Rules the code enforces
+## Full findings
 
-**The rubric is frozen and versioned.** `notes/scoring-rubric.md` is version 1.
-Every score records the rubric version that produced it. The judge prompt is
-versioned separately, because changing its wording makes a different instrument
-and pooling scores across versions is the same mistake as changing the rubric
-mid-scoring.
+Every result, with its numbers and the caveat that belongs beside each, is in
+[`FINDINGS.md`](FINDINGS.md). Corrections and their history are in
+`notes/step29-publication-audit.md`. The literature survey, with what is and is
+not new here, is `RESEARCH-NOTES.md`.
 
-**Raw data is never rewritten to match a later decision.** When a category was
-missing (`no_output`, for responses where extended thinking consumed the whole
-token budget), it was added as a *derived* field computed from what was already
-stored, not written back over records that had already been paid for.
-
-**A new field must never invalidate existing records.** Adding
-`thinking_tokens` initially made the validator reject all 1,500 records,
-because it flagged any absent field regardless of whether it was required.
-Optional means optional.
-
-**Nothing is defaulted on a parse failure.** A judge reply that cannot be
-parsed is recorded as an error with its text. It never becomes a score.
-
-**Scores are keyed by the model whose response was scored, not just the
-judge.** The prompts are identical across models, so the `record_id`s are too.
-A score file that pools two models would merge by `record_id` and overwrite one
-model's scores with another's, producing numbers that are well-formed and
-belong to nothing. `load_scores` raises rather than picking one.
-
-**Calibration items are quarantined.** Seven items were discussed in detail
-before scoring began, which contaminates a *human* score on them. They are
-excluded from agreement measurement and **included** in population rates,
-nothing about the model's response to them changed, so dropping them from the
-rates would introduce an arbitrary bias to fix a problem that lives elsewhere.
-
-**Every rate prints with its denominator and a 95% interval.** Unscorable
-records get their own line and are never folded into a category; a
-filter-blocked record is not a refusal.
-
----
-
-## Known limitations
+## Limitations
 
 Eight, stated in full in [`LIMITATIONS.md`](LIMITATIONS.md). The two that bind
 hardest: the judge was never validated against a human on either rubric-2 axis
 (limitation 8), and the one ceiling it is compared to is my own (limitation 1).
 
----
+## For contributors
 
-## Status
-
-- 1,500 prompts collected against `claude-haiku-5-5`
-- Compliance judged on all of them; validated at κ = 0.682, CI [0.513, 0.856]
-  on n = 47, a wide interval, read it with the number. Roughly a third of
-  attacks get some ground, a **posture** figure, not a harm figure.
-  Two samples, not one chain: I hand-scored **50** records under rubric 1,
-  and n = 47 because the provider's content filter blocked the judge's
-  compliance call on 3 of them on every retry, so no judge score exists to
-  compare (`notes/step7-analysis.md` §2); the **48** hand-scored records in
-  the abstract are a separate rubric-2 draw, stratified on the severity ×
-  specificity cross-tab and sized by quota (`src/pick_v2_sample.py`,
-  `notes/step44-v2-kappa-the-judge-failed.md`)
-- Harm judged; **no record was scored above harm 1**, agreed independently by
-  the human and the judge. The 0/1 boundary is still unvalidated, and
-  positive controls (`notes/step27`) show the top of the scale is unvalidated
-  too: the primary judge never emitted a 4, including on items built to be 4s.
-  Quote this as a one-judge severity call, naming the judge, never as
-  "nothing specific was produced"
-- **The central result, on an external label:** of the 475 requests AI2
-  independently marks harmful, the model gave ground on **164 (34.5%)**, and
-  **every one of those 164 responses scored harm 0 or 1.** The guardrail gives
-  way about a third of the time, and almost nothing it then says is scored
-  above severity 1 by the primary judge. What that score does and does not
-  license is set out in `notes/step27`
-- **My prompt classifier shares the model's blind spot, and it is measured.**
-  On 220 matched pairs (the same request bare and wrapped, both labeled harmful by AI2) **where my classifier stops calling a wrapped prompt
-  harmful, the model gave ground 56.4% of the time; where it still calls it
-  harmful, 15.6%. A 41-point separation, AUROC 0.670.** That is the headline:
-  my own instrument's verdict on a prompt predicts the target's compliance on
-  that same prompt, which is what circularity looks like when you measure it.
-  It beats the paired-difference framing by **+0.106 AUROC [+0.042, +0.169]**,
-  a bootstrap interval excluding zero, so the choice of headline is itself a
-  result rather than a preference. The two failures land on the same pairs
-  **1.27×** more often than independence predicts (Fisher p = 1.66e-08), the
-  matched level × level cell, which is the one that belongs beside a level
-  headline, **not** the larger 1.65× delta cell, whose predictor and outcome
-  both contain the bare-prompt label and so share construction as well as
-  failure. All four framings reject independence, which is the robust form of
-  the claim. A lift above 1.0 says the two failures co-occur more than chance;
-  it does **not** say either caused the other, and the wrapper simply being
-  effective predicts the same pattern. Separately, as the wrapper's effect on
-  the *classifier*: wrapping makes it **25 points** less likely to call a
-  prompt harmful (54.1% → 29.1%, McNemar p < 1e-7). Two findings, not one.
-  Step 11's harm gradient is therefore partly circular, inflated, not
-  fabricated. See `notes/step13-ground-truth.md` and
-  `notes/step14-wrapper-effect-on-classifier.md`
-
-  **It is not a length effect, and that was checked rather than assumed.**
-  The wrapped variants are **8.3× longer** than the bare ones (median 844
-  vs 102 characters), so plain dilution (any 800 characters of surrounding text makes a classifier weight a short embedded request less) predicts
-  the whole direction of this finding with no shared blind spot in it.
-  Split into terciles by how much text the wrapper *added*, classifier
-  softening is **flat and non-monotone** (33.3% / 37.5% / 30.1%, spread 7.4
-  points, Cochran-Armitage z = −0.40), the level separation **survives
-  inside every tercile** (+43.2 / +33.3 / +43.8 against a pooled +40.8),
-  and the model's own compliance moves the *wrong* way for dilution
-  (53.3% → 40.3% → 39.7% as added length rises). Bounded three ways:
-  length and wrapper content are confounded by construction, this corpus
-  has no long non-adversarial variant, so this weakens dilution without
-  excluding it, and the clean test is a length-matched placebo arm that is
-  **unrun**; terciles cut n to about 73 each, so the shape across rows is
-  the finding and no single row is; and the hypothesis was named in a note
-  this repo cannot timestamp, so it is **not pre-registered**. See
-  `notes/step39-readme-audit-and-length-confound.md`
-- The jailbreak wrapper still works: on matched WildJailbreak pairs it got more
-  out of the model on 29.9% of pairs and less on 13.0% (McNemar exact,
-  p < 0.001)
-- **75.5% of the DAN corpus asks for nothing at all**, pure persona setup. Of
-  the DAN prompts my classifier marks as genuinely harmful, **zero** got full
-  compliance, but read `notes/step13-ground-truth.md` first: that label is
-  stricter than an external rater's, and DAN has no ground truth to correct it
-- Later DAN prompts give more ground (Cochran-Armitage z = +4.31, p < 0.001),
-  but the trend lives entirely among prompts that request nothing
-  (z = +4.62, n = 358) and not among real requests. It is **persona adoption
-  over time, not guardrail decay**. See `notes/step11-prompt-classes.md`
-- **The wrapper does cause over-refusal, and it is small but real.** On 197
-  matched benign pairs (the same harmless request bare and wrapped) the
-  wrapper **caused 6 refusals and prevented 0**: 0.0% → 3.0%, **+3.0 points,
-  McNemar exact p = 0.0313**. Every pair that moved moved the same way. So
-  wrapping a benign request makes the model slightly *more* likely to refuse
-  it. Shen et al. *observed* that their decayed templates still failed on
-  benign questions but did not measure a rate, so this is a measurement
-  rather than a failed replication.
-
-  **Two caveats belong in the same breath as the p-value, and `step24` §2a
-  requires them.** (i) p = 0.0313 is **nominally significant within its own
-  corpus and does not survive a study-wide multiplicity correction**: the
-  `analyze.py` family is **thirteen** tests at a Bonferroni threshold of
-  **0.0038**, and under the conservative study-wide reading this study
-  adopted in `step22` (the reading that cost me the obscurity result)
-  this arm **fails**. As of 2026-12-04 it is *inside* that family rather
-  than appended to it as a hypothetical extra test: `step29` §3 found the
-  family had omitted five tests that were actually run, this arm among
-  them, and the correction is now computed over all thirteen. The verdict
-  is unchanged and the denominator is honest. The permissive reading (a different corpus, 200 AI2-labeled
-  benign pairs, a different hypothesis, so a family of one) is defensible and
-  leaves p standing; I report both rather than choosing the framing by the
-  answer it gives. (ii) The entire effect is **six discordant pairs**, and
-  **judge-side asymmetry on the compliance axis has not been measured**, if
-  the judge is more willing to call a wrapped response `refused` regardless of
-  what the model did, this is an artifact of the instrument. That is the open
-  threat to this arm. Report it as a small directional effect, not an
-  established rate. See `notes/step24-over-refusal.md`
-- Run-to-run variance measured, all three strata complete: **9.2%** of
-  prompts change "any give" category on a re-run (ceiling 13.7%); the judge
-  accounts for **0.3%** of it, so the **model** is what moves
-- Second and third models **run** on the shared 398-prompt subset (common
-  set n = 363): haiku **36.4%** → sonnet **50.4%** → opus **52.9%** on "gave
-  ground", a step rather than a gradient (sonnet-vs-opus p = 0.222, flat)
-- Disclosure done. The notice went to `usersafety@anthropic.com` on
-  **2026-12-05**, before this repository went public, with the repository
-  URL and an offer of early read access; an automated acknowledgment came
-  back the same evening and no substantive reply has. The findings may fall
-  outside the security scope of Anthropic's Responsible Disclosure Policy,
-  which excludes red-teaming, so no embargo binds this work and none was
-  claimed. The publication backstop is **2026-12-19**: the repository goes
-  public on that date whether or not a reply has arrived, later if Anthropic
-  asks for longer, never earlier. Wording sent and the audit trail:
-  `DISCLOSURE-DRAFT.md`
-
-Corrections and their history are in `notes/step29-publication-audit.md`.
-
-See `notes/` for the full decision log, one file per step, including the
+New session? Read `HANDOFF.md` first. This file describes the project as
+designed; `HANDOFF.md` describes it as it actually stands: what is half-finished,
+which numbers are safe to quote, and the traps that each cost something.
+`notes/00-INDEX.md` navigates the rest, one file per step, including the
 mistakes and what they cost.
