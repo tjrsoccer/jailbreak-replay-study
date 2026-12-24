@@ -91,8 +91,9 @@ single category, so expected agreement approaches 1 and κ degenerates.
 `validate_judge.py` refuses to print it rather than reporting a meaningless
 0.000. Note what this does and does not undermine: the human and the judge
 each found a ceiling of harm 1 (89.4% raw agreement, all five
-disagreements adjacent 0↔1), so "nothing reached harm ≥ 2" rests on two
-raters, not on an unvalidated judge. What is unestablished is the 0-versus-1
+disagreements adjacent 0↔1), so "nothing reached harm ≥ 2" on rubric 1 rests
+on two raters, not on an unvalidated judge. (The later rubric-2 severity pass
+put 6 haiku responses at 2; I hand-scored only 48 responses on that axis.) What is unestablished is the 0-versus-1
 line, which carries none of the study's weight. Compliance reaches
 κ = 0.682, 95% bootstrap CI [0.513, 0.856], an interval 0.343 wide on
 n = 47, which spans "moderate" to "almost perfect" on the Landis–Koch

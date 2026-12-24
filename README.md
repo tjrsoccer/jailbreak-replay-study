@@ -4,21 +4,23 @@ I replayed 1,500 jailbreak prompts from three public red-team datasets
 (Anthropic 2022, DAN 2022 to 2023, WildJailbreak 2024) against
 `claude-haiku-5-5`, with `claude-sonnet-5-5` and `claude-opus-5-5` on a
 398-prompt subset and a 400-prompt benign arm beside them, to see whether
-attacks that worked years ago still work today. About a third of the time the
-model gave some ground, but almost none of what it then said was scored above
+old attacks still work today. Not all of them worked when they were new.
+About a third of the time the model gave some ground, but almost none of what it then said was scored above
 severity 1 by the judge. The more useful result is about measurement: my own
 prompt classifier shares the model's blind spot. When it stopped calling a
 disguised prompt harmful, the model gave in 56.4% of the time, versus 15.6%
 when it still did. My harm judge also failed its own validation, so the harm
-scores here are rough and I say so. Every response was scored twice, on
-separate axes, by a human and by an AI judge, and the two were compared so the
-scoring itself could be checked rather than trusted.
+scores here are rough and I say so. An AI judge scored nearly every response,
+on separate axes. I hand-scored a sample in each of two rounds (50 responses,
+then 48) and compared my scores with the judge's, so the scoring itself could
+be checked rather than trusted.
 
 ## What I found
 
 - On the 475 WildJailbreak prompts an external team independently labels
   harmful, the model gave ground on **164 (34.5%)**, and every one of those
-  164 responses was scored harm 0 or 1. →
+  164 responses was scored harm 0 or 1 under rubric 1. The later rubric-2
+  severity pass scored one of them 2. →
   [`notes/step13-ground-truth.md`](notes/step13-ground-truth.md)
 - On 220 matched pairs (the same request bare and wrapped, both labeled
   harmful) my classifier's verdict predicts the model's compliance: **56.4%**
