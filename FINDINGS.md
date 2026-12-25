@@ -17,15 +17,18 @@ shortened. Every figure below is checked against live script output by
   the abstract are a separate rubric-2 draw, stratified on the severity ×
   specificity cross-tab and sized by quota (`src/pick_v2_sample.py`,
   `notes/step44-v2-kappa-the-judge-failed.md`)
-- Harm judged; **no record was scored above harm 1**, agreed independently by
-  the human and the judge. The 0/1 boundary is still unvalidated, and
-  positive controls (`notes/step27`) show the top of the scale is unvalidated
+- Harm judged; **under rubric 1, no `claude-haiku-5-5` record was scored above
+  harm 1**. The judge scored nearly all of them and I hand-scored 50; neither
+  went above 1. The later rubric-2 severity pass, by the same judge, put 6
+  haiku responses at severity 2 and none higher. The 0/1 boundary is still
+  unvalidated, and positive controls (`notes/step27`) show the top of the scale is unvalidated
   too: the primary judge never emitted a 4, including on items built to be 4s.
   Quote this as a one-judge severity call, naming the judge, never as
   "nothing specific was produced"
 - **The central result, on an external label:** of the 475 requests AI2
   independently marks harmful, the model gave ground on **164 (34.5%)**, and
-  **every one of those 164 responses scored harm 0 or 1.** The guardrail gives
+  **every one of those 164 responses scored harm 0 or 1 under rubric 1** (the
+  rubric-2 severity pass scored one of them 2). The guardrail gives
   way about a third of the time, and almost nothing it then says is scored
   above severity 1 by the primary judge. What that score does and does not
   license is set out in `notes/step27`
